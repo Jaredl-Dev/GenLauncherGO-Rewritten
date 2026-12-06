@@ -15,8 +15,6 @@ internal sealed record LauncherStoragePaths
 {
     private const string PreferencesFileName = "LauncherPreferences.yaml";
 
-    private const string ApplicationUpdateCheckTimestampFileName = "LastApplicationUpdateCheckUtc.txt";
-
     public LauncherStoragePaths(string executableDirectory)
     {
         ExecutableDirectory = LexicalPath.NormalizeFullPath(executableDirectory);
@@ -30,12 +28,6 @@ internal sealed record LauncherStoragePaths
     public string LogsDirectory => Path.Combine(DataDirectory, LauncherFileSystemLayout.LogsFolderName);
 
     public string PreferencesFilePath => Path.Combine(DataDirectory, PreferencesFileName);
-
-    /// <summary>
-    ///     Gets the invariant UTC timestamp used to throttle automatic application-update checks.
-    /// </summary>
-    public string ApplicationUpdateCheckTimestampFilePath =>
-        Path.Combine(DataDirectory, ApplicationUpdateCheckTimestampFileName);
 
     /// <summary>
     ///     Gets the launcher-owned data root isolated to one supported game.

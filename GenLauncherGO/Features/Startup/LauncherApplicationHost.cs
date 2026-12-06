@@ -326,12 +326,8 @@ internal sealed class LauncherApplicationHost : IDisposable
         AddPreferencesServices(services, runtimeContext.StoragePaths.PreferencesFilePath);
         services.AddSingleton(runtimeContext.RuntimePaths);
         services.AddSingleton(runtimeContext.StoragePaths);
-        services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<ILauncherApplicationUpdateService>(serviceProvider =>
             new VelopackLauncherApplicationUpdateService(
-                serviceProvider.GetRequiredService<LauncherStoragePaths>(),
-                serviceProvider.GetRequiredService<IAtomicFileWriter>(),
-                serviceProvider.GetRequiredService<TimeProvider>(),
                 LauncherApplicationDefaults.GetLauncherRepositoryUrl(),
                 serviceProvider.GetRequiredService<ILogger<VelopackLauncherApplicationUpdateService>>()));
         services.AddSingleton<IArchiveExtractor, ArchiveExtractor>();

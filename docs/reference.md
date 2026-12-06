@@ -66,7 +66,6 @@ The portable package keeps its update machinery beside the root launcher, and th
 | `current\sq.version` | Installed package identity and version |
 | `packages` | Downloaded update packages managed by Velopack |
 | `GenLauncherGO Data\LauncherPreferences.yaml` | Launcher settings |
-| `GenLauncherGO Data\LastApplicationUpdateCheckUtc.txt` | Time of the last automatic update check |
 | `GenLauncherGO Data\<game>\Mods` | Installed mods, patches, and add-ons |
 | `GenLauncherGO Data\<game>\Runtime\Cache\Images\<name>` | Downloaded or user-selected images |
 | `GenLauncherGO Data\<game>\Runtime\Deployment` | Deployment manifests, journals, locks, and recovery backups |

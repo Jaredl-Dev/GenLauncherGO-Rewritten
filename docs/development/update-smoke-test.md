@@ -36,9 +36,8 @@ startup completes.
 4. Confirm GenLauncherGO restarts and `installed\current\sq.version` identifies the higher test version.
 5. Confirm `GenLauncherGO Data\update-smoke-sentinel.txt` still exists with unchanged contents.
 
-To rerun, start again from a fresh extraction of the `version-a` archive. Deleting only
-`GenLauncherGO Data\LastApplicationUpdateCheckUtc.txt` resets the 24-hour automatic-update throttle but does not clear
-a previously downloaded update, so a reused installation can skip the check and download this test must exercise.
+To rerun, start again from a fresh extraction of the `version-a` archive. A reused installation keeps the update it
+already downloaded, so it skips the check and download this test must exercise.
 
 ## Clean up
 

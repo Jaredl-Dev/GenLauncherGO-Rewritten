@@ -9,8 +9,7 @@ namespace GenLauncherGO.Features.Updating;
 internal interface ILauncherApplicationUpdateService
 {
     /// <summary>
-    ///     Surfaces an already-downloaded update, or checks for and downloads one when the automatic-check interval
-    ///     permits it.
+    ///     Surfaces an already-downloaded update, or checks for and downloads one.
     /// </summary>
     /// <returns>The downloaded version string, or <see langword="null" /> when no prompt is needed.</returns>
     Task<string?> CheckAndDownloadUpdateAsync(CancellationToken cancellationToken);
