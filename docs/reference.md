@@ -17,6 +17,8 @@ others are found in the configured game folder.
 GenLauncherGO starts GeneralsOnline through the GeneralsOnline launcher, which keeps its own updates and settings:
 
 - **Launch Game** opens the GeneralsOnline launcher on the selected game. Press **Play** there when you're ready.
+- Make sure the Generals and Zero Hour folders set in GenLauncherGO and in GeneralsOnline match, or the selected
+  content isn't loaded.
 - With a mod selected, the GeneralsOnline community patch is left out for that session to avoid compatibility issues
   with the mod. The community patch setting in GeneralsOnline isn't changed.
 - Windowed or fullscreen mode is set in the GeneralsOnline launcher.

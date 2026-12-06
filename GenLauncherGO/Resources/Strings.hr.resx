@@ -286,6 +286,8 @@
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>Otvara Discord poslužitelj GeneralsOnline.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>Prozorski ili cjelozaslonski način postavite u GeneralsOnline pokretaču.</value></data>
     <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>GeneralsOnline pokretač već je otvoren. Zatvorite ga i ponovno pokrenite kako bi ga GenLauncherGO mogao pokrenuti s vašim odabirom.</value></data>
+    <data name="GeneralsOnlineGameFolderMismatchTitle" xml:space="preserve"><value>GeneralsOnline koristi drugu mapu igre</value></data>
+    <data name="GeneralsOnlineGameFolderMismatch" xml:space="preserve"><value>GeneralsOnline pokreće {0} iz mape:&#xA;{1}&#xA;&#xA;GenLauncherGO odabrani sadržaj stavlja u mapu:&#xA;{2}&#xA;&#xA;Postavite istu mapu u oba, inače se odabrani sadržaj neće učitati.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>Otvori mapu zapisnika</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>Otvara mapu s datotekama zapisnika GenLauncherGO.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>GitHub repozitorij</value></data>

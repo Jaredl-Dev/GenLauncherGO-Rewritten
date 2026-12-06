@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -14,6 +15,7 @@ using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
+using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
 using Microsoft.Extensions.Logging;
 
@@ -24,6 +26,11 @@ namespace GenLauncherGO.Features.Launching;
 /// </summary>
 internal sealed class LauncherLaunchCoordinator : ObservableObject
 {
+    /// <summary>
+    ///     The GeneralsOnline client settings file beside its launcher, which records the folder it plays each game from.
+    /// </summary>
+    private const string GeneralsOnlineClientSettingsFileName = "settings.client.json";
+
     private readonly IGameProcessLauncher _gameProcessLauncher;
 
     private readonly LaunchContentIntegrityCoordinator _launchContentIntegrityCoordinator;
@@ -230,6 +237,15 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         LauncherPaths launchPaths,
         CancellationToken cancellationToken)
     {
+        if (request.UseGeneralsOnline &&
+            request.ActiveVersions.Count > 0 &&
+            !await ConfirmGeneralsOnlineGameFolderAsync(request, launchPaths, owner))
+        {
+            _logger.LogInformation(
+                "GeneralsOnline launch was canceled because GeneralsOnline uses a different game folder.");
+            return false;
+        }
+
         bool readyToLaunch = await EnsureReadyToLaunchAsync(
             request,
             activeProgressTargets,
@@ -424,6 +440,77 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
     private static string GetGeneralsOnlineGameName(SupportedGame game)
     {
         return PerGame.Select(game, "generals", "zerohour", nameof(game));
+    }
+
+    /// <summary>
+    ///     Confirms a GeneralsOnline launch when GeneralsOnline plays the game from a different folder than the one that
+    ///     receives the selected content.
+    /// </summary>
+    /// <remarks>
+    ///     The GeneralsOnline launcher always starts the client in its own game folder, so content deployed anywhere else
+    ///     isn't loaded. A path compare can't see that two spellings, such as a junction, reach one folder, so this asks
+    ///     rather than refuses, and it stays silent whenever GeneralsOnline's folder can't be read.
+    /// </remarks>
+    private async Task<bool> ConfirmGeneralsOnlineGameFolderAsync(
+        LauncherLaunchRequest request,
+        LauncherPaths launchPaths,
+        Window owner)
+    {
+        string? generalsOnlineGameFolder = ReadGeneralsOnlineGameFolder(
+            LauncherFileSystemLayout.ResolveExecutablePath(launchPaths.GameDirectory, request.ExecutablePath),
+            launchPaths.Game);
+        if (string.IsNullOrWhiteSpace(generalsOnlineGameFolder) ||
+            !Path.IsPathFullyQualified(generalsOnlineGameFolder) ||
+            LexicalPath.AreEquivalent(generalsOnlineGameFolder, launchPaths.GameDirectory))
+        {
+            return true;
+        }
+
+        _logger.LogInformation(
+            "GeneralsOnline plays the game from a different folder than the one that receives the selected content.");
+        return await _launcherDialogService.ShowWarningConfirmationAsync(
+            new LauncherInfoDialogRequest(
+                _stringLocalizer["GeneralsOnlineGameFolderMismatchTitle"],
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    _stringLocalizer["GeneralsOnlineGameFolderMismatch"],
+                    request.TargetDisplayName,
+                    Path.TrimEndingDirectorySeparator(generalsOnlineGameFolder),
+                    launchPaths.GameDirectory)),
+            owner: owner);
+    }
+
+    /// <summary>
+    ///     Reads the folder GeneralsOnline plays a game from: <c>data.game_folders</c> in the client settings file beside
+    ///     its launcher.
+    /// </summary>
+    /// <returns>The folder, or <see langword="null" /> when the file or the value is missing or unreadable.</returns>
+    private string? ReadGeneralsOnlineGameFolder(string launcherPath, SupportedGame game)
+    {
+        string settingsPath = Path.Combine(
+            Path.GetDirectoryName(launcherPath)!,
+            GeneralsOnlineClientSettingsFileName);
+        try
+        {
+            using FileStream stream = File.OpenRead(settingsPath);
+            using var settings = JsonDocument.Parse(stream);
+            return settings.RootElement.ValueKind == JsonValueKind.Object &&
+                   settings.RootElement.TryGetProperty("data", out JsonElement data) &&
+                   data.ValueKind == JsonValueKind.Object &&
+                   data.TryGetProperty("game_folders", out JsonElement gameFolders) &&
+                   gameFolders.ValueKind == JsonValueKind.Object &&
+                   gameFolders.TryGetProperty(GetGeneralsOnlineGameName(game), out JsonElement gameFolder) &&
+                   gameFolder.ValueKind == JsonValueKind.String
+                ? gameFolder.GetString()
+                : null;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException)
+        {
+            _logger.LogInformation(
+                exception,
+                "GeneralsOnline's game folders could not be read, so they were not compared.");
+            return null;
+        }
     }
 
     /// <summary>

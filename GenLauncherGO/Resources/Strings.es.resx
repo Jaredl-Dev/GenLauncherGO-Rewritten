@@ -286,6 +286,8 @@
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>Abre el servidor de Discord de GeneralsOnline.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>Configura el modo ventana o pantalla completa en el lanzador de GeneralsOnline.</value></data>
     <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>El lanzador de GeneralsOnline ya está abierto. Ciérralo y vuelve a iniciar para que GenLauncherGO pueda abrirlo con tu selección.</value></data>
+    <data name="GeneralsOnlineGameFolderMismatchTitle" xml:space="preserve"><value>GeneralsOnline usa otra carpeta del juego</value></data>
+    <data name="GeneralsOnlineGameFolderMismatch" xml:space="preserve"><value>GeneralsOnline ejecuta {0} desde:&#xA;{1}&#xA;&#xA;GenLauncherGO coloca el contenido seleccionado en:&#xA;{2}&#xA;&#xA;Configura la misma carpeta en ambos o el contenido seleccionado no se cargará.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>Abrir carpeta de registros</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>Abre la carpeta que contiene los archivos de registro de GenLauncherGO.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>Repositorio de GitHub</value></data>

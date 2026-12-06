@@ -286,6 +286,8 @@
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>يفتح خادم ديسكورد الخاص بـ GeneralsOnline.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>اضبط وضع النافذة أو الشاشة الكاملة من مشغّل GeneralsOnline.</value></data>
     <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>مشغّل GeneralsOnline مفتوح بالفعل. أغلقه ثم أعد التشغيل حتى يتمكن GenLauncherGO من تشغيله مع اختيارك.</value></data>
+    <data name="GeneralsOnlineGameFolderMismatchTitle" xml:space="preserve"><value>يستخدم GeneralsOnline مجلد لعبة مختلفًا</value></data>
+    <data name="GeneralsOnlineGameFolderMismatch" xml:space="preserve"><value>يشغّل GeneralsOnline لعبة {0} من:&#xA;{1}&#xA;&#xA;يضع GenLauncherGO المحتوى المحدد في:&#xA;{2}&#xA;&#xA;اضبط المجلد نفسه في كليهما، وإلا فلن يتم تحميل المحتوى المحدد.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>فتح مجلد السجلات</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>يفتح المجلد الذي يحتوي على ملفات سجلات GenLauncherGO.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>مستودع GitHub</value></data>

@@ -286,6 +286,8 @@
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>سرور Discord رسمی GeneralsOnline را باز کنید.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>حالت پنجره‌ای یا تمام‌صفحه را در لانچر GeneralsOnline تنظیم کنید.</value></data>
     <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>لانچر GeneralsOnline از قبل باز است. آن را ببندید و دوباره اجرا کنید تا GenLauncherGO بتواند آن را با انتخاب شما اجرا کند.</value></data>
+    <data name="GeneralsOnlineGameFolderMismatchTitle" xml:space="preserve"><value>GeneralsOnline از پوشه بازی دیگری استفاده می‌کند</value></data>
+    <data name="GeneralsOnlineGameFolderMismatch" xml:space="preserve"><value>GeneralsOnline بازی &#x2068;{0}&#x2069; را از این پوشه اجرا می‌کند:&#xA;&#x2068;{1}&#x2069;&#xA;&#xA;GenLauncherGO محتوای انتخاب‌شده را در این پوشه قرار می‌دهد:&#xA;&#x2068;{2}&#x2069;&#xA;&#xA;در هر دو، پوشه یکسانی تنظیم کنید، وگرنه محتوای انتخاب‌شده بارگذاری نمی‌شود.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>بازکردن پوشه گزارش‌ها</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>پوشه حاوی فایل‌های گزارش GenLauncherGO را باز کنید.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>مخزن GitHub</value></data>

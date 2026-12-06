@@ -286,6 +286,8 @@
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>GeneralsOnline Discord sunucusunu açar.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>Pencereli veya tam ekran modunu GeneralsOnline başlatıcısından ayarlayın.</value></data>
     <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>GeneralsOnline başlatıcısı zaten açık. GenLauncherGO'nun onu seçiminizle başlatabilmesi için kapatıp yeniden başlatın.</value></data>
+    <data name="GeneralsOnlineGameFolderMismatchTitle" xml:space="preserve"><value>GeneralsOnline farklı bir oyun klasörü kullanıyor</value></data>
+    <data name="GeneralsOnlineGameFolderMismatch" xml:space="preserve"><value>GeneralsOnline, {0} oyununu şu klasörden çalıştırıyor:&#xA;{1}&#xA;&#xA;GenLauncherGO seçilen içeriği şu klasöre koyuyor:&#xA;{2}&#xA;&#xA;Her ikisinde de aynı klasörü ayarlayın, aksi halde seçilen içerik yüklenmez.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>Günlük klasörünü aç</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>GenLauncherGO günlük dosyalarının bulunduğu klasörü açar.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>GitHub deposu</value></data>
