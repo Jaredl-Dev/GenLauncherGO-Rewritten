@@ -14,20 +14,20 @@ public sealed class WindowsGameExecutableDiscoveryServiceTests
         using var directory = new TestDirectory();
         LauncherPaths paths = TestLauncherPaths.Create(Path.Combine(directory.Path, "Game"));
         CreateGameFile(paths, "generalszh.exe");
-        CreateGameFile(paths, "generalsonlinezh.exe");
         CreateGameFile(paths, "generals.exe");
-        WindowsGameExecutableDiscoveryService service = CreateService(paths);
+        string launcherPath = directory.CreateFile(Path.Combine("genonline", "genonline_launcher.exe"));
+        WindowsGameExecutableDiscoveryService service = CreateService(paths, Path.GetDirectoryName(launcherPath));
 
         IReadOnlyList<BuiltInExecutable> clients = service.GetGameClients();
 
         clients.Should().HaveCount(3);
-        clients[0].ExecutableName.Should().Be("generalsonlinezh.exe");
+        clients[0].ExecutablePath.Should().Be(launcherPath);
         clients[0].Kind.Should().Be(BuiltInExecutableKind.GeneralsOnline);
         clients[0].IsAvailable.Should().BeTrue();
-        clients[1].ExecutableName.Should().Be("generalszh.exe");
+        clients[1].ExecutablePath.Should().Be("generalszh.exe");
         clients[1].Kind.Should().Be(BuiltInExecutableKind.Community);
         clients[1].IsAvailable.Should().BeTrue();
-        clients[2].ExecutableName.Should().Be("generals.exe");
+        clients[2].ExecutablePath.Should().Be("generals.exe");
         clients[2].Kind.Should().Be(BuiltInExecutableKind.Retail);
         clients[2].IsAvailable.Should().BeTrue();
     }
@@ -45,10 +45,10 @@ public sealed class WindowsGameExecutableDiscoveryServiceTests
             service.GetWorldBuilders();
 
         worldBuilders.Should().HaveCount(2);
-        worldBuilders[0].ExecutableName.Should().Be("WorldBuilder.exe");
+        worldBuilders[0].ExecutablePath.Should().Be("WorldBuilder.exe");
         worldBuilders[0].Kind.Should().Be(BuiltInExecutableKind.Retail);
         worldBuilders[0].IsAvailable.Should().BeTrue();
-        worldBuilders[1].ExecutableName.Should().Be("worldbuilderzh.exe");
+        worldBuilders[1].ExecutablePath.Should().Be("worldbuilderzh.exe");
         worldBuilders[1].Kind.Should().Be(BuiltInExecutableKind.Community);
         worldBuilders[1].IsAvailable.Should().BeTrue();
     }
@@ -100,24 +100,28 @@ public sealed class WindowsGameExecutableDiscoveryServiceTests
         var runtimePaths = new LauncherRuntimePathContext(storagePaths, generalsPaths);
         var service = new WindowsGameExecutableDiscoveryService(
             runtimePaths,
-            NullLogger<WindowsGameExecutableDiscoveryService>.Instance);
+            NullLogger<WindowsGameExecutableDiscoveryService>.Instance,
+            () => null);
 
         service.GetGameClients()[0]
             .Should().Match<BuiltInExecutable>(client =>
-                client.ExecutableName == "generalsv.exe" && client.IsAvailable);
+                client.ExecutablePath == "generalsv.exe" && client.IsAvailable);
 
         runtimePaths.SwitchActive(zeroHourPaths);
 
-        service.GetGameClients()[1]
+        service.GetGameClients()[0]
             .Should().Match<BuiltInExecutable>(client =>
-                client.ExecutableName == "generalszh.exe" && client.IsAvailable);
+                client.ExecutablePath == "generalszh.exe" && client.IsAvailable);
     }
 
-    private static WindowsGameExecutableDiscoveryService CreateService(LauncherPaths paths)
+    private static WindowsGameExecutableDiscoveryService CreateService(
+        LauncherPaths paths,
+        string? generalsOnlineInstallLocation = null)
     {
         return new WindowsGameExecutableDiscoveryService(
             TestLauncherPaths.CreateRuntimePathContext(paths),
-            NullLogger<WindowsGameExecutableDiscoveryService>.Instance);
+            NullLogger<WindowsGameExecutableDiscoveryService>.Instance,
+            () => generalsOnlineInstallLocation);
     }
 
     private static void CreateGameFile(LauncherPaths paths, string fileName)

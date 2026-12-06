@@ -8,7 +8,8 @@ namespace GenLauncherGO.Features.Launching;
 internal interface IGameExecutableDiscoveryService
 {
     /// <summary>
-    ///     Gets the built-in game client executables for the active game installation.
+    ///     Gets the built-in game client executables for the active game installation, led by the GeneralsOnline launcher
+    ///     when it is installed.
     /// </summary>
     IReadOnlyList<BuiltInExecutable> GetGameClients();
 

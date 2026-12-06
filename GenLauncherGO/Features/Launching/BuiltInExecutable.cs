@@ -1,21 +1,23 @@
 using System;
+using System.IO;
 using GenLauncherGO.Features.Startup;
 
 namespace GenLauncherGO.Features.Launching;
 
 /// <summary>
-///     Describes one built-in game or World Builder executable discovered in the active game directory.
+///     Describes one built-in game or World Builder executable: a file name in the active game directory, or the full
+///     path of the GeneralsOnline launcher.
 /// </summary>
 internal sealed class BuiltInExecutable
 {
-    public BuiltInExecutable(string executableName, bool isAvailable)
+    public BuiltInExecutable(string executablePath, bool isAvailable)
     {
-        ExecutableName = LauncherFileSystemLayout.NormalizeExecutableFileName(executableName);
-        Kind = ResolveKind(ExecutableName);
+        ExecutablePath = LauncherFileSystemLayout.NormalizeExecutablePath(executablePath);
+        Kind = ResolveKind(Path.GetFileName(ExecutablePath));
         IsAvailable = isAvailable;
     }
 
-    public string ExecutableName { get; }
+    public string ExecutablePath { get; }
 
     public BuiltInExecutableKind Kind { get; }
 
@@ -25,7 +27,7 @@ internal sealed class BuiltInExecutable
     {
         if (string.Equals(
                 executableName,
-                LauncherFileSystemLayout.GeneralsOnlineExecutableFileName,
+                LauncherFileSystemLayout.GeneralsOnlineLauncherFileName,
                 StringComparison.OrdinalIgnoreCase))
         {
             return BuiltInExecutableKind.GeneralsOnline;

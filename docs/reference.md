@@ -2,14 +2,15 @@
 
 ## Supported game clients
 
-The following game clients are automatically detected in the configured game folder:
+The following game clients are automatically detected. GeneralsOnline is found through its own installation; the
+others are found in the configured game folder.
 
 | Game | Client | Executable |
 | --- | --- | --- |
 | Generals or Zero Hour | Retail | `generals.exe` |
 | Generals | TheSuperHackers | `generalsv.exe` |
 | Zero Hour | TheSuperHackers | `generalszh.exe` |
-| Zero Hour | GeneralsOnline | `generalsonlinezh.exe` |
+| Generals or Zero Hour | GeneralsOnline | `genonline_launcher.exe` |
 
 ## Supported World Builders
 

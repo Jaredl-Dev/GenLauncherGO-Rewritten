@@ -54,7 +54,7 @@ internal sealed class LauncherExecutableSelectionService
         var options = builtIns
             .Select((executable, index) => new ExecutableOption(
                 GetGameClientDisplayName(executable.Kind),
-                executable.ExecutableName,
+                executable.ExecutablePath,
                 executable.IsAvailable,
                 true,
                 isGeneralsOnline: executable.Kind == BuiltInExecutableKind.GeneralsOnline,
@@ -91,7 +91,7 @@ internal sealed class LauncherExecutableSelectionService
         var options = builtIns
             .Select((executable, index) => new ExecutableOption(
                 GetWorldBuilderDisplayName(executable.Kind),
-                executable.ExecutableName,
+                executable.ExecutablePath,
                 executable.IsAvailable,
                 true,
                 groupDisplayName: _stringLocalizer["BuiltInExecutables"],

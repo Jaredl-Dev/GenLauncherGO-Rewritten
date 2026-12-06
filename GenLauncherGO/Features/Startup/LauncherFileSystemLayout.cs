@@ -48,7 +48,10 @@ internal static class LauncherFileSystemLayout
 
     private const string GeneralsCommunityExecutableFileName = "generalsv.exe";
 
-    public const string GeneralsOnlineExecutableFileName = "generalsonlinezh.exe";
+    /// <summary>
+    ///     The GeneralsOnline launcher, which serves both games from its own installation rather than the game folder.
+    /// </summary>
+    public const string GeneralsOnlineLauncherFileName = "genonline_launcher.exe";
 
     public const string RetailGameExecutableFileName = "generals.exe";
 
@@ -66,7 +69,6 @@ internal static class LauncherFileSystemLayout
 
     private static readonly IReadOnlyList<string> _zeroHourGameExecutableNames = Array.AsReadOnly<string>(
     [
-        GeneralsOnlineExecutableFileName,
         ZeroHourCommunityExecutableFileName,
         RetailGameExecutableFileName
     ]);
@@ -106,7 +108,7 @@ internal static class LauncherFileSystemLayout
     ]);
 
     /// <summary>
-    ///     Gets the built-in game executables accepted for a managed game, in launcher display order.
+    ///     Gets the built-in game executables found in a managed game's folder, in launcher display order.
     /// </summary>
     public static IReadOnlyList<string> GetBuiltInGameExecutableNames(SupportedGame managedGame)
     {
