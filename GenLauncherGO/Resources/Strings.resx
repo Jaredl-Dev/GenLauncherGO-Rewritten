@@ -285,6 +285,7 @@
     <data name="GeneralsOnlineDiscord" xml:space="preserve"><value>GeneralsOnline Discord</value></data>
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>Open the GeneralsOnline Discord server.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>Set windowed or fullscreen mode in the GeneralsOnline launcher.</value></data>
+    <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>The GeneralsOnline launcher is already open. Close it, then launch again so GenLauncherGO can start it with your selection.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>Open logs folder</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>Open the folder containing GenLauncherGO log files.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>GitHub repository</value></data>

@@ -285,6 +285,7 @@
     <data name="GeneralsOnlineDiscord" xml:space="preserve"><value>GeneralsOnline Discord</value></data>
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>打开 GeneralsOnline Discord 服务器。</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>请在 GeneralsOnline 启动器中设置窗口或全屏模式。</value></data>
+    <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>GeneralsOnline 启动器已经打开。请关闭它后重新启动，让 GenLauncherGO 按你的选择启动它。</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>打开日志文件夹</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>打开包含 GenLauncherGO 日志文件的文件夹。</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>GitHub 仓库</value></data>

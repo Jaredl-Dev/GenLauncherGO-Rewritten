@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -118,7 +120,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         ArgumentNullException.ThrowIfNull(activeProgressTargets);
         ArgumentNullException.ThrowIfNull(owner);
 
-        if (!await TryBeginLaunchAsync(request.TargetKind))
+        if (!await TryBeginLaunchAsync(request))
         {
             return false;
         }
@@ -142,7 +144,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
     /// <summary>
     ///     Marks the requested launch target as running when no conflicting launch workflow is active.
     /// </summary>
-    private async Task<bool> TryBeginLaunchAsync(GameLaunchTargetKind targetKind)
+    private async Task<bool> TryBeginLaunchAsync(LauncherLaunchRequest request)
     {
         if (_isLaunchVerificationRunning)
         {
@@ -167,12 +169,21 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
             return false;
         }
 
-        if (targetKind == GameLaunchTargetKind.GameClient)
+        if (request.TargetKind == GameLaunchTargetKind.GameClient)
         {
             if (_isGameRunning)
             {
                 await ShowErrorAsync(_stringLocalizer["LaunchAborted"], _stringLocalizer["GameRunning"]);
                 _logger.LogInformation("Game client launch was blocked because the game is already running.");
+                return false;
+            }
+
+            if (request.UseGeneralsOnline && IsGeneralsOnlineLauncherRunning())
+            {
+                await ShowErrorAsync(
+                    _stringLocalizer["LaunchAborted"],
+                    _stringLocalizer["GeneralsOnlineLauncherRunning"]);
+                _logger.LogInformation("GeneralsOnline launch was blocked because its launcher is already open.");
                 return false;
             }
 
@@ -191,6 +202,25 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         _isWorldBuilderRunning = true;
         OnPropertyChanged(nameof(IsLaunchInProgress));
         return true;
+    }
+
+    /// <summary>
+    ///     Determines whether a GeneralsOnline launcher is already open.
+    /// </summary>
+    /// <remarks>
+    ///     Starting a second one only brings the open window to the front and exits, dropping every argument. The selected
+    ///     content would be deployed and cleaned up again within a second, while the user plays from the open launcher.
+    /// </remarks>
+    private static bool IsGeneralsOnlineLauncherRunning()
+    {
+        Process[] processes = Process.GetProcessesByName(
+            Path.GetFileNameWithoutExtension(LauncherFileSystemLayout.GeneralsOnlineLauncherFileName));
+        foreach (Process process in processes)
+        {
+            process.Dispose();
+        }
+
+        return processes.Length > 0;
     }
 
     private async Task<bool> LaunchCoreAsync(

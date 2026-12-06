@@ -22,6 +22,8 @@ GenLauncherGO starts GeneralsOnline through the GeneralsOnline launcher, which k
 - Windowed or fullscreen mode is set in the GeneralsOnline launcher.
 - The selected content stays in the game folder until you close the GeneralsOnline launcher, so you can press **Play**
   again. With **Hide launcher while the game is running** on, GenLauncherGO stays hidden until then.
+- Close an open GeneralsOnline launcher before launching from GenLauncherGO, so it can start the launcher with your
+  selection and game arguments.
 
 ## Supported World Builders
 

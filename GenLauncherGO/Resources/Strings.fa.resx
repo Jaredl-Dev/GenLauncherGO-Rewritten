@@ -285,6 +285,7 @@
     <data name="GeneralsOnlineDiscord" xml:space="preserve"><value>Discord رسمی GeneralsOnline</value></data>
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>سرور Discord رسمی GeneralsOnline را باز کنید.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>حالت پنجره‌ای یا تمام‌صفحه را در لانچر GeneralsOnline تنظیم کنید.</value></data>
+    <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>لانچر GeneralsOnline از قبل باز است. آن را ببندید و دوباره اجرا کنید تا GenLauncherGO بتواند آن را با انتخاب شما اجرا کند.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>بازکردن پوشه گزارش‌ها</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>پوشه حاوی فایل‌های گزارش GenLauncherGO را باز کنید.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>مخزن GitHub</value></data>

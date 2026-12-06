@@ -285,6 +285,7 @@
     <data name="GeneralsOnlineDiscord" xml:space="preserve"><value>Discord GeneralsOnline</value></data>
     <data name="GeneralsOnlineDiscordToolTip" xml:space="preserve"><value>Відкриває Discord-сервер GeneralsOnline.</value></data>
     <data name="GeneralsOnlineWindowedModeDisabledToolTip" xml:space="preserve"><value>Виберіть віконний або повноекранний режим у лаунчері GeneralsOnline.</value></data>
+    <data name="GeneralsOnlineLauncherRunning" xml:space="preserve"><value>Лаунчер GeneralsOnline уже відкрито. Закрийте його й запустіть знову, щоб GenLauncherGO відкрив його з вашим вибором.</value></data>
     <data name="OpenLogsFolder" xml:space="preserve"><value>Відкрити папку журналів</value></data>
     <data name="OpenLogsFolderToolTip" xml:space="preserve"><value>Відкриває папку з файлами журналів GenLauncherGO.</value></data>
     <data name="GitHubRepository" xml:space="preserve"><value>Репозиторій GitHub</value></data>
