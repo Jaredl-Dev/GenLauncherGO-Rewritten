@@ -20,9 +20,27 @@ internal static class LauncherGameArgumentService
     public const string QuickStartArgument = "-quickstart";
 
     /// <summary>
-    ///     The GeneralsOnline game argument that disables its community data patch for the current launch.
+    ///     The GeneralsOnline launcher switch that selects the game it opens on, <c>generals</c> or <c>zerohour</c>.
     /// </summary>
-    public const string GeneralsOnlineDisableCommunityDataPatchArgument = "-disableCommunityDataPatch";
+    /// <remarks>
+    ///     The launcher handles its own <c>--</c> switches and forwards every other argument to the game client, ahead of
+    ///     the <c>-setCwd</c> it adds for its own game folder.
+    /// </remarks>
+    public const string GeneralsOnlineGameArgument = "--game";
+
+    /// <summary>
+    ///     The GeneralsOnline client settings overlay that leaves out the community data patch for one launch.
+    /// </summary>
+    /// <remarks>
+    ///     <c>-settings</c> layers inline JSON over the client's <c>settings.client.json</c> without saving it. Its
+    ///     <c>data.include</c> replaces the pack list the launcher writes at every Play, and the relative <c>data</c>
+    ///     entry loads every pack in the client's own <c>data</c> folder, so it keeps working across client updates. Any
+    ///     other pack the launcher would add, such as a future map pack, is left out as well. Windows command-line
+    ///     quoting hands the launcher the bare JSON, and the launcher quotes it again when it forwards it to the client.
+    /// </remarks>
+    public const string GeneralsOnlineWithoutCommunityDataPatchArgument = """
+        -settings "{\"data\":{\"include\":[\"data\"]}}"
+        """;
 
     /// <summary>
     ///     Adds or removes a command-line argument.

@@ -341,7 +341,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         string gameArguments = gamePreferences.GameArguments;
         if (request.UseGeneralsOnline)
         {
-            gameArguments = CreateGeneralsOnlineArguments(request, gameArguments);
+            gameArguments = CreateGeneralsOnlineArguments(request, launchPaths.Game, gameArguments);
         }
 
         return GameLaunchRequest.ForGameClient(
@@ -349,29 +349,51 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
             gameArguments);
     }
 
+    /// <summary>
+    ///     Builds the GeneralsOnline launcher command line: its own switch that selects the managed game, followed by the
+    ///     game arguments it forwards to the client.
+    /// </summary>
     private static string CreateGeneralsOnlineArguments(
         LauncherLaunchRequest request,
+        SupportedGame game,
         string gameArguments)
     {
-        string arguments = LauncherGameArgumentService.SetArgumentEnabled(
+        List<string> arguments =
+        [
+            LauncherGameArgumentService.GeneralsOnlineGameArgument,
+            GetGeneralsOnlineGameName(game)
+        ];
+
+        // The GeneralsOnline launcher applies its own windowed or fullscreen setting.
+        string clientArguments = LauncherGameArgumentService.SetArgumentEnabled(
             gameArguments,
             LauncherGameArgumentService.WindowedArgument,
             false);
-
-        if (ShouldDisableBaseGameScriptFiles(request))
+        if (!string.IsNullOrWhiteSpace(clientArguments))
         {
-            arguments = LauncherGameArgumentService.SetArgumentEnabled(
-                arguments,
-                LauncherGameArgumentService.GeneralsOnlineDisableCommunityDataPatchArgument,
-                true);
+            arguments.Add(clientArguments);
         }
 
-        return arguments;
+        // Last, so this overlay wins over any data pack list in the user's own arguments.
+        if (ShouldDisableBaseGameScriptFiles(request))
+        {
+            arguments.Add(LauncherGameArgumentService.GeneralsOnlineWithoutCommunityDataPatchArgument);
+        }
+
+        return string.Join(' ', arguments);
     }
 
     private static bool ShouldDisableBaseGameScriptFiles(LauncherLaunchRequest request)
     {
         return request.ActiveVersions.Any(version => version.ModificationType == ModificationType.Mod);
+    }
+
+    /// <summary>
+    ///     Gets the name GeneralsOnline gives a game, both in its <c>--game</c> switch and in its game folder settings.
+    /// </summary>
+    private static string GetGeneralsOnlineGameName(SupportedGame game)
+    {
+        return PerGame.Select(game, "generals", "zerohour", nameof(game));
     }
 
     /// <summary>

@@ -12,6 +12,17 @@ others are found in the configured game folder.
 | Zero Hour | TheSuperHackers | `generalszh.exe` |
 | Generals or Zero Hour | GeneralsOnline | `genonline_launcher.exe` |
 
+## GeneralsOnline
+
+GenLauncherGO starts GeneralsOnline through the GeneralsOnline launcher, which keeps its own updates and settings:
+
+- **Launch Game** opens the GeneralsOnline launcher on the selected game. Press **Play** there when you're ready.
+- With a mod selected, the GeneralsOnline community patch is left out for that session to avoid compatibility issues
+  with the mod. The community patch setting in GeneralsOnline isn't changed.
+- Windowed or fullscreen mode is set in the GeneralsOnline launcher.
+- The selected content stays in the game folder until you close the GeneralsOnline launcher, so you can press **Play**
+  again. With **Hide launcher while the game is running** on, GenLauncherGO stays hidden until then.
+
 ## Supported World Builders
 
 World Builder support is optional.
