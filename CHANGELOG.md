@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes in versions up to and including 1.1.1 were not recorded.
 
+## [1.4.0] - 2026-12-06
+
+> **Note:** To play GeneralsOnline, GenLauncherGO now requires the GeneralsOnline beta update and its new launcher.
+> The alpha version of GeneralsOnline and its launcher are no longer supported.
+
+### Added
+
+- Support for the GeneralsOnline beta and its new launcher, including mods. GenLauncherGO finds the installed launcher
+  outside the game folder.
+- GeneralsOnline is now available for Generals as well as Zero Hour.
+
+### Removed
+
+- Support for the pre-beta (alpha) GeneralsOnline client and launcher for Zero Hour.
+
 ## [1.3.0] - 2026-11-19
 
 > **Highlights**
