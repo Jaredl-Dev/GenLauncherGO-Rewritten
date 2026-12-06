@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes in versions up to and including 1.1.1 were not recorded.
 
+## [1.4.1] - 2026-12-06
+
+> **Note:** To get this update without waiting up to a day, delete
+> `GenLauncherGO Data\LastApplicationUpdateCheckUtc.txt` in your launcher folder and restart GenLauncherGO.
+
+### Changed
+
+- GenLauncherGO now checks for updates every time it starts instead of once a day.
+
 ## [1.4.0] - 2026-12-06
 
 > **Note:** To play GeneralsOnline, GenLauncherGO now requires the GeneralsOnline beta update and its new launcher.
