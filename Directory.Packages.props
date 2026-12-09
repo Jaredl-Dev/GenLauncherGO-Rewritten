@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <VelopackVersion>1.2.161</VelopackVersion>
     <!-- The static generator emits code against YamlDotNet's internals and ships in lockstep with it. -->
-    <YamlDotNetVersion>18.1.0</YamlDotNetVersion>
+    <YamlDotNetVersion>18.1.1</YamlDotNetVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Avalonia" Version="12.2.1" />
