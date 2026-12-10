@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes in versions up to and including 1.1.1 were not recorded.
 
+## [1.4.2] - 2026-12-10
+
+### Fixed
+
+- Adding an add-on from files while another is enabled no longer shows the new add-on twice in place of the
+  enabled one. The cause was a bug in Avalonia, the UI framework GenLauncherGO uses, fixed in Avalonia 12.2.1.
+
 ## [1.4.1] - 2026-12-06
 
 > **Note:** To get this update without waiting up to a day, delete
