@@ -103,15 +103,25 @@ public sealed class WindowsGameExecutableDiscoveryServiceTests
             NullLogger<WindowsGameExecutableDiscoveryService>.Instance,
             () => null);
 
-        service.GetGameClients()[0]
-            .Should().Match<BuiltInExecutable>(client =>
-                client.ExecutablePath == "generalsv.exe" && client.IsAvailable);
+        AssertUnavailableGeneralsOnlineFollowedBy(service.GetGameClients(), "generalsv.exe");
 
         runtimePaths.SwitchActive(zeroHourPaths);
 
-        service.GetGameClients()[0]
+        AssertUnavailableGeneralsOnlineFollowedBy(service.GetGameClients(), "generalszh.exe");
+    }
+
+    private static void AssertUnavailableGeneralsOnlineFollowedBy(
+        IReadOnlyList<BuiltInExecutable> clients,
+        string expectedAvailableExecutablePath)
+    {
+        clients[0]
             .Should().Match<BuiltInExecutable>(client =>
-                client.ExecutablePath == "generalszh.exe" && client.IsAvailable);
+                client.ExecutablePath == "genonline_launcher.exe" &&
+                client.Kind == BuiltInExecutableKind.GeneralsOnline &&
+                !client.IsAvailable);
+        clients[1]
+            .Should().Match<BuiltInExecutable>(client =>
+                client.ExecutablePath == expectedAvailableExecutablePath && client.IsAvailable);
     }
 
     private static WindowsGameExecutableDiscoveryService CreateService(

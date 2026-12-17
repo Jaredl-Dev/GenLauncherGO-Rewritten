@@ -25,10 +25,7 @@ internal sealed class BuiltInExecutable
 
     private static BuiltInExecutableKind ResolveKind(string executableName)
     {
-        if (string.Equals(
-                executableName,
-                LauncherFileSystemLayout.GeneralsOnlineLauncherFileName,
-                StringComparison.OrdinalIgnoreCase))
+        if (LauncherFileSystemLayout.IsGeneralsOnlineLauncherFileName(executableName))
         {
             return BuiltInExecutableKind.GeneralsOnline;
         }

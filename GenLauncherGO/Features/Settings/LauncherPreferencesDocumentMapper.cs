@@ -193,7 +193,7 @@ internal static class LauncherPreferencesDocumentMapper
             AdvertisingPositionInList = Math.Max(0, preferences.AdvertisingPositionInList),
             CustomGameClients = NormalizeCustomExecutables(
                 preferences.CustomGameClients,
-                LauncherFileSystemLayout.GetBuiltInGameExecutableNames(game),
+                LauncherFileSystemLayout.GetBuiltInGameExecutablePaths(game),
                 gameDirectory),
             CustomWorldBuilders = NormalizeCustomExecutables(
                 preferences.CustomWorldBuilders,

@@ -48,16 +48,10 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
     public IReadOnlyList<BuiltInExecutable> GetGameClients()
     {
         LauncherPaths paths = _runtimePathContext.ActivePaths;
-        IReadOnlyList<string> gameFolderExecutableNames =
-            LauncherFileSystemLayout.GetBuiltInGameExecutableNames(paths.Game);
-
-        // GeneralsOnline is listed only from its installation. A file of the same name in the game folder is most
-        // likely another program, which must not receive GeneralsOnline's arguments.
-        string? generalsOnlineLauncherPath = ResolveGeneralsOnlineLauncherPath();
         return Discover(
-            generalsOnlineLauncherPath == null
-                ? gameFolderExecutableNames
-                : [generalsOnlineLauncherPath, .. gameFolderExecutableNames],
+            LauncherFileSystemLayout.GetBuiltInGameExecutablePaths(
+                paths.Game,
+                ResolveGeneralsOnlineLauncherPath()),
             paths);
     }
 
@@ -89,8 +83,11 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
     {
         try
         {
-            string fullPath = LauncherFileSystemLayout.ResolveExecutablePath(paths.GameDirectory, executablePath);
-            return File.Exists(fullPath) &&
+            return LauncherFileSystemLayout.TryResolveExecutablePath(
+                       paths.GameDirectory,
+                       executablePath,
+                       out string fullPath) &&
+                   File.Exists(fullPath) &&
                    !FileSystemPathSafety.ExistingPathChainContainsReparsePoint(fullPath, "Executable paths");
         }
         catch (Exception exception) when (
@@ -152,7 +149,7 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
         catch (Exception exception) when (
             exception is IOException or SecurityException or UnauthorizedAccessException)
         {
-            // GeneralsOnline is optional; an unreadable entry leaves it out of the list.
+            // GeneralsOnline is optional; an unreadable entry leaves it marked unavailable.
             return null;
         }
     }

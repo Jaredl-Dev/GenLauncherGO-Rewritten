@@ -108,15 +108,33 @@ internal static class LauncherFileSystemLayout
     ]);
 
     /// <summary>
-    ///     Gets the built-in game executables found in a managed game's folder, in launcher display order.
+    ///     Gets the built-in game client executables for a managed game, led by the GeneralsOnline launcher, in launcher
+    ///     display order.
     /// </summary>
-    public static IReadOnlyList<string> GetBuiltInGameExecutableNames(SupportedGame managedGame)
+    public static IReadOnlyList<string> GetBuiltInGameExecutablePaths(
+        SupportedGame managedGame,
+        string? generalsOnlineLauncherPath = null)
     {
-        return PerGame.Select(
+        IReadOnlyList<string> gameFolderExecutableNames = PerGame.Select(
             managedGame,
             _generalsGameExecutableNames,
             _zeroHourGameExecutableNames,
             nameof(managedGame));
+        string resolvedGeneralsOnlinePath = string.IsNullOrWhiteSpace(generalsOnlineLauncherPath)
+            ? GeneralsOnlineLauncherFileName
+            : generalsOnlineLauncherPath;
+        return [resolvedGeneralsOnlinePath, .. gameFolderExecutableNames];
+    }
+
+    /// <summary>
+    ///     Determines whether a file name identifies the GeneralsOnline launcher executable.
+    /// </summary>
+    public static bool IsGeneralsOnlineLauncherFileName(string? executableName)
+    {
+        return string.Equals(
+            executableName,
+            GeneralsOnlineLauncherFileName,
+            StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -185,7 +203,35 @@ internal static class LauncherFileSystemLayout
     /// </summary>
     public static string ResolveExecutablePath(string gameDirectory, string executablePath)
     {
-        return LexicalPath.ResolvePath(gameDirectory, NormalizeExecutablePath(executablePath));
+        if (!TryResolveExecutablePath(gameDirectory, executablePath, out string fullPath))
+        {
+            throw new ArgumentException(
+                "The GeneralsOnline launcher must be resolved from its own installation.",
+                nameof(executablePath));
+        }
+
+        return fullPath;
+    }
+
+    /// <summary>
+    ///     Resolves a registered executable when it has a resolvable game-folder or installation path.
+    /// </summary>
+    public static bool TryResolveExecutablePath(
+        string gameDirectory,
+        string executablePath,
+        out string fullPath)
+    {
+        string normalizedPath = NormalizeExecutablePath(executablePath);
+        // GeneralsOnline only runs from its own installation; never resolve an unrooted name inside the game folder.
+        if (!Path.IsPathFullyQualified(normalizedPath) &&
+            IsGeneralsOnlineLauncherFileName(normalizedPath))
+        {
+            fullPath = string.Empty;
+            return false;
+        }
+
+        fullPath = LexicalPath.ResolvePath(gameDirectory, normalizedPath);
+        return true;
     }
 
     /// <summary>
