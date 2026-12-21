@@ -51,8 +51,9 @@ takes longer for large mods and needs enough free space for a temporary second c
 
 ## Launcher folder layout
 
-The portable package keeps its update machinery beside the root launcher, and the launcher creates one user-owned
-`GenLauncherGO Data` folder there when it starts. In the table below, `<game>` is either `C&C Generals Data` or
+The portable zip extracts to a single `GenLauncherGO` folder, which keeps its update machinery beside the root launcher.
+The launcher creates one user-owned `GenLauncherGO Data` folder there when it starts. In the table below, paths are
+relative to the folder holding the root `GenLauncherGO.exe`, `<game>` is either `C&C Generals Data` or
 `C&C Zero Hour Data`, and `<name>` identifies a content entry.
 
 | Path | Purpose |

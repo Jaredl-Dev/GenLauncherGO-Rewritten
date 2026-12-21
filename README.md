@@ -33,9 +33,9 @@ installations as clean as possible. This codebase is a complete rewrite of
 ### Steps
 
 1. Extract the complete `GenLauncherGO-win-Portable.zip` outside any game installation, ideally on that same drive.
-   Keep its files and folders together.
-2. Run the root `GenLauncherGO.exe` and select one or both game installation folders. Each must contain at least one
-   of the game's core data archives:
+   Keep the `GenLauncherGO` folder it contains, and everything in it, together.
+2. Run `GenLauncherGO.exe` in that `GenLauncherGO` folder (not the one in `current`) and select one or both game
+   installation folders. Each must contain at least one of the game's core data archives:
    - Generals: `INI.big`, `W3D.big`, `Textures.big`, `Terrain.big`, or `Window.big`
    - Zero Hour: `INIZH.big`, `W3DZH.big`, `TexturesZH.big`, `TerrainZH.big`, or `WindowZH.big`
 3. Choose a game client and the content you want to use, then launch the game or World Builder.

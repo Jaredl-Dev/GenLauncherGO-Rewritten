@@ -140,10 +140,11 @@ internal static class PackageRelease
             "--msi", "false",
             "--outputDir", workingReleaseDirectory);
 
+        string portableArchiveName = GetPortableArchiveName(packageId);
         string[] requiredAssetNames =
         [
             $"{packageId}-{version}-full.nupkg",
-            $"{packageId}-{Channel}-Portable.zip",
+            portableArchiveName,
             $"releases.{Channel}.json"
         ];
         foreach (string assetName in requiredAssetNames)
@@ -154,7 +155,15 @@ internal static class PackageRelease
                 throw new FileNotFoundException($"Velopack did not produce the required release asset {assetName}.");
             }
 
-            File.Copy(assetPath, Path.Combine(uploadDirectory, assetName));
+            string uploadPath = Path.Combine(uploadDirectory, assetName);
+            if (string.Equals(assetName, portableArchiveName, StringComparison.Ordinal))
+            {
+                WrapPortableArchive(assetPath, uploadPath, packageId);
+            }
+            else
+            {
+                File.Copy(assetPath, uploadPath);
+            }
         }
 
         string deltaName = $"{packageId}-{version}-delta.nupkg";
@@ -226,20 +235,45 @@ internal static class PackageRelease
         Directory.CreateDirectory(fullPath);
     }
 
+    private static string GetPortableArchiveName(string packageId)
+    {
+        return $"{packageId}-{Channel}-Portable.zip";
+    }
+
+    /// <summary>
+    ///     Copies Velopack's portable archive with every entry placed inside one folder, so extracting it in place or
+    ///     dragging its contents out never scatters the launcher's files among the user's own.
+    /// </summary>
+    private static void WrapPortableArchive(string sourcePath, string destinationPath, string folderName)
+    {
+        using ZipArchive source = ZipFile.OpenRead(sourcePath);
+        using ZipArchive destination = ZipFile.Open(destinationPath, ZipArchiveMode.Create);
+        foreach (ZipArchiveEntry entry in source.Entries)
+        {
+            ZipArchiveEntry wrappedEntry = destination.CreateEntry($"{folderName}/{entry.FullName}", CompressionLevel.Optimal);
+            // Velopack fixes its entry timestamps, so keeping them keeps the wrapped archive reproducible.
+            wrappedEntry.LastWriteTime = entry.LastWriteTime;
+            using Stream input = entry.Open();
+            using Stream output = wrappedEntry.Open();
+            input.CopyTo(output);
+        }
+    }
+
     private static void VerifyPortableArchive(string uploadDirectory, string packageId)
     {
-        using ZipArchive archive = ZipFile.OpenRead(Path.Combine(uploadDirectory, $"{packageId}-{Channel}-Portable.zip"));
+        using ZipArchive archive = ZipFile.OpenRead(Path.Combine(uploadDirectory, GetPortableArchiveName(packageId)));
         string[] entries = archive.Entries.Select(entry => entry.FullName.Replace('\\', '/').TrimStart('/')).ToArray();
-        string[] expectedEntries =
+        string[] launcherEntries =
         [
             ".portable", $"{packageId}.exe", "Update.exe", $"current/{packageId}.exe", "current/LICENSE", "current/sq.version",
             "current/av_libglesv2.dll", "current/libHarfBuzzSharp.dll", "current/libSkiaSharp.dll"
         ];
+        string[] expectedEntries = launcherEntries.Select(entry => $"{packageId}/{entry}").ToArray();
         if (!entries.Order(StringComparer.OrdinalIgnoreCase)
                 .SequenceEqual(expectedEntries.Order(StringComparer.OrdinalIgnoreCase), StringComparer.OrdinalIgnoreCase))
         {
             throw new InvalidDataException(
-                "The portable archive does not have the expected root stub, updater, marker, current app, native libraries, license, and version metadata layout.");
+                $"The portable archive does not have the expected {packageId} folder holding the root stub, updater, marker, current app, native libraries, license, and version metadata layout.");
         }
 
         if (entries.Any(entry => entry.Split('/').Contains("GenLauncherGO Data", StringComparer.OrdinalIgnoreCase)))

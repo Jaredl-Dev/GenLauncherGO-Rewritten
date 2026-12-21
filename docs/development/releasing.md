@@ -38,7 +38,9 @@ and packages only a full release, which local test feeds need:
 dotnet run --file ./eng/package-release.cs --no-cache -- --bootstrap
 ```
 
-Local output goes to `artifacts/release`; the script does not upload anything.
+Local output goes to `artifacts/release`; the script does not upload anything. It also rewrites Velopack's portable zip
+so every entry sits inside one `GenLauncherGO` folder, which keeps an in-place extraction from scattering the
+launcher's files.
 
 CI runs the `--bootstrap` command on every push and keeps that run's portable zip as a workflow artifact for 14 days,
 so any pushed commit's build can be downloaded from its CI run for testing.

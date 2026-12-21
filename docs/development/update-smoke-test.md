@@ -28,12 +28,14 @@ startup completes.
 
 ## Apply the update
 
-1. Extract `version-a\GenLauncherGO-win-Portable.zip` to a new `installed` directory. In it, create
-   `GenLauncherGO Data\update-smoke-sentinel.txt` and put recognizable text in it.
-2. Run the root `installed\GenLauncherGO.exe` and complete first-run setup.
+1. Extract `version-a\GenLauncherGO-win-Portable.zip` to a new `installed` directory, which creates
+   `installed\GenLauncherGO`. In that folder, create `GenLauncherGO Data\update-smoke-sentinel.txt` and put
+   recognizable text in it.
+2. Run the root `installed\GenLauncherGO\GenLauncherGO.exe` and complete first-run setup.
 3. Keep the launcher window focused: the update-ready dialog appears only while the launcher is the active window.
    Wait for the dialog, choose **Restart now**, and allow the old process to exit.
-4. Confirm GenLauncherGO restarts and `installed\current\sq.version` identifies the higher test version.
+4. Confirm GenLauncherGO restarts and `installed\GenLauncherGO\current\sq.version` identifies the higher test
+   version.
 5. Confirm `GenLauncherGO Data\update-smoke-sentinel.txt` still exists with unchanged contents.
 
 To rerun, start again from a fresh extraction of the `version-a` archive. A reused installation keeps the update it
