@@ -67,10 +67,6 @@ internal sealed class InitWindowViewModel
     /// <returns>A task that completes when startup has either completed or aborted.</returns>
     public async Task StartAsync()
     {
-        await Task.Run(() => _launcherPathResolver.PrepareGameDirectories(
-            _runtimeContext.LauncherPaths,
-            true));
-
         bool connected = await PrepareLauncherAsync();
         if (_startupAborted)
         {
@@ -88,6 +84,13 @@ internal sealed class InitWindowViewModel
     public async Task<bool> PrepareLauncherAsync()
     {
         LauncherPaths paths = _runtimeContext.LauncherPaths;
+        _runtimeContext.ApplyActiveGameDefaults();
+
+        // Nothing before the catalog needs the answer, so the check runs while the folders are prepared.
+        Task<bool> connectionCheck = CheckConnectionAsync();
+
+        await Task.Run(() => _launcherPathResolver.PrepareGameDirectories(paths, true));
+
         // Recovery writes to the game folder, so a folder the launcher cannot change must stop startup before it.
         if (!await RetryUntilSucceededAsync(
                 () => _gameFolderWriteAccess.EnsureWritableAsync(paths, CancellationToken.None),
@@ -106,9 +109,8 @@ internal sealed class InitWindowViewModel
         }
 
         _runtimeContext.GameFolderRecovered = true;
-        _runtimeContext.ApplyActiveGameDefaults();
 
-        bool connected = await CheckConnectionAsync();
+        bool connected = await connectionCheck;
 
         await _catalog.InitDataAsync(
             CreateRemoteManifestUri(connected),

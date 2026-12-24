@@ -12,7 +12,7 @@ namespace GenLauncherGO.Shared.Remote;
 internal sealed class HttpRemoteConnectionProbe : IRemoteConnectionProbe
 {
     private static readonly HttpClient _sharedHttpClient =
-        SharedHttpClientFactory.Create(TimeSpan.FromSeconds(30));
+        SharedHttpClientFactory.CreateForCatalog(TimeSpan.FromSeconds(30));
 
     private readonly HttpClient _httpClient;
     private readonly ILogger<HttpRemoteConnectionProbe> _logger;
