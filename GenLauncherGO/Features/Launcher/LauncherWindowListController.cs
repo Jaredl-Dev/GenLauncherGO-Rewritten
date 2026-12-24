@@ -27,6 +27,11 @@ internal sealed class LauncherWindowListController
 
     private bool _initialized;
 
+    /// <summary>
+    ///     The modification the last <see cref="Initialize" /> restored, until the list reports a selection change.
+    /// </summary>
+    private ModificationViewModel? _restoredSelection;
+
     public LauncherWindowListController(
         MainWindowViewModel viewModel,
         LauncherRuntimeContext runtimeContext,
@@ -47,6 +52,7 @@ internal sealed class LauncherWindowListController
     public void Initialize()
     {
         UpdateVisuals();
+        _restoredSelection = _viewModel.SelectedModifications.FirstOrDefault();
         _initialized = true;
     }
 
@@ -166,7 +172,18 @@ internal sealed class LauncherWindowListController
         IReadOnlyList<ModificationViewModel> addedModifications = ResolveSelectionChange(e.AddedItems);
         IReadOnlyList<ModificationViewModel> removedModifications = ResolveSelectionChange(e.RemovedItems);
 
+        ModificationViewModel? restoredSelection = _restoredSelection;
+        _restoredSelection = null;
+
         ModificationViewModel? addedModification = addedModifications.FirstOrDefault();
+        if (addedModification != null && ReferenceEquals(addedModification, restoredSelection))
+        {
+            // The list reports the restored selection when it first shows that tile. Its theme is already applied and
+            // its patches and add-ons already requested; repeating that would only delay the window.
+            RestoreFocuses();
+            return;
+        }
+
         if (addedModification != null)
         {
             _viewModel.SelectContent(addedModification);

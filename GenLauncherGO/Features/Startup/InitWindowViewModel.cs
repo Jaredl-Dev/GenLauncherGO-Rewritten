@@ -120,18 +120,7 @@ internal sealed class InitWindowViewModel
             connected = false;
         }
 
-        if (connected)
-        {
-            LauncherContent? lastActivatedMod = _catalog.Data.GetSelectedMod();
-
-            if (lastActivatedMod != null)
-            {
-                await _catalog.ReadPatchesAndAddonsForModAsync(
-                    lastActivatedMod.ContentKey,
-                    CancellationToken.None);
-            }
-        }
-        else
+        if (!connected)
         {
             await _startupDialogService.ShowMessageAsync(
                 _stringLocalizer["Info"],
