@@ -1290,9 +1290,8 @@
                             Background="{DynamicResource GenLauncherDarkBackGround}"
                             BorderBrush="{DynamicResource GenLauncherBorderColor}"
                             BorderThickness="2">
-                        <Grid RowDefinitions="Auto,Auto,34,Auto">
-                            <TextBlock Grid.Row="0"
-                                       Margin="0,0,0,16"
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Margin="0,0,0,16"
                                        HorizontalAlignment="Center"
                                        FontSize="24"
                                        FontWeight="Bold"
@@ -1300,19 +1299,13 @@
                                        Text="{Binding RunningProcessTitle}"
                                        TextAlignment="Center"
                                        TextWrapping="Wrap" />
-                            <TextBlock Grid.Row="1"
-                                       Margin="0,0,0,20"
+                            <TextBlock Margin="0,0,0,20"
                                        HorizontalAlignment="Stretch"
                                        FontSize="18"
                                        Text="{Binding RunningProcessStatusText}"
                                        TextAlignment="Center"
                                        TextWrapping="Wrap" />
-                            <ProgressBar Grid.Row="2"
-                                         Height="12"
-                                         Margin="30,0,30,22"
-                                         IsIndeterminate="True" />
-                            <Button Grid.Row="3"
-                                    MinWidth="260"
+                            <Button MinWidth="260"
                                     MinHeight="46"
                                     Padding="18,4"
                                     HorizontalAlignment="Center"
@@ -1322,7 +1315,7 @@
                                            TextAlignment="Center"
                                            TextWrapping="Wrap" />
                             </Button>
-                        </Grid>
+                        </StackPanel>
                     </Border>
                 </Grid>
             </Grid>

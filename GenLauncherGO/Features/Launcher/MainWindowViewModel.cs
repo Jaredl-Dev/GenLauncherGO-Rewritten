@@ -269,7 +269,10 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     private bool IsGeneralsOnlineSelected => SelectedGameClientOption?.IsGeneralsOnline == true;
 
-    public bool IsLoadingIndicatorVisible => !MainControlsEnabled;
+    /// <summary>
+    ///     Gets whether the loading animation shows. It stops while the launched program runs, to avoid redraws then.
+    /// </summary>
+    public bool IsLoadingIndicatorVisible => !MainControlsEnabled && !_launchCoordinator.HasActiveProcess;
 
     public bool CanAddRepositoryModification => _runtimeContext.Connected;
 
@@ -1013,6 +1016,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
             (nameof(LauncherLaunchCoordinator.ShouldHideLauncherWindow)))
         {
             OnPropertyChanged(nameof(IsRunningProcessOverlayVisible));
+            OnPropertyChanged(nameof(IsLoadingIndicatorVisible));
         }
 
         if (e.PropertyName == nameof(LauncherLaunchCoordinator.ActiveTargetDisplayName))
