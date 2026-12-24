@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <VelopackVersion>1.2.161</VelopackVersion>
     <!-- The static generator emits code against YamlDotNet's internals and ships in lockstep with it. -->
-    <YamlDotNetVersion>18.1.1</YamlDotNetVersion>
+    <YamlDotNetVersion>18.1.2</YamlDotNetVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Avalonia" Version="12.2.1" />
@@ -12,7 +12,7 @@
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageVersion Include="FluentAssertions" Version="8.11.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.12.1" />
     <PackageVersion Include="FluentAssertions.Analyzers" Version="0.34.1" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
