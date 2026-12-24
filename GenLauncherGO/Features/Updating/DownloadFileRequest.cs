@@ -9,4 +9,5 @@ internal sealed record DownloadFileRequest(
     long? ExpectedBytes = null,
     bool Resume = true,
     PackageDownloadPauseController? PauseController = null,
-    EntityTagHeaderValue? IfRangeEntityTag = null);
+    EntityTagHeaderValue? IfRangeEntityTag = null,
+    bool Retry = true);

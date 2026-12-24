@@ -268,7 +268,7 @@ public sealed class ResumableHttpFileDownloaderTests
             CancellationToken.None);
 
         IOException exception = (await act.Should().ThrowAsync<IOException>()
-            .WithMessage("Download failed after 1 attempts.")).Which;
+            .WithMessage("Download failed after 1 attempt.")).Which;
         exception.InnerException.Should().BeOfType<IOException>()
             .Which.Message.Should().Be("Downloaded 3 bytes, but expected 6 bytes.");
     }
@@ -294,7 +294,7 @@ public sealed class ResumableHttpFileDownloaderTests
             CancellationToken.None);
 
         IOException exception = (await act.Should().ThrowAsync<IOException>()
-            .WithMessage("Download failed after 1 attempts.")).Which;
+            .WithMessage("Download failed after 1 attempt.")).Which;
         exception.InnerException.Should().BeOfType<TimeoutException>();
     }
 

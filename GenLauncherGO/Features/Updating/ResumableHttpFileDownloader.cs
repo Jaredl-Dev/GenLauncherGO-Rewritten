@@ -114,8 +114,9 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         string destinationFilePath = LexicalPath.NormalizeFullPath(request.DestinationFilePath);
         Directory.CreateDirectory(Path.GetDirectoryName(destinationFilePath) ?? ".");
 
+        int maxAttempts = request.Retry ? _maxAttempts : 1;
         Exception? lastException = null;
-        for (int attempt = 1; attempt <= _maxAttempts; attempt++)
+        for (int attempt = 1; attempt <= maxAttempts; attempt++)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
@@ -131,7 +132,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
             {
                 throw;
             }
-            catch (Exception exception) when (IsRetriable(exception) && attempt < _maxAttempts)
+            catch (Exception exception) when (IsRetriable(exception) && attempt < maxAttempts)
             {
                 lastException = exception;
                 _logger.LogWarning(
@@ -152,8 +153,9 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         throw new IOException(
             string.Format(
                 CultureInfo.InvariantCulture,
-                "Download failed after {0} attempts.",
-                _maxAttempts),
+                "Download failed after {0} attempt{1}.",
+                maxAttempts,
+                maxAttempts == 1 ? string.Empty : "s"),
             lastException);
     }
 

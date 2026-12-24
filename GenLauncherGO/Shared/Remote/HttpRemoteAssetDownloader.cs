@@ -49,10 +49,11 @@ internal sealed class HttpRemoteAssetDownloader : IRemoteAssetDownloader
                 Path.GetFileName(legacyTemporaryFilePath));
         }
 
+        // No retries: startup waits for every picture, and a missing one is downloaded again at a later start.
         bool committed = await _atomicFileWriter.WriteFileIfMissingAsync(
             destinationFilePath,
             (temporaryFilePath, token) => _fileDownloader.DownloadFileAsync(
-                new DownloadFileRequest(sourceUri, temporaryFilePath, Resume: false),
+                new DownloadFileRequest(sourceUri, temporaryFilePath, Resume: false, Retry: false),
                 null,
                 token),
             cancellationToken).ConfigureAwait(false);
