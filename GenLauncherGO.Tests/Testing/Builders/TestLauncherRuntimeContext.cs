@@ -1,7 +1,7 @@
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Builds the runtime context on the single launcher layout <see cref="TestLauncherPaths" /> owns.

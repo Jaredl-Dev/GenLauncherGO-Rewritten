@@ -10,7 +10,7 @@ using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Builds the integrity coordinator with a resolution service that reports nothing to fix, which is the

@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Launching;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 internal sealed class CompletedGameProcessLaunchOperation : IGameProcessLaunchOperation
 {

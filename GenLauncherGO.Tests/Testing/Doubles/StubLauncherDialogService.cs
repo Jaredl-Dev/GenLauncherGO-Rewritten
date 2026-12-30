@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using GenLauncherGO.Shared.Dialogs;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 internal static class StubLauncherDialogService
 {

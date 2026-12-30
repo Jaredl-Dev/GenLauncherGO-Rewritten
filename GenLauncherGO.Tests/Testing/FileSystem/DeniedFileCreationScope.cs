@@ -3,7 +3,7 @@ using System.IO;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.FileSystem;
 
 /// <summary>
 ///     Denies the current user creating files directly in one directory. Windows enforces a Deny entry even for an

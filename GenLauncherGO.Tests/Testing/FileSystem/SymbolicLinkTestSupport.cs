@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.FileSystem;
 
 internal static class SymbolicLinkTestSupport
 {

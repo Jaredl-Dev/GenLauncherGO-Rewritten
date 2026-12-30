@@ -4,7 +4,7 @@ using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 /// <summary>
 ///     Answers installation validation from a rule the test supplies, and records what it was asked about.

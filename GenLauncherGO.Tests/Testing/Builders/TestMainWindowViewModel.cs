@@ -8,7 +8,7 @@ using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Owns the eleven collaborators the main window view model takes, so a test names only the ones it asserts on.

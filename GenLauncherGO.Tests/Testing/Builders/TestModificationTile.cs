@@ -5,7 +5,7 @@ using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Themes;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Owns the collaborators a modification tile needs but no test is asserting about.

@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Updating;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 /// <summary>
 ///     A download that stays in flight until the test ends it, so a test can observe the launcher while a package

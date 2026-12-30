@@ -7,7 +7,7 @@ using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 internal sealed class FakeLauncherContentCatalog : ILauncherContentCatalog
 {

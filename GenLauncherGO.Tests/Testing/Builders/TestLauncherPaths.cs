@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Builds the launcher path sets tests need through the production <see cref="LauncherStoragePaths" /> authority,

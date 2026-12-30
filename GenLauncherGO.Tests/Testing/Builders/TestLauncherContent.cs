@@ -2,7 +2,7 @@ using System;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Builds launcher content fixtures. This is the single place a test describes a version, so a change to the

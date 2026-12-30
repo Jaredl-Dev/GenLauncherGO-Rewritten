@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.FileSystem;
 
 /// <summary>
 ///     Owns a temporary directory for a test and deletes it during disposal.

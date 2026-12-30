@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.FileSystem;
 
 public sealed class SymbolicLinkFactAttribute : FactAttribute
 {

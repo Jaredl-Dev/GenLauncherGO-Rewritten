@@ -5,7 +5,7 @@ using System.Linq;
 using GenLauncherGO.Resources;
 using GenLauncherGO.Shared.Localization;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 /// <summary>
 ///     Resolves neutral production resources while allowing a test to override the values it distinguishes.

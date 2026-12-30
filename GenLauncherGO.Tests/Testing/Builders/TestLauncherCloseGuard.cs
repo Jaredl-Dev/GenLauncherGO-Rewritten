@@ -4,7 +4,7 @@ using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 internal static class TestLauncherCloseGuard
 {

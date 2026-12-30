@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Startup;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 internal sealed class RecordingStartupDialogService : IStartupDialogService
 {

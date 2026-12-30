@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Launching;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 /// <summary>
 ///     Runs a game-client launch whose game keeps running until the test lets it exit.

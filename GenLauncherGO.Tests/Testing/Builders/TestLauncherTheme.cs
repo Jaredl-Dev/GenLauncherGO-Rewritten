@@ -1,7 +1,7 @@
 using Avalonia.Media;
 using GenLauncherGO.Shared.Themes;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
 ///     Builds a launcher theme for tests from the shipped Zero Hour palette.

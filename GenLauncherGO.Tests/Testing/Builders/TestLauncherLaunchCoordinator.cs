@@ -13,7 +13,7 @@ using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Builders;
 
 internal static class TestLauncherLaunchCoordinator
 {

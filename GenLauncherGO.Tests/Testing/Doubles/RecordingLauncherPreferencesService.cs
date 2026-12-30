@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using GenLauncherGO.Features.Settings;
 
-namespace GenLauncherGO.Tests.Testing;
+namespace GenLauncherGO.Tests.Testing.Doubles;
 
 /// <summary>
 ///     Records preference updates and applies the same no-op policy as <c>PreferencesService.Update</c>: a value that

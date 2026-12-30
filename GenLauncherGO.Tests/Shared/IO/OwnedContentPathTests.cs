@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Tests.Features.Mods;
+namespace GenLauncherGO.Tests.Shared.IO;
 
 public sealed class OwnedContentPathTests
 {
