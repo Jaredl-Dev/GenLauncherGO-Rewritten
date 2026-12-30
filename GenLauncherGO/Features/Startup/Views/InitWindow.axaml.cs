@@ -54,12 +54,15 @@ internal partial class InitWindow : Window
     /// <summary>
     ///     Awaits startup from the loaded-event boundary and routes failures through the shared exception boundary.
     /// </summary>
+    /// <remarks>
+    ///     This window is not passed as the failure dialog's owner because the user can close it before startup fails, and
+    ///     Avalonia refuses to show a dialog with a closed owner. The dialog finds the open window itself, if any.
+    /// </remarks>
     private async void Window_LoadedAsync(object? sender, RoutedEventArgs e)
     {
         UiOperationOutcome outcome = await _exceptionBoundary.ExecuteAsync(
             "initializing the launcher",
-            _viewModel.StartAsync,
-            this);
+            _viewModel.StartAsync);
         if (outcome == UiOperationOutcome.Failed)
         {
             try
@@ -70,8 +73,7 @@ internal partial class InitWindow : Window
             {
                 await _exceptionBoundary.HandleUnexpectedAsync(
                     exception,
-                    "shutting down after launcher initialization failed",
-                    this);
+                    "shutting down after launcher initialization failed");
             }
         }
     }
