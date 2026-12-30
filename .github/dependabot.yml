@@ -1,6 +1,7 @@
-# Package versions are centralized in Directory.Packages.props, which Dependabot
-# updates in place. Two things here are deliberately not covered and stay manual:
-# the SDK pin in global.json, and the tool pin in .config/dotnet-tools.json.
+# Package versions are centralized in Directory.Packages.props, and local .NET
+# tool pins live in .config/dotnet-tools.json; Dependabot updates both via the
+# nuget ecosystem. The SDK pin in global.json stays manual. Note that
+# eng/package-release.cs enforces that vpk stays matched with VelopackVersion.
 #
 # Updates are grouped so a framework arrives as one reviewable pull request
 # rather than one per package. Every pull request still has to clear the full
