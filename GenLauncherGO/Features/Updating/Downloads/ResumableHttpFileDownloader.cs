@@ -184,10 +184,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
             }
         }
 
-        using HttpResponseMessage response = await _httpClient.SendAsync(
-            message,
-            HttpCompletionOption.ResponseHeadersRead,
-            cancellationToken).ConfigureAwait(false);
+        using HttpResponseMessage response = await SendAsync(message, cancellationToken).ConfigureAwait(false);
 
         response.EnsureSuccessStatusCode();
 
@@ -250,6 +247,31 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
                     "Downloaded {0} bytes, but expected {1} bytes.",
                     bytesDownloaded,
                     totalBytes.Value));
+        }
+    }
+
+    /// <summary>
+    ///     Sends a request and waits for the response headers, but no longer than the idle timeout.
+    /// </summary>
+    /// <remarks>
+    ///     The client has no timeout of its own, so without this limit a server that connects but never answers would
+    ///     hold the download forever.
+    /// </remarks>
+    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage message, CancellationToken cancellationToken)
+    {
+        using var idleCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        idleCancellation.CancelAfter(_idleTimeout);
+
+        try
+        {
+            return await _httpClient.SendAsync(
+                message,
+                HttpCompletionOption.ResponseHeadersRead,
+                idleCancellation.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            throw new TimeoutException("Download stalled while waiting for the server to answer.");
         }
     }
 
