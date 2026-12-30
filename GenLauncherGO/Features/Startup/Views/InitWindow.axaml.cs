@@ -37,6 +37,9 @@ internal partial class InitWindow : Window
 
         DataContext = _viewModel;
         Loaded += Window_LoadedAsync;
+
+        // Stay subscribed after this window closes. The application only exits on an explicit shutdown, so ignoring the
+        // startup result would leave it running with no window.
         _viewModel.StartupCompleted += ViewModel_StartupCompleted;
         _viewModel.ShutdownRequested += ViewModel_ShutdownRequested;
     }
@@ -45,12 +48,6 @@ internal partial class InitWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         Loaded -= Window_LoadedAsync;
-        if (_viewModel != null)
-        {
-            _viewModel.StartupCompleted -= ViewModel_StartupCompleted;
-            _viewModel.ShutdownRequested -= ViewModel_ShutdownRequested;
-        }
-
         base.OnClosed(e);
     }
 
