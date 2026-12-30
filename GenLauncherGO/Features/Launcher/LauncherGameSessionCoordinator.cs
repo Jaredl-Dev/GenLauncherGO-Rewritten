@@ -220,7 +220,7 @@ internal sealed class LauncherGameSessionCoordinator
         {
             if (switched)
             {
-                await RollBackSessionAsync(
+                RollBackSession(
                     oldPaths,
                     oldColors,
                     oldRepositoryUrl,
@@ -243,7 +243,13 @@ internal sealed class LauncherGameSessionCoordinator
         }
     }
 
-    private async Task RollBackSessionAsync(
+    /// <summary>
+    ///     Restores the previous session after a failed change.
+    /// </summary>
+    /// <remarks>
+    ///     The catalog needs no restoring: reading it is the last step that can fail, and it keeps its previous data then.
+    /// </remarks>
+    private void RollBackSession(
         LauncherPaths oldPaths,
         ColorsInfo oldColors,
         string? oldRepositoryUrl,
@@ -254,17 +260,6 @@ internal sealed class LauncherGameSessionCoordinator
         _runtimeContext.Colors = oldColors;
         _runtimeContext.ModsRepositoryUrl = oldRepositoryUrl;
         _runtimeContext.Connected = oldConnected;
-        try
-        {
-            await _catalog.InitDataAsync(
-                CreateRemoteManifestUri(oldConnected, oldRepositoryUrl),
-                oldPaths,
-                CancellationToken.None);
-        }
-        catch (Exception rollbackException)
-        {
-            _logger.LogError(rollbackException, "Could not reload the previous game catalog during rollback.");
-        }
     }
 
     private async Task<bool> TryPersistSelectedGameAsync(
