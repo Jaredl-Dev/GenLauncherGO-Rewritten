@@ -13,19 +13,29 @@ reference the analyzer only as analyzer tooling.
 
 ## Features
 
+The application entry point ([`Program.cs`](../../GenLauncherGO/Program.cs)) and Avalonia application class
+([`App.axaml`](../../GenLauncherGO/App.axaml) / [`App.axaml.cs`](../../GenLauncherGO/App.axaml.cs)) live at the
+`GenLauncherGO` project root.
+
 Production code is feature-first. Each feature under `GenLauncherGO/Features` keeps its rules, side-effect
-implementations, and presentation together, with purposeful `Views` and resource directories. Do not add layer folders
-such as `Contracts`, `Models`, `Services`, or `Support`, or any folder for file count, symmetry, or anticipated growth.
-`GenLauncherGO/Shared` holds only what several features use.
+implementations, and presentation together, with purposeful `Views` (holding `.axaml`, `.axaml.cs`, and view-only
+controls, while ViewModels stay with their feature or sub-capability) and resource directories. When a feature owns
+distinct internal workflows, organize them into domain sub-capability folders (such as `Integrity/Resolution`,
+`Launching/Deployment`, `Mods/Remote`, `Mods/Images`, `Mods/Import`, `Startup/Installations`, and
+`Updating/AppUpdate`, `Updating/Downloads`, `Updating/S3`), keeping each sub-capability's interfaces, implementations,
+and data types together. Do not add technical layer folders such as `Contracts`, `Models`, `Services`, or `Support`,
+or any folder solely for file count, symmetry, or anticipated growth. `GenLauncherGO/Shared` holds cross-feature code,
+including app-wide dialogs and file pickers (`Shared/Dialogs`, with `Shared/Dialogs/Views`) and core runtime
+primitives (`Shared/Runtime`).
 
 | Feature | Owns |
 | --- | --- |
-| `Startup` | Host, setup, installation discovery, runtime contexts, and canonical launcher paths |
+| `Startup` | Host composition, setup, installation discovery (`Installations`), startup workflow, and restart/shutdown |
 | `Settings` | Preferences, their persistence mapping, and the settings and executable-management screens |
-| `Mods` | Content identities, catalogs, remote YAML binding, reconciliation, import, images, and mod presentation |
-| `Launching` | Executable selection, arguments, launch coordination, process tracking, deployment, and recovery |
-| `Integrity` | Scanning, snapshots, targets, resolution, and review |
-| `Updating` | Downloads, package activity and admission, providers, and application updates |
+| `Mods` | Content identities, catalogs, remote YAML binding (`Remote`), reconciliation, manual import (`Import`), images/themes (`Images`), and mod presentation |
+| `Launching` | Executable selection, arguments, launch coordination, process tracking, and deployment/recovery (`Deployment`) |
+| `Integrity` | Scanning, snapshots, targets, launch-time resolution (`Resolution`), and review |
+| `Updating` | Package updates and activity, HTTP downloads (`Downloads`), S3 sync/repair (`S3`), and application self-updates (`AppUpdate`) |
 | `Launcher` | The main window, its lists, and coordination across user workflows |
 
 ## Composition and paths
@@ -39,5 +49,6 @@ Mutable paths carry their owning root so file operations can reject traversal an
 
 GenLauncherGO consumes an external backend tied to [p0ls3r](https://github.com/p0ls3r) and the original GenLauncher
 project. This repository does not control that backend, so its legacy remote YAML names and structure are preserved
-exactly in the Mods transport documents and mapped once into normalized application concepts. Do not rename or reshape
-that manifest contract without a deliberate compatibility plan coordinated with the backend maintainers.
+exactly in the `Features/Mods/Remote` transport documents and mapped once into normalized application concepts. Do not
+rename or reshape that manifest contract without a deliberate compatibility plan coordinated with the backend
+maintainers.

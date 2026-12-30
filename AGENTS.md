@@ -10,8 +10,8 @@ trigger applies.
   no Developer Tools, XPF, or other commercial Avalonia feature, unless the owner asks.
 - Build the whole solution, then narrow the other quality gates to your change and everything that depends on it:
   `dotnet format GenLauncherGO.sln --verify-no-changes --include <changed files>` and
-  `dotnet test GenLauncherGO.Tests/GenLauncherGO.Tests.csproj` with `--filter-namespace <namespace>` or
-  `--filter-class <fully qualified class>`.
+  `dotnet test GenLauncherGO.Tests/GenLauncherGO.Tests.csproj` with `--filter-namespace "<namespace>*"` (exact match
+  without `*`, so include `*` to cover sub-capability child namespaces) or `--filter-class <fully qualified class>`.
 - Trust a diagnostic count only once the build reports no compiler errors. A project that fails to compile reports
   nothing of its own and hides every diagnostic in the projects downstream of it.
 - Apply a bulk fix only at the sites the tool reported, never file-wide, then rebuild the whole solution. A change that

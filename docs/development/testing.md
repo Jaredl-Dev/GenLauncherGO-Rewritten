@@ -1,8 +1,10 @@
 # Testing
 
-Tests mirror the application's `Features` and `Shared` folders under `GenLauncherGO.Tests`, with shared helpers in
-`GenLauncherGO.Tests/Testing`. [Required quality gates](../../CONTRIBUTING.md#required-quality-gates) shows how to run
-them.
+Tests mirror the application's `Features` (including sub-capability folders) and `Shared` folders under
+`GenLauncherGO.Tests` (with `AppTests.cs` at the test project root). Shared test helpers live under
+`GenLauncherGO.Tests/Testing`, grouped into `Doubles`, `Builders`, `FileSystem`, and root harness helpers, and are
+imported globally via `GlobalUsings.cs`. [Required quality gates](../../CONTRIBUTING.md#required-quality-gates) shows
+how to run them.
 
 ## When to add a test
 
@@ -29,19 +31,22 @@ error, before the change makes it pass.
 - Split a test that has repeated act phases or branching assertions.
 - Add a helper to `Testing/` only once a second test needs it.
 
-## Helper names
+## Helper names and folders
 
-| Prefix | Means |
-| --- | --- |
-| `Fake` | A hand-written working implementation, simplified but with real behavior and state. |
-| `Recording` | Captures the calls a test asserts on, exposed as `List<>` properties. |
-| `Stub` | Answers with fixed values and records nothing. |
-| `Controllable` | The test decides when the operation completes, usually through a `TaskCompletionSource`. |
-| `Test` | Builds inputs or supplies shared test values — paths, content, view models, timeouts. Not a test double. |
+| Prefix | Folder | Means |
+| --- | --- | --- |
+| `Fake` | `Testing/Doubles` | A hand-written working implementation, simplified but with real behavior and state. |
+| `Recording` | `Testing/Doubles` | Captures the calls a test asserts on, exposed as `List<>` properties. |
+| `Stub` | `Testing/Doubles` | Answers with fixed values and records nothing. |
+| `Controllable` | `Testing/Doubles` | The test decides when the operation completes, usually through a `TaskCompletionSource`. |
+| `Test` | `Testing/Builders` | Builds inputs or supplies shared test values — paths, content, view models. Not a test double. |
 
-A helper whose own name says more than the prefix keeps that name instead: `CompletedGameProcessLaunchOperation`,
-`QueueHttpMessageHandler`, `StaTestRunner`. Scopes that restore state on dispose end in `Scope`, and static helpers
-that create junctions or symbolic links and report whether the machine allows them end in `Support`.
+A helper whose own name says more than the prefix keeps that name instead: `CompletedGameProcessLaunchOperation` and
+`QueueHttpMessageHandler` live in `Testing/Doubles`, while runner and harness utilities (`AvaloniaCollection`,
+`StaTestRunner`, `TestAppProjectSources`, `TestTimeouts`) live at the `Testing/` root. Scopes that restore state on
+dispose end in `Scope`, and static helpers that create junctions or symbolic links and report whether the machine
+allows them end in `Support`; shared file-system and symbolic-link helpers (`TestDirectory`, `DeniedFileCreationScope`,
+`ReparsePointTestSupport`, `SymbolicLinkTestSupport`, `SymbolicLinkFactAttribute`) live in `Testing/FileSystem`.
 
 ## Symbolic-link safety tests
 
