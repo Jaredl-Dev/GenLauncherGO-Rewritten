@@ -476,16 +476,17 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
     }
 
     /// <summary>
-    ///     Reads the top-level remote manifest and related advertising metadata.
+    ///     Reads the top-level remote manifest and related advertising metadata. An unreadable manifest leaves the
+    ///     catalog offline.
     /// </summary>
     private async Task ReadMainManifestAsync(Uri manifestUri, CancellationToken cancellationToken)
     {
-        RemoteLauncherCatalog repositoryData = await _remoteCatalogClient.ReadCatalogAsync(
+        RemoteLauncherCatalog? repositoryData = await _remoteCatalogClient.ReadCatalogAsync(
             manifestUri,
             cancellationToken).ConfigureAwait(false);
         _state.RepositoryData = repositoryData;
 
-        if (repositoryData.AdvertisingEntries.Count > 0)
+        if (repositoryData?.AdvertisingEntries.Count > 0)
         {
             await DownloadAdvertisingDataAsync(
                 repositoryData.AdvertisingEntries[0],

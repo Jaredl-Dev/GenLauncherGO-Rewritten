@@ -31,15 +31,23 @@ internal sealed class RemoteLauncherCatalogClient
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    public async Task<RemoteLauncherCatalog> ReadCatalogAsync(Uri manifestUri, CancellationToken cancellationToken)
+    /// <summary>
+    ///     Reads the top-level remote catalog.
+    /// </summary>
+    /// <returns>The catalog, or <see langword="null" /> when it timed out or could not be read.</returns>
+    public async Task<RemoteLauncherCatalog?> ReadCatalogAsync(Uri manifestUri, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(manifestUri);
 
-        LegacyLauncherCatalogDocument? repositoryData =
-            await _yamlDocumentReader.ReadYamlAsync<LegacyLauncherCatalogDocument>(
-                manifestUri,
-                cancellationToken).ConfigureAwait(false);
-        return RemoteLauncherCatalogMapper.ToRemoteCatalog(repositoryData);
+        return await ReadIfAvailableAsync(
+            async token => RemoteLauncherCatalogMapper.ToRemoteCatalog(
+                await _yamlDocumentReader.ReadYamlAsync<LegacyLauncherCatalogDocument>(manifestUri, token)
+                    .ConfigureAwait(false)),
+            exception =>
+                _logger.LogWarning(
+                    "Failed to read the remote catalog; continuing offline: {FailureReason}.",
+                    exception.Message),
+            cancellationToken).ConfigureAwait(false);
     }
 
     public IReadOnlyList<string> GetModificationNames(RemoteLauncherCatalog catalog)
