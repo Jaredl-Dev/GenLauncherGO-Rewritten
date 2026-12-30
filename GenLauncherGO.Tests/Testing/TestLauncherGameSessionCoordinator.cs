@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;

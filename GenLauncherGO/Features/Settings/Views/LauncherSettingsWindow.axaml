@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:GenLauncherGO.Shared.Controls"
         xmlns:localization="using:GenLauncherGO.Shared.Localization"
-        xmlns:startup="using:GenLauncherGO.Features.Startup"
+        xmlns:startup="using:GenLauncherGO.Features.Startup.Installations"
         xmlns:views="using:GenLauncherGO.Features.Settings.Views"
         xmlns:vm="using:GenLauncherGO.Features.Settings"
         x:Class="GenLauncherGO.Features.Settings.Views.LauncherSettingsWindow"

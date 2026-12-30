@@ -4,6 +4,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Features.Updating.S3;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating;

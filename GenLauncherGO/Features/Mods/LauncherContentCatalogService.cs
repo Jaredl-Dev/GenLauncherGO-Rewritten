@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Mods.Images;
+using GenLauncherGO.Features.Mods.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 

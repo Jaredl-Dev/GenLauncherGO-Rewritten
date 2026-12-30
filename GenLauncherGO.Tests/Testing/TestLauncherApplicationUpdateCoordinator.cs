@@ -4,6 +4,7 @@ using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Updating.AppUpdate;
 using GenLauncherGO.Shared.Dialogs;
 using Microsoft.Extensions.Logging.Abstractions;
 

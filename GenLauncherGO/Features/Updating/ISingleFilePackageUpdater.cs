@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Updating.Downloads;
 
 namespace GenLauncherGO.Features.Updating;
 

@@ -1,4 +1,5 @@
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Mods.Remote;
 using GenLauncherGO.Features.Settings;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.TypeInspectors;

@@ -9,6 +9,7 @@ using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Threading;
 using GenLauncherGO.Features.Integrity;
+using GenLauncherGO.Features.Integrity.Views;
 using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Views;

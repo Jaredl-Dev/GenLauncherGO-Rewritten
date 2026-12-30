@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Launching;

@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
-using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Launching.Deployment;
+using GenLauncherGO.Features.Updating.AppUpdate;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 

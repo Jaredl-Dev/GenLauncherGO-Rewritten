@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;

@@ -6,6 +6,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;

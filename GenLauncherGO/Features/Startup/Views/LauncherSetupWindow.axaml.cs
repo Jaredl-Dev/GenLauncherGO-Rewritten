@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;

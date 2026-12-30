@@ -5,6 +5,8 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Features.Updating.S3;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;

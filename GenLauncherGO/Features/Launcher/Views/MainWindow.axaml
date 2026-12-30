@@ -6,7 +6,7 @@
     xmlns:launcherModels2="using:GenLauncherGO.Features.Launching"
         xmlns:launcherViews="using:GenLauncherGO.Features.Launcher.Views"
         xmlns:mods="using:GenLauncherGO.Features.Mods"
-        xmlns:startup="using:GenLauncherGO.Features.Startup"
+        xmlns:startup="using:GenLauncherGO.Features.Startup.Installations"
         xmlns:viewModels="using:GenLauncherGO.Features.Launcher"
         x:Class="GenLauncherGO.Features.Launcher.Views.MainWindow"
         x:ClassModifier="internal"

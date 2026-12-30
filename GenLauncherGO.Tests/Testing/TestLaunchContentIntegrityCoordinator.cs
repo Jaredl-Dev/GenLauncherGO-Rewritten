@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using GenLauncherGO.Features.Integrity;
+using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;

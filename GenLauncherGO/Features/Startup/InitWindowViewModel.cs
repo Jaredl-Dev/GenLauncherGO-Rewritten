@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Remote;

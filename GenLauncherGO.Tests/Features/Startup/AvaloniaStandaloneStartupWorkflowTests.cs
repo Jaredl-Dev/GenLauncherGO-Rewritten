@@ -7,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;

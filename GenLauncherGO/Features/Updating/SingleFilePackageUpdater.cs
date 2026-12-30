@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;

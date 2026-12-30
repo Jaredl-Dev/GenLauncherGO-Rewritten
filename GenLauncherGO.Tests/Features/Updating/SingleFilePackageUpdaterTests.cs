@@ -7,12 +7,14 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
+using GenLauncherGO.Tests.Features.Updating.Downloads;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Updating;

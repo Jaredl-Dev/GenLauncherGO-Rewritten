@@ -668,5 +668,5 @@ dotnet_diagnostic.CA1861.severity = none
 # than with a #pragma because Rider honors an .editorconfig severity but not the
 # pragma, which otherwise leaves the rule looking violated in the IDE while the
 # build is clean.
-[GenLauncherGO/Features/Mods/LegacyLauncherCatalogDocument.cs]
+[GenLauncherGO/Features/Mods/Remote/LegacyLauncherCatalogDocument.cs]
 dotnet_diagnostic.IDE1006.severity = none
