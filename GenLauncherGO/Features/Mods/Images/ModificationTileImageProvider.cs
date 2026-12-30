@@ -107,9 +107,22 @@ internal sealed class ModificationTileImageProvider
 
     private IImage? LoadAdvertisingImage(LauncherContent modification)
     {
-        int filesCount = _modificationImageFileService.CountImageFiles(
-            modification.ModificationType,
-            modification.Name);
+        int filesCount;
+        try
+        {
+            filesCount = _modificationImageFileService.CountImageFiles(
+                modification.ModificationType,
+                modification.Name);
+        }
+        catch (Exception exception) when (ModificationCacheFailure.IsRecoverable(exception))
+        {
+            _logger.LogWarning(
+                exception,
+                "Could not count cached images for {ModificationName}; showing its tile without an image.",
+                modification.Name);
+            return null;
+        }
+
         if (filesCount <= 0)
         {
             return null;
