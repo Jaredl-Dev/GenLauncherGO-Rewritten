@@ -14,6 +14,7 @@ using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Errors;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging.Abstractions;
 

@@ -1,7 +1,7 @@
 using System.IO;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Persistence;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Mods;

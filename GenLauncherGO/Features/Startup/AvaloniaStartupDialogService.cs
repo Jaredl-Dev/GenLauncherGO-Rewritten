@@ -1,8 +1,7 @@
 using System;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Views;
 using GenLauncherGO.Shared.Dialogs;
+using GenLauncherGO.Shared.Dialogs.Views;
 using GenLauncherGO.Shared.Localization;
 using Microsoft.Extensions.Logging;
 

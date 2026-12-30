@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Owns the active immutable game-path snapshot for a running standalone launcher session.

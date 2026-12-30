@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating;

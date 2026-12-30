@@ -1,9 +1,8 @@
 using System;
 using Avalonia.Controls;
 using GenLauncherGO.Shared.Controls;
-using GenLauncherGO.Shared.Dialogs;
 
-namespace GenLauncherGO.Features.Mods.Views;
+namespace GenLauncherGO.Shared.Dialogs.Views;
 
 /// <summary>
 ///     Displays a themed launcher confirmation or information dialog.

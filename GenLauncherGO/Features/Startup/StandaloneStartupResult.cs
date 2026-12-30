@@ -1,4 +1,5 @@
 using System;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Startup;
 

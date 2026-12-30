@@ -6,8 +6,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Launching;
 

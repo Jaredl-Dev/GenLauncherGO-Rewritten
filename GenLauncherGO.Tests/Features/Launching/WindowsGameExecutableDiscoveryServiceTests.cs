@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Launching;

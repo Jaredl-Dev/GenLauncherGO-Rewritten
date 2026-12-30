@@ -11,6 +11,7 @@ using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Remote;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Testing;

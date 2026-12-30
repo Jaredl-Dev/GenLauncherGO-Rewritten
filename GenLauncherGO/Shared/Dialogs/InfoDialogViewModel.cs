@@ -1,8 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.Input;
-using GenLauncherGO.Shared.Dialogs;
 
-namespace GenLauncherGO.Features.Mods;
+namespace GenLauncherGO.Shared.Dialogs;
 
 internal sealed class InfoDialogViewModel
 {

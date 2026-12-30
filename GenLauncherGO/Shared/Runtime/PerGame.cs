@@ -1,6 +1,6 @@
 using System;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Selects values keyed by <see cref="SupportedGame" /> and owns the rejection of unsupported values.

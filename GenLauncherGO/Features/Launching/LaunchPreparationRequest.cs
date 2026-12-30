@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Launching;
 

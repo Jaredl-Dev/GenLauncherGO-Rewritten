@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 
 namespace GenLauncherGO.Tests.Features.Settings;

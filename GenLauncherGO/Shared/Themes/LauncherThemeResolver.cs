@@ -1,6 +1,6 @@
 using Avalonia.Media;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Shared.Themes;
 

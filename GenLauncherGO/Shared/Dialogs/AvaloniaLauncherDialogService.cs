@@ -6,6 +6,7 @@ using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Views;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Dialogs.Views;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging;

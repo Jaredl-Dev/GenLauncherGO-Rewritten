@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Defines the canonical launcher-owned folder layout and supported game file names.

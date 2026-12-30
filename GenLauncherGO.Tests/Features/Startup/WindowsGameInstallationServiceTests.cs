@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Startup;

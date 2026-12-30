@@ -1,4 +1,4 @@
-namespace GenLauncherGO.Features.Mods;
+namespace GenLauncherGO.Shared.Dialogs;
 
 internal enum InfoDialogKind
 {

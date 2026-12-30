@@ -15,6 +15,7 @@ using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;

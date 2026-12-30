@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Describes one supported game installation and its isolated launcher-owned data directory.

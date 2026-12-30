@@ -21,6 +21,7 @@ using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Logging;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Remote;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;

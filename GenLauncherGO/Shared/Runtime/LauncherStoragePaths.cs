@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.IO;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Defines the standalone launcher's shared storage root and isolated per-title data roots.

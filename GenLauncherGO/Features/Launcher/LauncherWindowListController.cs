@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO.Features.Launcher;

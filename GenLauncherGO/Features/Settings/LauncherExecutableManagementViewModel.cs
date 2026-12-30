@@ -6,8 +6,8 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Settings;
 

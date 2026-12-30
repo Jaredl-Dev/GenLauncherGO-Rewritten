@@ -8,8 +8,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Integrity;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Persistence;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Integrity;

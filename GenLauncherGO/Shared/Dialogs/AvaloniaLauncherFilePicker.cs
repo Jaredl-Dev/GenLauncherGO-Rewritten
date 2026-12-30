@@ -9,7 +9,7 @@ using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
 using Microsoft.Extensions.Logging;
 
-namespace GenLauncherGO.Features.Launcher;
+namespace GenLauncherGO.Shared.Dialogs;
 
 /// <summary>
 ///     Opens Avalonia storage-provider pickers used by launcher workflows.

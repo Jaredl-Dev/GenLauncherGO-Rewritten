@@ -3,6 +3,7 @@ using System.Globalization;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Startup;
 

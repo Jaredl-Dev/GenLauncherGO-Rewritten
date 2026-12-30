@@ -3,6 +3,7 @@ using System.IO;
 using Avalonia.Data.Converters;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Startup;
 

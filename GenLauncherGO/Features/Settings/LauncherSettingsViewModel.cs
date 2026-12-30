@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 
 namespace GenLauncherGO.Features.Settings;

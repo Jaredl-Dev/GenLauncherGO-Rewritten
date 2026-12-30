@@ -1,7 +1,6 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;

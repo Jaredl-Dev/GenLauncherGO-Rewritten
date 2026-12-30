@@ -1,7 +1,7 @@
 using System;
 using GenLauncherGO.Shared.Themes;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Stores mutable runtime state shared by launcher startup and Avalonia views.

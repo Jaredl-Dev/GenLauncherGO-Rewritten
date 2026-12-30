@@ -16,6 +16,7 @@ using GenLauncherGO.Features.Settings.Views;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
+using GenLauncherGO.Shared.Dialogs.Views;
 
 namespace GenLauncherGO.Tests.Shared;
 

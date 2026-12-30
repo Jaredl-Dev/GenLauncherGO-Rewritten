@@ -1,7 +1,8 @@
-using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Settings;
 

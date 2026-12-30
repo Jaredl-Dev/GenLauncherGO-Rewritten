@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Avalonia.Controls;
 using Avalonia.Media;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO.Tests.Shared.Themes;

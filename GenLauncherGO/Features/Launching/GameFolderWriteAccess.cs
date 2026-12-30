@@ -10,10 +10,10 @@ using System.Security.Principal;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Launching;

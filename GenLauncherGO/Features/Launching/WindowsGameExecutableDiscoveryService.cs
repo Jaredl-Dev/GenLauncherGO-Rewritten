@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 

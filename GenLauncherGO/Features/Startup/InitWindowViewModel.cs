@@ -5,6 +5,7 @@ using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Remote;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Startup;
 

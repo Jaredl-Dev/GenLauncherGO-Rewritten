@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Tests.Features.Startup;
+namespace GenLauncherGO.Tests.Shared.Runtime;
 
 public sealed class LauncherPathsTests
 {

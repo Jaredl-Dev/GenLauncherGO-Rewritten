@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Startup;

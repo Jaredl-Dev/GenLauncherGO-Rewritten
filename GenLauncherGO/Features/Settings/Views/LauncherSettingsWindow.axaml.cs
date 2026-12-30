@@ -4,13 +4,13 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Interactivity;
-using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Settings.Views;
 

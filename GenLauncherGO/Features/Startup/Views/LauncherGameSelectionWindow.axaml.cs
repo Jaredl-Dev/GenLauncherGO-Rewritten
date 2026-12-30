@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO.Features.Startup.Views;

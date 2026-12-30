@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Mods;

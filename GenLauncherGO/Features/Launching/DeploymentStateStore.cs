@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Persistence;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Launching;

@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;

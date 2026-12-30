@@ -1,4 +1,4 @@
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
 ///     Identifies the supported Command &amp; Conquer game variants GenLauncherGO can manage.

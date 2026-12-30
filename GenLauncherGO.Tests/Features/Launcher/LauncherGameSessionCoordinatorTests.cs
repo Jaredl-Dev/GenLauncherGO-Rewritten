@@ -5,9 +5,9 @@ using Avalonia.Controls;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Launcher;
 

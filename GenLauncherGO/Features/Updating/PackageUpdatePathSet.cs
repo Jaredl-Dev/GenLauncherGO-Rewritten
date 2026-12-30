@@ -1,6 +1,6 @@
 using System;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Updating;
 

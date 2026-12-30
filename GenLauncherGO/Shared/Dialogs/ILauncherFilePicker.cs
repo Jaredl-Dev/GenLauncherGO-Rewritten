@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 
-namespace GenLauncherGO.Features.Launcher;
+namespace GenLauncherGO.Shared.Dialogs;
 
 /// <summary>
 ///     Opens launcher-owned file selection dialogs.

@@ -9,10 +9,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Updating;

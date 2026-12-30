@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging;
 

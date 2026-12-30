@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Win32;
 
 namespace GenLauncherGO.Features.Startup;

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 

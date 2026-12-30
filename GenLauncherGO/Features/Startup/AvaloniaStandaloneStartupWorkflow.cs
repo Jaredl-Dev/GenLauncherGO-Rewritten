@@ -1,11 +1,11 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup.Views;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO.Features.Startup;

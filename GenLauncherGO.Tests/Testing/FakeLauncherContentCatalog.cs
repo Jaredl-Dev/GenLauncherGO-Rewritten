@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Testing;
 

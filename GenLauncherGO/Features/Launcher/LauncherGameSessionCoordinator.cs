@@ -12,6 +12,7 @@ using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Remote;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 using Microsoft.Extensions.Logging;
 

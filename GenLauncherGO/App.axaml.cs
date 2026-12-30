@@ -6,6 +6,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO;

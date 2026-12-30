@@ -1,4 +1,5 @@
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GenLauncherGO.Tests.Features.Startup;

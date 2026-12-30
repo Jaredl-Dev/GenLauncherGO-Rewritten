@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Startup;
 

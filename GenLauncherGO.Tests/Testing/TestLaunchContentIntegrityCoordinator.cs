@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Threading;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Testing;

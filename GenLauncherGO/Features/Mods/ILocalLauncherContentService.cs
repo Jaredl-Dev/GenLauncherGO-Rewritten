@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Mods;
 

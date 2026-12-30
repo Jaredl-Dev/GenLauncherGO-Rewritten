@@ -14,6 +14,7 @@ using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Errors;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Launcher.Views;
 

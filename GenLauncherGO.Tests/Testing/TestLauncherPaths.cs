@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Testing;
 

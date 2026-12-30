@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Launcher;
+using GenLauncherGO.Shared.Dialogs;
 
 namespace GenLauncherGO.Tests.Testing;
 

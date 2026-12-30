@@ -7,6 +7,7 @@ using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Remote;
+using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GenLauncherGO.Tests.Features.Mods;

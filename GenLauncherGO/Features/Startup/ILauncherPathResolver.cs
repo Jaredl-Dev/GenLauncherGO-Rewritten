@@ -1,3 +1,5 @@
+using GenLauncherGO.Shared.Runtime;
+
 namespace GenLauncherGO.Features.Startup;
 
 /// <summary>
