@@ -35,9 +35,11 @@ internal sealed class HttpRemoteYamlDocumentReader : IRemoteYamlDocumentReader
         try
         {
             using HttpRequestMessage request = new(HttpMethod.Get, documentUri);
+
+            // Reads the whole body here, because the client's timeout stops applying once SendAsync returns.
             using HttpResponseMessage response = await _httpClient.SendAsync(
                 request,
-                HttpCompletionOption.ResponseHeadersRead,
+                HttpCompletionOption.ResponseContentRead,
                 cancellationToken).ConfigureAwait(false);
 
             response.EnsureSuccessStatusCode();
