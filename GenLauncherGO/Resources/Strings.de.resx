@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Beende oder brich den aktiven Start, das Spiel, den Download oder das Update ab, bevor du das Spiel wechselst.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Spiel konnte nicht gewechselt werden</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO konnte das aktive Spiel nicht wechseln. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO konnte die vorherige Bereitstellung nicht wiederherstellen. Schließe das Spiel oder jeden laufenden Client und versuche es dann erneut.</value></data>
     <data name="Back" xml:space="preserve"><value>Zurück</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Startvorgang läuft</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Warte, bis der aktive Startvorgang abgeschlossen ist, oder brich ihn ab, bevor du GenLauncherGO schließt.</value></data>

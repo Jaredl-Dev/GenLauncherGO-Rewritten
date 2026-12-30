@@ -195,7 +195,7 @@ internal sealed class LauncherGameSessionCoordinator
                 cancellationToken);
             if (!cleanupSucceeded)
             {
-                throw new InvalidOperationException(_stringLocalizer["DeploymentRecoveryFailed"]);
+                throw new InvalidOperationException(_stringLocalizer["GameSwitchRecoveryFailed"]);
             }
 
             _pathResolver.PrepareGameDirectories(newPaths, true);
@@ -207,7 +207,7 @@ internal sealed class LauncherGameSessionCoordinator
                 cancellationToken);
             if (!recoverySucceeded)
             {
-                throw new InvalidOperationException(_stringLocalizer["DeploymentRecoveryFailed"]);
+                throw new InvalidOperationException(_stringLocalizer["GameSwitchRecoveryFailed"]);
             }
 
             _runtimeContext.ApplyActiveGameDefaults();

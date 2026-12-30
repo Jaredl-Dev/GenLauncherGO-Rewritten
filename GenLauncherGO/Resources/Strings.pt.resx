@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Conclua ou cancele a inicialização, o jogo, o download ou a atualização ativa antes de trocar de jogo.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Não foi possível trocar de jogo</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>O GenLauncherGO não conseguiu trocar o jogo ativo. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO não pôde restaurar a implantação anterior. Feche o jogo ou qualquer cliente em execução e tente novamente.</value></data>
     <data name="Back" xml:space="preserve"><value>Voltar</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Inicialização em andamento</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Aguarde a inicialização ativa terminar ou cancele-a antes de fechar o GenLauncherGO.</value></data>

@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>切换游戏前，请完成或取消正在进行的启动、游戏、下载或更新。</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>无法切换游戏</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO 无法切换当前游戏。{0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO 无法还原上一次部署。请关闭游戏或任何正在运行的客户端，然后重试。</value></data>
     <data name="Back" xml:space="preserve"><value>返回</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>正在启动</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>请等待当前启动完成或将其取消，然后再关闭 GenLauncherGO。</value></data>

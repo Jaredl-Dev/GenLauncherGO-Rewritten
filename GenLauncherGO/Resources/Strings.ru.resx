@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Перед сменой игры завершите или отмените активный запуск, игру, загрузку или обновление.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Не удалось сменить игру</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO не удалось сменить активную игру. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO не удалось восстановить предыдущее развертывание. Закройте игру или любой запущенный клиент, затем повторите попытку.</value></data>
     <data name="Back" xml:space="preserve"><value>Назад</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Запуск выполняется</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Дождитесь завершения активного запуска или отмените его перед закрытием GenLauncherGO.</value></data>

@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Oyunu değiştirmeden önce etkin başlatmayı, oyunu, indirmeyi veya güncellemeyi tamamlayın ya da iptal edin.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Oyun değiştirilemedi</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO etkin oyunu değiştiremedi. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO önceki dağıtımı geri yükleyemedi. Oyunu veya çalışan herhangi bir istemciyi kapatın, ardından yeniden deneyin.</value></data>
     <data name="Back" xml:space="preserve"><value>Geri</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Başlatma devam ediyor</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>GenLauncherGO'yu kapatmadan önce etkin başlatmanın tamamlanmasını bekleyin veya iptal edin.</value></data>

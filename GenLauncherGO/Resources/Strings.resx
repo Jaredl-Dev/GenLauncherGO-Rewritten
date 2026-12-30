@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Finish or cancel the active launch, game, download, or update before changing games.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Could not change game</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO could not change the active game. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO could not restore the previous deployment. Close the game or any running client, then try again.</value></data>
     <data name="Back" xml:space="preserve"><value>Back</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Launch in progress</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Wait for the active launch to finish or cancel it before closing GenLauncherGO.</value></data>

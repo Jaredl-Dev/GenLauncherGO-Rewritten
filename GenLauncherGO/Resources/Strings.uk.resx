@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Перед зміною гри завершіть або скасуйте активний запуск, гру, завантаження чи оновлення.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Не вдалося змінити гру</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO не вдалося змінити активну гру. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO не вдалося відновити попереднє розгортання. Закрийте гру або будь-який запущений клієнт, а потім повторіть спробу.</value></data>
     <data name="Back" xml:space="preserve"><value>Назад</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Триває запуск</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Дочекайтеся завершення активного запуску або скасуйте його, перш ніж закривати GenLauncherGO.</value></data>

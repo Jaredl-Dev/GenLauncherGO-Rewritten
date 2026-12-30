@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>أكمِل أو ألغِ التشغيل أو اللعبة أو التنزيل أو التحديث النشط قبل تغيير اللعبة.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>تعذّر تغيير اللعبة</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>تعذّر على GenLauncherGO تغيير اللعبة النشطة. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>تعذر على GenLauncherGO استعادة النشر السابق. أغلق اللعبة أو أي عميل قيد التشغيل، ثم حاول مرة أخرى.</value></data>
     <data name="Back" xml:space="preserve"><value>رجوع</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>عملية التشغيل قيد التقدم</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>انتظر حتى تنتهي عملية التشغيل النشطة أو ألغها قبل إغلاق GenLauncherGO.</value></data>

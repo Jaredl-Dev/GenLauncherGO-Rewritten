@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Dovršite ili otkažite aktivno pokretanje, igru, preuzimanje ili ažuriranje prije promjene igre.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>Nije moguće promijeniti igru</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO nije mogao promijeniti aktivnu igru. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO nije uspio vratiti prethodnu implementaciju. Zatvorite igru ili bilo koji pokrenuti klijent, a zatim pokušajte ponovno.</value></data>
     <data name="Back" xml:space="preserve"><value>Natrag</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Pokretanje je u tijeku</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Pričekajte da aktivno pokretanje završi ili ga otkažite prije zatvaranja programa GenLauncherGO.</value></data>

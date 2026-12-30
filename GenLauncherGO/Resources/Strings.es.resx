@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>Finaliza o cancela el inicio, el juego, la descarga o la actualización activa antes de cambiar de juego.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>No se pudo cambiar de juego</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO no pudo cambiar el juego activo. {0}</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO no pudo restaurar la implementación anterior. Cierra el juego o cualquier cliente en ejecución e inténtalo de nuevo.</value></data>
     <data name="Back" xml:space="preserve"><value>Atrás</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>Inicio en curso</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>Espera a que finalice el inicio activo o cancélalo antes de cerrar GenLauncherGO.</value></data>

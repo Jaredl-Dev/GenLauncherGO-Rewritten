@@ -367,6 +367,7 @@
     <data name="GameSwitchBlockedDetails" xml:space="preserve"><value>پیش از تغییر بازی، اجرای فعال، بازی، دانلود یا به‌روزرسانی را تمام یا لغو کنید.</value></data>
     <data name="GameSwitchFailedTitle" xml:space="preserve"><value>تغییر بازی ممکن نشد</value></data>
     <data name="GameSwitchFailedDetails" xml:space="preserve"><value>GenLauncherGO نتوانست بازی فعال را تغییر دهد. &#x2068;{0}&#x2069;</value></data>
+    <data name="GameSwitchRecoveryFailed" xml:space="preserve"><value>GenLauncherGO نتوانست استقرار قبلی را بازیابی کند. بازی یا هر کلاینت در حال اجرا را ببندید و سپس دوباره تلاش کنید.</value></data>
     <data name="Back" xml:space="preserve"><value>بازگشت</value></data>
     <data name="LaunchCloseBlockedTitle" xml:space="preserve"><value>اجرا در حال انجام است</value></data>
     <data name="LaunchCloseBlockedDetails" xml:space="preserve"><value>پیش از بستن GenLauncherGO، صبر کنید اجرای فعال تمام شود یا آن را لغو کنید.</value></data>
