@@ -81,6 +81,11 @@ internal partial class InitWindow : Window
     /// <summary>
     ///     Shows the main window after startup completes.
     /// </summary>
+    /// <remarks>
+    ///     A failure is left to <see cref="Window_LoadedAsync" />, because shutting down here would end the application
+    ///     before the failure is logged and shown. This window closes either way: while it is only hidden, it can still
+    ///     be picked as the failure dialog's owner, and Avalonia refuses to show a dialog with a hidden owner.
+    /// </remarks>
     private void ViewModel_StartupCompleted(object? sender, InitWindowStartupCompletedEventArgs e)
     {
         try
@@ -92,12 +97,10 @@ internal partial class InitWindow : Window
             desktop.MainWindow = mainWindow;
             mainWindow.Closed += MainWindow_Closed;
             mainWindow.Show();
-            Close();
         }
-        catch
+        finally
         {
-            ShutdownApplication();
-            throw;
+            Close();
         }
     }
 
