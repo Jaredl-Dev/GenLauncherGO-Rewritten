@@ -72,6 +72,13 @@ internal sealed class LauncherGameSessionCoordinator
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Gets the active session's paths, which only an applied session change replaces.
+    /// </summary>
+    public LauncherPaths ActivePaths => _runtimeContext.LauncherPaths;
+
+    public bool IsOnline => _runtimeContext.Connected;
+
     public async Task<bool> SwitchGameAsync(
         SupportedGame game,
         Window owner,

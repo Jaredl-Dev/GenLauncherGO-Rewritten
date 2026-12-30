@@ -371,12 +371,14 @@ internal sealed class LauncherWindowWorkflowCoordinator
         Window settingsOwner,
         CancellationToken cancellationToken)
     {
-        return await context.ReloadListsAsync(
+        return await ChangeGameSessionAsync(
             () => _gameSessionCoordinator.ApplyInstallationChangesAsync(
                 previousInstallations,
                 previousSelectedGame,
                 settingsOwner,
-                cancellationToken));
+                cancellationToken),
+            context,
+            settingsOwner);
     }
 
     /// <summary>
@@ -393,11 +395,43 @@ internal sealed class LauncherWindowWorkflowCoordinator
             return false;
         }
 
-        return await context.ReloadListsAsync(
+        return await ChangeGameSessionAsync(
             () => _gameSessionCoordinator.SwitchGameAsync(
                 game,
                 context.Owner,
-                cancellationToken));
+                cancellationToken),
+            context,
+            context.Owner);
+    }
+
+    /// <summary>
+    ///     Applies a session change and rebuilds the lists, then tells the user when the new session is offline.
+    /// </summary>
+    /// <remarks>
+    ///     The message waits for the rebuild, so it never appears over the previous game's lists. A change also succeeds
+    ///     without replacing the session, such as when Settings changes the inactive game's folder; that shows nothing.
+    /// </remarks>
+    private async Task<bool> ChangeGameSessionAsync(
+        Func<Task<bool>> change,
+        LauncherWindowContext context,
+        Window dialogOwner)
+    {
+        LauncherPaths previousPaths = _gameSessionCoordinator.ActivePaths;
+        if (!await context.ReloadListsAsync(change))
+        {
+            return false;
+        }
+
+        if (!_gameSessionCoordinator.IsOnline && _gameSessionCoordinator.ActivePaths != previousPaths)
+        {
+            await _dialogService.ShowInfoAsync(
+                new LauncherInfoDialogRequest(
+                    _stringLocalizer["Info"],
+                    _stringLocalizer["CannotConnect"]),
+                dialogOwner);
+        }
+
+        return true;
     }
 
     /// <summary>
