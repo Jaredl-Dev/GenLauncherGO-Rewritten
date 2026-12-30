@@ -1,12 +1,11 @@
 using System.Globalization;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using GenLauncherGO.Features.Startup;
 
-namespace GenLauncherGO.Tests.Features.Startup;
+namespace GenLauncherGO.Tests;
 
 [Collection("Avalonia")]
-public sealed class LauncherAvaloniaApplicationTests
+public sealed class AppTests
 {
     /// <summary>
     ///     Avalonia's dispatcher runs every later operation under the UI thread's language as it stood when the
@@ -23,7 +22,7 @@ public sealed class LauncherAvaloniaApplicationTests
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
 
-                LauncherAvaloniaApplication.PostStartup(
+                App.PostStartup(
                     () =>
                     {
                         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-FR");

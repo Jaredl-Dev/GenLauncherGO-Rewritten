@@ -5,7 +5,6 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <AssemblyName>GenLauncherGO</AssemblyName>
     <RootNamespace>GenLauncherGO</RootNamespace>
-    <StartupObject>GenLauncherGO.Features.Startup.EntryPoint</StartupObject>
     <ApplicationIcon>Shared\Resources\Icons\GenLauncherGo.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <VersionPrefix>1.4.2</VersionPrefix>

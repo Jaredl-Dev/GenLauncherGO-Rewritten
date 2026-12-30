@@ -5,14 +5,15 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
+using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Themes;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO;
 
 /// <summary>
 ///     Owns the Avalonia desktop lifetime and the launcher application host.
 /// </summary>
-internal sealed class LauncherAvaloniaApplication : Application
+internal sealed class App : Application
 {
     private LauncherApplicationHost? _host;
 

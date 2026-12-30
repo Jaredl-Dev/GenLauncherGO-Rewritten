@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Headless;
-using GenLauncherGO.Features.Startup;
 
 namespace GenLauncherGO.Tests.Testing;
 
@@ -14,7 +13,7 @@ internal static class StaTestRunner
     private static readonly Lock _sessionGate = new();
 
     private static readonly Lazy<HeadlessUnitTestSession> _session =
-        new(() => HeadlessUnitTestSession.StartNew(typeof(LauncherAvaloniaApplication)));
+        new(() => HeadlessUnitTestSession.StartNew(typeof(App)));
 
     public static void Run(Action action)
     {

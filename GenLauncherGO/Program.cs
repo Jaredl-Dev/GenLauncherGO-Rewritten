@@ -2,12 +2,12 @@ using System;
 using Avalonia;
 using Velopack;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO;
 
 /// <summary>
 ///     Provides the Windows executable entry point for GenLauncherGO.
 /// </summary>
-internal static class EntryPoint
+internal static class Program
 {
     /// <summary>
     ///     Starts the launcher application.
@@ -24,7 +24,7 @@ internal static class EntryPoint
     /// </summary>
     public static AppBuilder BuildAvaloniaApp()
     {
-        return AppBuilder.Configure<LauncherAvaloniaApplication>()
+        return AppBuilder.Configure<App>()
             .UsePlatformDetect();
     }
 }
