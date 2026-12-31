@@ -86,7 +86,7 @@ internal partial class InitWindow : Window
     ///     before the failure is logged and shown. This window closes either way: while it is only hidden, it can still
     ///     be picked as the failure dialog's owner, and Avalonia refuses to show a dialog with a hidden owner.
     /// </remarks>
-    private void ViewModel_StartupCompleted(object? sender, InitWindowStartupCompletedEventArgs e)
+    private void ViewModel_StartupCompleted(object? sender, EventArgs e)
     {
         try
         {

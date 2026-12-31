@@ -52,7 +52,6 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
             AsyncRelayCommandOptions.AllowConcurrentExecutions);
         DetectGeneralsCommand = new RelayCommand(() => Detect(SupportedGame.Generals));
         DetectZeroHourCommand = new RelayCommand(() => Detect(SupportedGame.ZeroHour));
-        DetectAllCommand = new RelayCommand(DetectAll);
         Games =
         [
             new LauncherGameInstallationViewModel(SupportedGame.Generals, this, stringLocalizer),
@@ -72,8 +71,6 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
     public IRelayCommand DetectGeneralsCommand { get; }
 
     public IRelayCommand DetectZeroHourCommand { get; }
-
-    public IRelayCommand DetectAllCommand { get; }
 
     public string GeneralsPath
     {

@@ -55,7 +55,7 @@ internal sealed class InitWindowViewModel
     /// <summary>
     ///     Occurs when launcher startup has completed and the main window can be shown.
     /// </summary>
-    public event EventHandler<InitWindowStartupCompletedEventArgs>? StartupCompleted;
+    public event EventHandler? StartupCompleted;
 
     /// <summary>
     ///     Occurs when startup cancellation requires application shutdown.
@@ -75,7 +75,7 @@ internal sealed class InitWindowViewModel
         }
 
         _runtimeContext.Connected = connected;
-        StartupCompleted?.Invoke(this, new InitWindowStartupCompletedEventArgs(connected));
+        StartupCompleted?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>

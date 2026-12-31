@@ -532,16 +532,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         OnMainControlStateChanged();
     }
 
-    public void RefreshModsList()
-    {
-        var selectedKeys = ModsListSource
-            .Where(modification => modification.IsSelected)
-            .Select(modification => modification.ContainerModification.ContentKey)
-            .ToHashSet();
-
-        RefreshModsList(selectedKeys);
-    }
-
     private void RefreshModsList(IReadOnlySet<LauncherContentKey> selectedKeys)
     {
         IReadOnlyList<LauncherContent> mods = GetModificationsForDisplay();

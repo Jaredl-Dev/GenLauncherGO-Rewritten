@@ -126,15 +126,6 @@ internal sealed class DeploymentStateStore
     }
 
     /// <summary>
-    ///     Durably appends one standalone recovery record.
-    /// </summary>
-    public static void AppendJournal(string journalPath, DeploymentJournalRecord record)
-    {
-        using FileStream journal = OpenJournal(journalPath);
-        AppendJournalDurably(journal, record);
-    }
-
-    /// <summary>
     ///     Appends a recovery record. A later durable intent flushes earlier completion records in order.
     /// </summary>
     public static void AppendJournal(FileStream journal, DeploymentJournalRecord record)
