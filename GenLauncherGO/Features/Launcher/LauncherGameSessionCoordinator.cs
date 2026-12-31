@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Packages;
@@ -24,10 +23,10 @@ namespace GenLauncherGO.Features.Launcher;
 internal sealed class LauncherGameSessionCoordinator
 {
     private readonly ILauncherContentCatalog _catalog;
+    private readonly LauncherCloseCoordinator _closeCoordinator;
     private readonly ILauncherDialogService _dialogService;
     private readonly GameFolderWriteAccess _gameFolderWriteAccess;
     private readonly IGameInstallationService _installationService;
-    private readonly LauncherLaunchCoordinator _launchCoordinator;
     private readonly ILaunchPreparationService _launchPreparationService;
     private readonly ILogger<LauncherGameSessionCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
@@ -43,7 +42,7 @@ internal sealed class LauncherGameSessionCoordinator
         GameFolderWriteAccess gameFolderWriteAccess,
         ILauncherContentCatalog catalog,
         LauncherPackageActivityService packageActivityService,
-        LauncherLaunchCoordinator launchCoordinator,
+        LauncherCloseCoordinator closeCoordinator,
         ILauncherDialogService dialogService,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherGameSessionCoordinator> logger)
@@ -58,7 +57,7 @@ internal sealed class LauncherGameSessionCoordinator
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _packageActivityService = packageActivityService ??
                                   throw new ArgumentNullException(nameof(packageActivityService));
-        _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
+        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -292,10 +291,7 @@ internal sealed class LauncherGameSessionCoordinator
     {
         await _packageActivityService.ReleasePausedDownloadAsync();
 
-        if (!_launchCoordinator.IsLaunchInProgress &&
-            !_launchCoordinator.HasActiveProcess &&
-            !_launchCoordinator.IsPreparingLaunch &&
-            !_packageActivityService.IsActive)
+        if (!_closeCoordinator.HasActiveOperations)
         {
             return true;
         }

@@ -89,8 +89,6 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    public bool IsPreparingLaunch { get; private set; }
-
     public bool HasActiveProcess => _activeProcessLaunch != null;
 
     public bool IsLaunchInProgress => _isGameRunning || _isWorldBuilderRunning;
@@ -301,22 +299,14 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         LauncherPaths launchPaths,
         CancellationToken cancellationToken)
     {
-        SetPreparingLaunch(true);
-        try
-        {
-            return await Task.Run(
-                () => _launchPreparationService.Prepare(
-                    new LaunchPreparationRequest(
-                        launchPaths,
-                        request.ActiveVersions,
-                        ShouldDisableBaseGameScriptFiles(request)),
-                    cancellationToken),
-                cancellationToken);
-        }
-        finally
-        {
-            SetPreparingLaunch(false);
-        }
+        return await Task.Run(
+            () => _launchPreparationService.Prepare(
+                new LaunchPreparationRequest(
+                    launchPaths,
+                    request.ActiveVersions,
+                    ShouldDisableBaseGameScriptFiles(request)),
+                cancellationToken),
+            cancellationToken);
     }
 
     /// <summary>
@@ -558,17 +548,6 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
                 _stringLocalizer["FilesCorrupted"],
                 _stringLocalizer["Reinstall"],
                 15D));
-    }
-
-    private void SetPreparingLaunch(bool isPreparingLaunch)
-    {
-        if (IsPreparingLaunch == isPreparingLaunch)
-        {
-            return;
-        }
-
-        IsPreparingLaunch = isPreparingLaunch;
-        OnPropertyChanged(nameof(IsPreparingLaunch));
     }
 
     private void SetShouldHideLauncherWindow(bool shouldHideLauncherWindow)

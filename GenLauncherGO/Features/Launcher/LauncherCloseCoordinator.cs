@@ -65,7 +65,7 @@ internal sealed class LauncherCloseCoordinator
     }
 
     /// <summary>
-    ///     Gets whether game launch or package activity currently makes an automatic restart prompt unsafe.
+    ///     Gets whether a game launch or package activity makes a game switch or an automatic restart prompt unsafe.
     /// </summary>
     public bool HasActiveOperations => HasRunningOperations || _packageActivityService.IsActive;
 

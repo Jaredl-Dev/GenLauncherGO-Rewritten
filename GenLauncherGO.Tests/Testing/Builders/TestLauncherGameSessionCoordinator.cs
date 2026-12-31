@@ -40,7 +40,7 @@ internal static class TestLauncherGameSessionCoordinator
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, resolvedRunElevated),
             catalog ?? new FakeLauncherContentCatalog(),
             packageActivityService,
-            launchCoordinator,
+            TestLauncherCloseCoordinator.Create(packageActivityService, dialogService, launchCoordinator),
             dialogService,
             stringLocalizer,
             NullLogger<LauncherGameSessionCoordinator>.Instance);
