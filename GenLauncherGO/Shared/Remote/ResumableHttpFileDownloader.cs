@@ -1,5 +1,6 @@
 using System;
 using System.Buffers;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -32,7 +33,6 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
     private readonly ILogger<ResumableHttpFileDownloader> _logger;
     private readonly int _maxAttempts;
     private readonly TimeSpan _progressReportInterval;
-    private readonly TimeProvider _timeProvider;
 
     public ResumableHttpFileDownloader(
         HttpClient? httpClient = null,
@@ -55,8 +55,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         int maxAttempts,
         TimeSpan idleTimeout,
         TimeSpan progressReportInterval,
-        TimeSpan initialRetryDelay,
-        TimeProvider? timeProvider = null)
+        TimeSpan initialRetryDelay)
     {
         _httpClient = httpClient ?? _sharedHttpClient;
         _logger = logger ?? NullLogger<ResumableHttpFileDownloader>.Instance;
@@ -65,7 +64,6 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         _idleTimeout = idleTimeout;
         _progressReportInterval = progressReportInterval;
         _initialRetryDelay = initialRetryDelay;
-        _timeProvider = timeProvider ?? TimeProvider.System;
 
         if (_bufferSize <= 0)
         {
@@ -333,7 +331,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         CancellationToken cancellationToken)
     {
         byte[] buffer = ArrayPool<byte>.Shared.Rent(_bufferSize);
-        long progressStartTimestamp = _timeProvider.GetTimestamp();
+        long progressStartTimestamp = Stopwatch.GetTimestamp();
         TimeSpan lastReportElapsed = TimeSpan.Zero;
 
         try
@@ -372,7 +370,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
                     .ConfigureAwait(false);
 
                 bytesDownloaded += bytesRead;
-                TimeSpan elapsed = _timeProvider.GetElapsedTime(progressStartTimestamp);
+                TimeSpan elapsed = Stopwatch.GetElapsedTime(progressStartTimestamp);
                 if (elapsed - lastReportElapsed >= _progressReportInterval)
                 {
                     progress?.Report(new DownloadProgress(totalBytes, bytesDownloaded));

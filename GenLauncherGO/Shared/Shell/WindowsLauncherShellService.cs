@@ -1,13 +1,11 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Security;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Shared.Shell;
 
@@ -18,19 +16,9 @@ internal sealed class WindowsLauncherShellService : ILauncherShellService
 {
     private readonly ILogger<WindowsLauncherShellService> _logger;
 
-    private readonly Action<string> _openShellTarget;
-
-    public WindowsLauncherShellService(ILogger<WindowsLauncherShellService>? logger = null)
-        : this(logger, OpenShellTarget)
+    public WindowsLauncherShellService(ILogger<WindowsLauncherShellService> logger)
     {
-    }
-
-    internal WindowsLauncherShellService(
-        ILogger<WindowsLauncherShellService>? logger,
-        Action<string> openShellTarget)
-    {
-        _logger = logger ?? NullLogger<WindowsLauncherShellService>.Instance;
-        _openShellTarget = openShellTarget;
+        _logger = logger;
     }
 
     public void OpenUri(string uri)
@@ -123,7 +111,7 @@ internal sealed class WindowsLauncherShellService : ILauncherShellService
     {
         try
         {
-            _openShellTarget(target);
+            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
         }
         catch (Exception exception) when (exception is Win32Exception or InvalidOperationException or IOException)
         {
@@ -147,12 +135,5 @@ internal sealed class WindowsLauncherShellService : ILauncherShellService
         return string.IsNullOrWhiteSpace(folderName)
             ? "folder"
             : folderName;
-    }
-
-    [ExcludeFromCodeCoverage(Justification =
-        "Calls the host shell; shell-open behavior is covered through the injected adapter.")]
-    private static void OpenShellTarget(string target)
-    {
-        Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
     }
 }

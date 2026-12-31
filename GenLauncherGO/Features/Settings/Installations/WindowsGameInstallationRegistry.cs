@@ -47,19 +47,6 @@ internal sealed class WindowsGameInstallationRegistry : IGameInstallationRegistr
         RegistryView.Registry64
     ];
 
-    private readonly Func<RegistryView, string, string, string?> _readValue;
-
-    public WindowsGameInstallationRegistry()
-        : this(ReadLocalMachineValue)
-    {
-    }
-
-    internal WindowsGameInstallationRegistry(
-        Func<RegistryView, string, string, string?> readValue)
-    {
-        _readValue = readValue;
-    }
-
     public IReadOnlyList<string> ReadCandidates(SupportedGame game)
     {
         IReadOnlyList<(string KeyName, string ValueName)> probes = game switch
@@ -74,7 +61,7 @@ internal sealed class WindowsGameInstallationRegistry : IGameInstallationRegistr
         {
             foreach (RegistryView view in _views)
             {
-                AddCandidate(_readValue(view, keyName, valueName), candidates);
+                AddCandidate(ReadLocalMachineValue(view, keyName, valueName), candidates);
             }
         }
 
