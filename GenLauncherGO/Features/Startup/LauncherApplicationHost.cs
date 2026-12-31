@@ -319,7 +319,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<IRemoteConnectionProbe, HttpRemoteConnectionProbe>();
         services.AddSingleton<Md5FileHashService>();
 
-        services.AddSingleton<IContentIntegrityService, FileSystemContentIntegrityService>();
+        services.AddSingleton<FileSystemContentIntegrityService>();
 
         services.AddSingleton<IHardLinkCreator, WindowsHardLinkCreator>();
         services.AddSingleton<FileSystemDeploymentService>();
@@ -392,21 +392,21 @@ internal sealed class LauncherApplicationHost : IDisposable
 
     private static void AddPreferencesServices(IServiceCollection services, string preferencesFilePath)
     {
-        services.TryAddSingleton<IAtomicFileWriter, AtomicFileWriter>();
+        services.TryAddSingleton<AtomicFileWriter>();
         services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LauncherPreferencesSchemaDocument>(
                 preferencesFilePath,
-                serviceProvider.GetRequiredService<IAtomicFileWriter>(),
+                serviceProvider.GetRequiredService<AtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LauncherPreferencesSchemaDocument>>>()));
         services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LauncherPreferencesDocument>(
                 preferencesFilePath,
-                serviceProvider.GetRequiredService<IAtomicFileWriter>(),
+                serviceProvider.GetRequiredService<AtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LauncherPreferencesDocument>>>()));
         services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LegacyLauncherPreferencesDocument>(
                 preferencesFilePath,
-                serviceProvider.GetRequiredService<IAtomicFileWriter>(),
+                serviceProvider.GetRequiredService<AtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LegacyLauncherPreferencesDocument>>>()));
         services.AddSingleton<ILauncherPreferencesService, PreferencesService>();
     }

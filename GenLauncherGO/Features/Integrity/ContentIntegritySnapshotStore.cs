@@ -22,7 +22,7 @@ internal sealed class ContentIntegritySnapshotStore
 {
     private const int SnapshotSchemaVersion = 1;
 
-    private readonly IAtomicFileWriter _atomicFileWriter;
+    private readonly AtomicFileWriter _atomicFileWriter;
 
     private readonly ILogger _logger;
 
@@ -30,7 +30,7 @@ internal sealed class ContentIntegritySnapshotStore
 
     public ContentIntegritySnapshotStore(
         string snapshotDirectory,
-        IAtomicFileWriter atomicFileWriter,
+        AtomicFileWriter atomicFileWriter,
         ILogger logger)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(snapshotDirectory);

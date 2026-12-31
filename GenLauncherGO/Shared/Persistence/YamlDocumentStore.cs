@@ -8,14 +8,14 @@ namespace GenLauncherGO.Shared.Persistence;
 internal sealed class YamlDocumentStore<TDocument>
     where TDocument : class
 {
-    private readonly IAtomicFileWriter _atomicFileWriter;
+    private readonly AtomicFileWriter _atomicFileWriter;
     private readonly string _documentFilePath;
 
     private readonly ILogger<YamlDocumentStore<TDocument>> _logger;
 
     public YamlDocumentStore(
         string documentFilePath,
-        IAtomicFileWriter atomicFileWriter,
+        AtomicFileWriter atomicFileWriter,
         ILogger<YamlDocumentStore<TDocument>> logger)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(documentFilePath);

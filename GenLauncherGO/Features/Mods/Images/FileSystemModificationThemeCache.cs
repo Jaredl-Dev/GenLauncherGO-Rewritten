@@ -21,7 +21,7 @@ namespace GenLauncherGO.Features.Mods.Images;
 /// </remarks>
 internal sealed class FileSystemModificationThemeCache
 {
-    private readonly IAtomicFileWriter _atomicFileWriter;
+    private readonly AtomicFileWriter _atomicFileWriter;
 
     private readonly ILogger<YamlDocumentStore<LauncherContentTheme>> _documentLogger;
 
@@ -30,7 +30,7 @@ internal sealed class FileSystemModificationThemeCache
 
     public FileSystemModificationThemeCache(
         LauncherRuntimePathContext runtimePathContext,
-        IAtomicFileWriter atomicFileWriter,
+        AtomicFileWriter atomicFileWriter,
         ILogger<YamlDocumentStore<LauncherContentTheme>> documentLogger,
         ILogger<FileSystemModificationThemeCache> logger)
     {

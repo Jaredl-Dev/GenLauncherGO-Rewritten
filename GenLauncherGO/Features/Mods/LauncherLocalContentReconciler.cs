@@ -12,7 +12,7 @@ namespace GenLauncherGO.Features.Mods;
 /// </summary>
 internal sealed class LauncherLocalContentReconciler
 {
-    private readonly IContentIntegrityService _integrityService;
+    private readonly FileSystemContentIntegrityService _integrityService;
 
     private readonly FileSystemLocalLauncherContentService _localContentService;
 
@@ -20,7 +20,7 @@ internal sealed class LauncherLocalContentReconciler
 
     public LauncherLocalContentReconciler(
         FileSystemLocalLauncherContentService localContentService,
-        IContentIntegrityService integrityService,
+        FileSystemContentIntegrityService integrityService,
         ILogger<LauncherLocalContentReconciler> logger)
     {
         _localContentService = localContentService ?? throw new ArgumentNullException(nameof(localContentService));

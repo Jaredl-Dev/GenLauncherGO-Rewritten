@@ -10,12 +10,12 @@ namespace GenLauncherGO.Features.Mods;
 /// </summary>
 internal sealed class YamlLauncherContentStateStore
 {
-    private readonly IAtomicFileWriter _atomicFileWriter;
+    private readonly AtomicFileWriter _atomicFileWriter;
 
     private readonly ILogger<YamlDocumentStore<LauncherContentState>> _logger;
 
     public YamlLauncherContentStateStore(
-        IAtomicFileWriter atomicFileWriter,
+        AtomicFileWriter atomicFileWriter,
         ILogger<YamlDocumentStore<LauncherContentState>> logger)
     {
         _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));

@@ -10,8 +10,11 @@ namespace GenLauncherGO.Shared.Persistence;
 /// <summary>
 ///     Writes complete text files through a same-directory temporary file and atomic commit.
 /// </summary>
-internal sealed class AtomicFileWriter : IAtomicFileWriter
+internal sealed class AtomicFileWriter
 {
+    /// <summary>
+    ///     Writes and durably flushes a temporary file before atomically committing it to the destination path.
+    /// </summary>
     public void WriteText(string destinationPath, string contents)
     {
         ArgumentNullException.ThrowIfNull(contents);
@@ -30,6 +33,16 @@ internal sealed class AtomicFileWriter : IAtomicFileWriter
         }
     }
 
+    /// <summary>
+    ///     Writes and durably flushes a temporary file asynchronously before atomically committing it to the destination path.
+    /// </summary>
+    /// <param name="destinationPath">The final document path.</param>
+    /// <param name="writeTemporaryFileAsync">
+    ///     The operation that writes the complete document to the temporary stream and leaves the stream open.
+    /// </param>
+    /// <param name="cancellationToken">
+    ///     A token that cancels temporary-file writing and flushing. The final atomic commit is not cancellable once started.
+    /// </param>
     public async Task WriteAsync(
         string destinationPath,
         Func<Stream, CancellationToken, Task> writeTemporaryFileAsync,
@@ -60,6 +73,10 @@ internal sealed class AtomicFileWriter : IAtomicFileWriter
         }
     }
 
+    /// <summary>
+    ///     Writes to a temporary sibling path and atomically publishes it only when the destination is still missing.
+    /// </summary>
+    /// <returns><see langword="true" /> when this call published the file; otherwise, <see langword="false" />.</returns>
     public async Task<bool> WriteFileIfMissingAsync(
         string destinationPath,
         Func<string, CancellationToken, Task> writeTemporaryFileAsync,

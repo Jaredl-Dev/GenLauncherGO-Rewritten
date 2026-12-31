@@ -215,23 +215,21 @@ public sealed class FileSystemContentIntegrityServiceTests
     }
 
     [Fact]
-    public async Task CaptureSnapshotAsync_CommitsCompleteDocumentThroughAtomicWriterAsync()
+    public async Task CaptureSnapshotAsync_WritesCompleteDocumentToTargetSnapshotFileAsync()
     {
         using TestDirectory directory = new();
         LauncherPaths paths = CreatePaths(directory);
         string content = directory.CreateDirectory("content");
         await File.WriteAllTextAsync(Path.Combine(content, "file.txt"), "content", TestContext.Current.CancellationToken);
-        RecordingAtomicFileWriter atomicFileWriter = new();
-        FileSystemContentIntegrityService service = CreateService(atomicFileWriter);
+        FileSystemContentIntegrityService service = CreateService();
         ContentIntegrityTarget target = CreateTarget(content, ContentSourceKind.ManagedS3);
-        using var cancellationTokenSource = new CancellationTokenSource();
 
-        await service.CaptureSnapshotAsync(paths, target, cancellationTokenSource.Token);
+        await service.CaptureSnapshotAsync(paths, target, CancellationToken.None);
 
-        atomicFileWriter.CancellationToken.Should().Be(cancellationTokenSource.Token);
-        atomicFileWriter.DestinationPath.Should().Be(GetSnapshotPath(paths.IntegrityDirectory, target.Id));
-        ContentIntegritySnapshotDocument? snapshot =
-            JsonSerializer.Deserialize<ContentIntegritySnapshotDocument>(atomicFileWriter.Contents!);
+        string snapshotPath = Directory.EnumerateFiles(paths.IntegrityDirectory).Should().ContainSingle().Which;
+        snapshotPath.Should().Be(GetSnapshotPath(paths.IntegrityDirectory, target.Id));
+        ContentIntegritySnapshotDocument? snapshot = JsonSerializer.Deserialize<ContentIntegritySnapshotDocument>(
+            await File.ReadAllTextAsync(snapshotPath, TestContext.Current.CancellationToken));
         snapshot.Should().NotBeNull();
         snapshot!.TargetId.Should().Be(target.Id);
         snapshot.Files.Should().ContainSingle().Which.RelativePath.Should().Be("file.txt");
@@ -579,11 +577,10 @@ public sealed class FileSystemContentIntegrityServiceTests
         return TestLauncherPaths.Create(Path.Combine(directory.Path, "Game"));
     }
 
-    private static FileSystemContentIntegrityService CreateService(
-        IAtomicFileWriter? atomicFileWriter = null)
+    private static FileSystemContentIntegrityService CreateService()
     {
         return new FileSystemContentIntegrityService(
-            atomicFileWriter ?? new AtomicFileWriter(),
+            new AtomicFileWriter(),
             NullLogger<FileSystemContentIntegrityService>.Instance);
     }
 
@@ -615,37 +612,5 @@ public sealed class FileSystemContentIntegrityServiceTests
     {
         byte[] identifierHash = SHA256.HashData(Encoding.UTF8.GetBytes(targetId));
         return Path.Combine(snapshotDirectory, Convert.ToHexString(identifierHash) + ".json");
-    }
-
-    private sealed class RecordingAtomicFileWriter : IAtomicFileWriter
-    {
-        public string? DestinationPath { get; private set; }
-        public string? Contents { get; private set; }
-        public CancellationToken? CancellationToken { get; private set; }
-
-        public void WriteText(string destinationPath, string contents)
-        {
-            throw new NotSupportedException();
-        }
-
-        public async Task WriteAsync(
-            string destinationPath,
-            Func<Stream, CancellationToken, Task> writeTemporaryFileAsync,
-            CancellationToken cancellationToken)
-        {
-            await using var stream = new MemoryStream();
-            await writeTemporaryFileAsync(stream, cancellationToken);
-            DestinationPath = destinationPath;
-            Contents = Encoding.UTF8.GetString(stream.ToArray());
-            CancellationToken = cancellationToken;
-        }
-
-        public Task<bool> WriteFileIfMissingAsync(
-            string destinationPath,
-            Func<string, CancellationToken, Task> writeTemporaryFileAsync,
-            CancellationToken cancellationToken)
-        {
-            throw new NotSupportedException();
-        }
     }
 }
