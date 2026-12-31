@@ -120,7 +120,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
     /// </summary>
     public async Task<bool> LaunchAsync(
         LauncherLaunchRequest request,
-        IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
+        IReadOnlyList<ModificationViewModel> activeProgressTargets,
         Window owner,
         CancellationToken cancellationToken)
     {
@@ -233,7 +233,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
 
     private async Task<bool> LaunchCoreAsync(
         LauncherLaunchRequest request,
-        IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
+        IReadOnlyList<ModificationViewModel> activeProgressTargets,
         Window owner,
         LauncherPaths launchPaths,
         CancellationToken cancellationToken)
@@ -275,7 +275,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
     /// </summary>
     private async Task<bool> EnsureReadyToLaunchAsync(
         LauncherLaunchRequest request,
-        IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
+        IReadOnlyList<ModificationViewModel> activeProgressTargets,
         Window owner,
         CancellationToken cancellationToken)
     {

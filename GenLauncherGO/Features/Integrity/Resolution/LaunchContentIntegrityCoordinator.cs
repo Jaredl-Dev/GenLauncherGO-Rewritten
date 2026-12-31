@@ -49,7 +49,7 @@ internal sealed class LaunchContentIntegrityCoordinator
     /// </summary>
     public async Task<bool> EnsureReadyToLaunchAsync(
         IReadOnlyList<LauncherContentVersion> activeVersions,
-        IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
+        IReadOnlyList<ModificationViewModel> activeProgressTargets,
         Window owner)
     {
         ArgumentNullException.ThrowIfNull(activeVersions);
@@ -205,12 +205,11 @@ internal sealed class LaunchContentIntegrityCoordinator
 
     private sealed class IntegrityResolutionProgress : IProgress<LaunchContentIntegrityResolutionProgress>
     {
-        private readonly HashSet<ILaunchContentIntegrityProgressTarget> _activeProgressTargets = [];
+        private readonly HashSet<ModificationViewModel> _activeProgressTargets = [];
 
         private readonly Dispatcher _dispatcher;
 
-        private readonly Dictionary<LauncherContentKey, ILaunchContentIntegrityProgressTarget>
-            _progressTargetsByVersion;
+        private readonly Dictionary<LauncherContentKey, ModificationViewModel> _progressTargetsByVersion;
 
         private readonly ILauncherStringLocalizer _stringLocalizer;
 
@@ -218,14 +217,14 @@ internal sealed class LaunchContentIntegrityCoordinator
             new(StringComparer.Ordinal);
 
         public IntegrityResolutionProgress(
-            IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
+            IReadOnlyList<ModificationViewModel> activeProgressTargets,
             ILauncherStringLocalizer stringLocalizer,
             Dispatcher dispatcher)
         {
             _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
             _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
             _progressTargetsByVersion = activeProgressTargets
-                .GroupBy(target => target.ActiveIntegrityVersion.ContentKey)
+                .GroupBy(target => target.ActiveVersion.ContentKey)
                 .ToDictionary(group => group.Key, group => group.First());
         }
 
@@ -261,7 +260,7 @@ internal sealed class LaunchContentIntegrityCoordinator
         {
             RunOnDispatcher(() =>
             {
-                foreach (ILaunchContentIntegrityProgressTarget progressTarget in _activeProgressTargets.ToList())
+                foreach (ModificationViewModel progressTarget in _activeProgressTargets.ToList())
                 {
                     progressTarget.CompleteIntegrityProgress();
                 }
@@ -281,7 +280,7 @@ internal sealed class LaunchContentIntegrityCoordinator
                 return;
             }
 
-            ILaunchContentIntegrityProgressTarget? progressTarget = FindProgressTarget(context);
+            ModificationViewModel? progressTarget = FindProgressTarget(context);
             if (progressTarget == null)
             {
                 return;
@@ -292,7 +291,7 @@ internal sealed class LaunchContentIntegrityCoordinator
 
         private void Begin(LaunchContentIntegrityTargetContext context)
         {
-            ILaunchContentIntegrityProgressTarget? progressTarget = FindProgressTarget(context);
+            ModificationViewModel? progressTarget = FindProgressTarget(context);
             if (progressTarget == null)
             {
                 return;
@@ -302,14 +301,14 @@ internal sealed class LaunchContentIntegrityCoordinator
             progressTarget.BeginIntegrityProgress(_stringLocalizer["Preparing"]);
         }
 
-        private ILaunchContentIntegrityProgressTarget? FindProgressTarget(LaunchContentIntegrityTargetContext context)
+        private ModificationViewModel? FindProgressTarget(LaunchContentIntegrityTargetContext context)
         {
             _progressTargetsByVersion.TryGetValue(context.Version.ContentKey,
-                out ILaunchContentIntegrityProgressTarget? progressTarget);
+                out ModificationViewModel? progressTarget);
             return progressTarget;
         }
 
-        private void Report(ILaunchContentIntegrityProgressTarget progressTarget, PackageUpdateProgress progress)
+        private void Report(ModificationViewModel progressTarget, PackageUpdateProgress progress)
         {
             if (!PackageProgressTextFormatter.TryFormat(
                     progress,

@@ -6,7 +6,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
@@ -251,7 +250,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
                         selectedExecutable!.DisplayName,
                         useGeneralsOnline,
                         context.ViewModel.GetSelectedVersionsOfAllSelectedModifications()),
-                    selectedContent.Cast<ILaunchContentIntegrityProgressTarget>().ToList(),
+                    selectedContent,
                     context.Owner,
                     cancellationToken);
             }

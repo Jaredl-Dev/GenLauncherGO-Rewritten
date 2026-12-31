@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
-using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Localization;
@@ -17,7 +16,7 @@ namespace GenLauncherGO.Features.Mods;
 /// <summary>
 ///     Represents bindable UI state for a launcher modification tile.
 /// </summary>
-internal sealed class ModificationViewModel : ObservableObject, ILaunchContentIntegrityProgressTarget
+internal sealed class ModificationViewModel : ObservableObject
 {
     private readonly ModificationTileImageProvider _imageProvider;
 
@@ -355,8 +354,6 @@ internal sealed class ModificationViewModel : ObservableObject, ILaunchContentIn
     private IBrush ActiveProgressBrush =>
         new ImmutableSolidColorBrush(_launcherContext.Colors.GenLauncherButtonSelectionColor);
 
-    public LauncherContentVersion ActiveIntegrityVersion => ActiveVersion;
-
     /// <summary>
     ///     Names the tile for screen readers, which announce a list item by its content's text.
     /// </summary>
@@ -377,6 +374,9 @@ internal sealed class ModificationViewModel : ObservableObject, ILaunchContentIn
         ReportPackageProgress(message, percentage);
     }
 
+    /// <summary>
+    ///     Restores the normal tile state after integrity repair has completed or failed.
+    /// </summary>
     public void CompleteIntegrityProgress()
     {
         _integrityProgressActive = false;
@@ -853,7 +853,6 @@ internal sealed class ModificationViewModel : ObservableObject, ILaunchContentIn
         OnPropertyChanged(nameof(HasContextMenuSeparator));
         OnPropertyChanged(nameof(HasContextMenu));
         OnPropertyChanged(nameof(LocalMod));
-        OnPropertyChanged(nameof(ActiveIntegrityVersion));
     }
 
     private void OnPackageActivityChanged()

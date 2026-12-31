@@ -72,7 +72,7 @@ internal static class TestLauncherLaunchCoordinator
                 "Retail",
                 false,
                 Array.Empty<LauncherContentVersion>()),
-            Array.Empty<ILaunchContentIntegrityProgressTarget>(),
+            Array.Empty<ModificationViewModel>(),
             owner,
             CancellationToken.None);
     }
