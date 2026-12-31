@@ -1,7 +1,6 @@
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Executables;
@@ -43,10 +42,11 @@ internal static class TestMainWindowViewModel
             resolvedCatalog,
             resolvedRuntimeContext,
             resolvedStringLocalizer,
-            new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
-            TestModificationImageFileService.Create(resolvedRuntimeContext.RuntimePaths),
-            resolvedPackageActivityService,
-            NullLogger<ModificationViewModel>.Instance,
+            content => TestModificationTile.Create(
+                content,
+                resolvedStringLocalizer,
+                resolvedPackageActivityService,
+                runtimeContext: resolvedRuntimeContext),
             launchCoordinator ?? TestLauncherLaunchCoordinator.Create(
                 resolvedPackageActivityService,
                 resolvedPreferencesService,

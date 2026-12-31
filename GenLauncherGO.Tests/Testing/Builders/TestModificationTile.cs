@@ -17,14 +17,16 @@ internal static class TestModificationTile
         LauncherContent content,
         ILauncherStringLocalizer? localizer = null,
         LauncherPackageActivityService? activity = null,
-        ColorsInfo? colors = null)
+        ColorsInfo? colors = null,
+        LauncherRuntimeContext? runtimeContext = null)
     {
-        LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create(colors: colors);
+        LauncherRuntimeContext resolvedRuntimeContext =
+            runtimeContext ?? TestLauncherRuntimeContext.Create(colors: colors);
         return new ModificationViewModel(
             content,
             new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
-            runtimeContext,
-            TestModificationImageFileService.Create(runtimeContext.RuntimePaths),
+            resolvedRuntimeContext,
+            TestModificationImageFileService.Create(resolvedRuntimeContext.RuntimePaths),
             localizer ?? new FakeStringLocalizer(),
             activity ?? new LauncherPackageActivityService(),
             NullLogger<ModificationViewModel>.Instance);

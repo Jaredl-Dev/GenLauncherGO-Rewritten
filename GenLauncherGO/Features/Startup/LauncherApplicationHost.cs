@@ -365,6 +365,15 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<LauncherWindowWorkflowCoordinator>();
         services.AddSingleton<LauncherApplicationUpdateCoordinator>();
         services.AddSingleton<LauncherModsFolderChangeCoordinator>();
+        services.AddSingleton<Func<LauncherContent, ModificationViewModel>>(serviceProvider =>
+            content => new ModificationViewModel(
+                content,
+                serviceProvider.GetRequiredService<ModificationImageSourceFactory>(),
+                runtimeContext,
+                serviceProvider.GetRequiredService<FileSystemModificationImageFileService>(),
+                stringLocalizer,
+                serviceProvider.GetRequiredService<LauncherPackageActivityService>(),
+                serviceProvider.GetRequiredService<ILogger<ModificationViewModel>>()));
         services.AddTransient<MainWindowViewModel>();
 
         services.AddSingleton<ILauncherDialogService, AvaloniaLauncherDialogService>();

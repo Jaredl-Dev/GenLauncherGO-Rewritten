@@ -9,8 +9,6 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Images;
-using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Settings.Installations;
@@ -27,20 +25,14 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 {
     private readonly ILauncherContentCatalog _catalog;
 
+    private readonly Func<LauncherContent, ModificationViewModel> _createTile;
+
     private readonly LauncherExecutableSelectionService _executableSelectionService;
 
     private readonly LauncherLaunchCoordinator _launchCoordinator;
     private readonly ILauncherPreferencesService _launcherPreferencesService;
 
     private readonly ILogger<MainWindowViewModel> _logger;
-
-    private readonly FileSystemModificationImageFileService _modificationImageFileService;
-
-    private readonly ModificationImageSourceFactory _modificationImageSourceFactory;
-
-    private readonly ILogger<ModificationViewModel> _modificationViewModelLogger;
-
-    private readonly LauncherPackageActivityService _packageActivityService;
 
     private readonly LauncherRuntimeContext _runtimeContext;
 
@@ -60,10 +52,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         ILauncherContentCatalog catalog,
         LauncherRuntimeContext runtimeContext,
         ILauncherStringLocalizer stringLocalizer,
-        ModificationImageSourceFactory modificationImageSourceFactory,
-        FileSystemModificationImageFileService modificationImageFileService,
-        LauncherPackageActivityService packageActivityService,
-        ILogger<ModificationViewModel> modificationViewModelLogger,
+        Func<LauncherContent, ModificationViewModel> createTile,
         LauncherLaunchCoordinator launchCoordinator,
         ILogger<MainWindowViewModel> logger)
     {
@@ -74,14 +63,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _modificationImageSourceFactory = modificationImageSourceFactory ??
-                                          throw new ArgumentNullException(nameof(modificationImageSourceFactory));
-        _modificationImageFileService = modificationImageFileService ??
-                                        throw new ArgumentNullException(nameof(modificationImageFileService));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
-        _modificationViewModelLogger = modificationViewModelLogger ??
-                                       throw new ArgumentNullException(nameof(modificationViewModelLogger));
+        _createTile = createTile ?? throw new ArgumentNullException(nameof(createTile));
         _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         GameChoices =
@@ -408,18 +390,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         Initialize();
     }
 
-    private ModificationViewModel CreateModificationViewModel(LauncherContent modification)
-    {
-        return new ModificationViewModel(
-            modification,
-            _modificationImageSourceFactory,
-            _runtimeContext,
-            _modificationImageFileService,
-            _stringLocalizer,
-            _packageActivityService,
-            _modificationViewModelLogger);
-    }
-
     public void RefreshGameClientOptions()
     {
         string selectedClientExecutable = SelectedGameClientOption?.ExecutablePath
@@ -537,7 +507,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     {
         IReadOnlyList<LauncherContent> mods = GetModificationsForDisplay();
         var tiles = mods
-            .Select(modification => FindActiveModTile(modification) ?? CreateModificationViewModel(modification))
+            .Select(modification => FindActiveModTile(modification) ?? _createTile(modification))
             .ToList();
         if (tiles.Any(ModsListSource.Contains))
         {
@@ -581,7 +551,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     {
         ArgumentNullException.ThrowIfNull(modification);
 
-        ModificationViewModel tile = CreateModificationViewModel(modification);
+        ModificationViewModel tile = _createTile(modification);
         tile.NotifyInstallAvailable();
         AddModButtonBlinking = false;
         ModsListSource.Add(tile);
@@ -827,7 +797,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     {
         ArgumentNullException.ThrowIfNull(importedContent);
 
-        ModificationViewModel tile = CreateModificationViewModel(importedContent);
+        ModificationViewModel tile = _createTile(importedContent);
         ModificationType contentType = importedContent.ModificationType;
         ObservableCollection<ModificationViewModel>? source = GetContentListSource(contentType);
         if (contentType == ModificationType.Advertising || source is null)
@@ -1063,7 +1033,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         var viewModels = new ObservableCollection<ModificationViewModel>();
         foreach (LauncherContent modification in modifications)
         {
-            viewModels.Add(FindTrackedChildTile(modification) ?? CreateModificationViewModel(modification));
+            viewModels.Add(FindTrackedChildTile(modification) ?? _createTile(modification));
         }
 
         return viewModels;

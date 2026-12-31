@@ -1,3 +1,5 @@
+using System;
+using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Runtime;
@@ -12,9 +14,7 @@ public sealed class LauncherApplicationCompositionTests
     {
         using TestDirectory directory = new();
         LauncherPaths paths = TestLauncherPaths.Create(directory);
-        LauncherRuntimeContext runtimeContext = new(
-            TestLauncherPaths.CreateRuntimePathContext(paths),
-            "1.0.0-test");
+        LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create(paths);
         ILauncherHostEnvironmentService hostEnvironmentService =
             Substitute.For<ILauncherHostEnvironmentService>();
 
@@ -31,5 +31,10 @@ public sealed class LauncherApplicationCompositionTests
 
         provider.GetRequiredService<LauncherRuntimeContext>().Should().BeSameAs(runtimeContext);
         provider.GetRequiredService<IStartupDialogService>().Should().BeOfType<AvaloniaStartupDialogService>();
+
+        // Build validation cannot look inside the tile factory, and the main window cannot open without tiles.
+        LauncherContent content = new(TestLauncherContent.Version(type: ModificationType.Patch, parentContentName: "ShockWave"));
+        provider.GetRequiredService<Func<LauncherContent, ModificationViewModel>>()(content)
+            .ContainerModification.Should().BeSameAs(content);
     }
 }
