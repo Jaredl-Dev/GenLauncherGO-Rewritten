@@ -20,7 +20,7 @@ public sealed class LauncherInstallationsValidationResultTests
             notFound);
 
         result.HasOverlappingPaths.Should().BeTrue();
-        result.IsValid.Should().BeFalse();
+        result.ValidInstallations.Should().BeNull();
     }
 
     [Fact]
@@ -33,9 +33,8 @@ public sealed class LauncherInstallationsValidationResultTests
             GameInstallationValidationResult.Valid(CanonicalPath),
             GameInstallationValidationResult.Invalid(GameInstallationValidationFailure.PathMissing));
 
-        result.IsValid.Should().BeTrue();
         result.HasOverlappingPaths.Should().BeFalse();
-        result.CanonicalInstallations.Should().Be(
+        result.ValidInstallations.Should().Be(
             new LauncherInstallations { Generals = CanonicalPath });
     }
 
@@ -51,9 +50,7 @@ public sealed class LauncherInstallationsValidationResultTests
             GameInstallationValidationResult.Valid(@"C:\Games\Generals"),
             GameInstallationValidationResult.Invalid(GameInstallationValidationFailure.DirectoryNotFound));
 
-        result.IsValid.Should().BeFalse();
-        result.CanonicalInstallations.Should().Be(
-            new LauncherInstallations { Generals = @"C:\Games\Generals" });
+        result.ValidInstallations.Should().BeNull();
     }
 
     [Theory]
@@ -71,7 +68,7 @@ public sealed class LauncherInstallationsValidationResultTests
             GameInstallationValidationResult.Valid(generals),
             GameInstallationValidationResult.Valid(zeroHour));
 
-        result.IsValid.Should().BeFalse();
+        result.ValidInstallations.Should().BeNull();
         result.HasOverlappingPaths.Should().BeTrue();
     }
 }

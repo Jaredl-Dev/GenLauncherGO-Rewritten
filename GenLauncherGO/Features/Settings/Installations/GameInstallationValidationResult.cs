@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace GenLauncherGO.Features.Settings.Installations;
 
@@ -15,7 +16,8 @@ internal sealed record GameInstallationValidationResult
         CanonicalPath = canonicalPath;
     }
 
-    public bool IsValid => Failure == GameInstallationValidationFailure.None;
+    [MemberNotNullWhen(true, nameof(CanonicalPath))]
+    public bool IsValid => CanonicalPath != null;
 
     public GameInstallationValidationFailure Failure { get; }
 

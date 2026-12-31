@@ -4,33 +4,32 @@ using GenLauncherGO.Shared.Runtime;
 namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
-///     Describes validated per-game paths and the complete canonical installation-set outcome.
+///     Describes each game's validation outcome and whether the two installations can be used together.
 /// </summary>
 internal sealed record LauncherInstallationsValidationResult
 {
     private LauncherInstallationsValidationResult(
         GameInstallationValidationResult generalsValidation,
         GameInstallationValidationResult zeroHourValidation,
-        LauncherInstallations canonicalInstallations,
         bool hasOverlappingPaths,
-        bool isValid)
+        LauncherInstallations? validInstallations)
     {
         GeneralsValidation = generalsValidation;
         ZeroHourValidation = zeroHourValidation;
-        CanonicalInstallations = canonicalInstallations;
         HasOverlappingPaths = hasOverlappingPaths;
-        IsValid = isValid;
+        ValidInstallations = validInstallations;
     }
 
     private GameInstallationValidationResult GeneralsValidation { get; }
 
     private GameInstallationValidationResult ZeroHourValidation { get; }
 
-    public LauncherInstallations CanonicalInstallations { get; }
-
     public bool HasOverlappingPaths { get; }
 
-    public bool IsValid { get; }
+    /// <summary>
+    ///     Gets the canonical paths of the whole set, or <see langword="null" /> when the set cannot be used.
+    /// </summary>
+    public LauncherInstallations? ValidInstallations { get; }
 
     /// <summary>
     ///     Judges the installation set as a whole from each game's own outcome.
@@ -54,15 +53,10 @@ internal sealed record LauncherInstallationsValidationResult
             hasZeroHourPath &&
             LexicalPath.AreOverlapping(enteredGeneralsPath, enteredZeroHourPath);
         bool hasOverlappingCanonicalPaths =
-            generals is { IsValid: true, CanonicalPath: not null } &&
-            zeroHour is { IsValid: true, CanonicalPath: not null } &&
+            generals.IsValid &&
+            zeroHour.IsValid &&
             LexicalPath.AreOverlapping(generals.CanonicalPath, zeroHour.CanonicalPath);
         bool hasOverlappingPaths = hasOverlappingEnteredPaths || hasOverlappingCanonicalPaths;
-        var canonicalInstallations = new LauncherInstallations
-        {
-            Generals = generals.IsValid ? generals.CanonicalPath : null,
-            ZeroHour = zeroHour.IsValid ? zeroHour.CanonicalPath : null
-        };
         bool isValid = !hasInvalidNonemptyPath &&
                        !hasOverlappingPaths &&
                        (generals.IsValid || zeroHour.IsValid);
@@ -70,9 +64,10 @@ internal sealed record LauncherInstallationsValidationResult
         return new LauncherInstallationsValidationResult(
             generals,
             zeroHour,
-            canonicalInstallations,
             hasOverlappingPaths,
-            isValid);
+            isValid
+                ? new LauncherInstallations { Generals = generals.CanonicalPath, ZeroHour = zeroHour.CanonicalPath }
+                : null);
     }
 
     public GameInstallationValidationResult GetValidation(SupportedGame game)

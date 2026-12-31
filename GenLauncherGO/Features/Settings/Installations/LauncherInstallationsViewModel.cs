@@ -109,7 +109,7 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
     /// <summary>
     ///     Gets whether every nonempty draft is valid and at least one supported installation remains.
     /// </summary>
-    public bool CanContinue => _validation.IsValid;
+    public bool CanContinue => _validation.ValidInstallations != null;
 
     public event Action<SupportedGame>? RegistryDetectionFailed;
 
@@ -182,13 +182,8 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
     /// </summary>
     public LauncherInstallations CreateValidatedInstallations()
     {
-        if (!CanContinue)
-        {
-            throw new InvalidOperationException(
-                "At least one valid installation and no invalid nonempty path are required.");
-        }
-
-        return _validation.CanonicalInstallations;
+        return _validation.ValidInstallations ?? throw new InvalidOperationException(
+            "At least one valid installation and no invalid nonempty path are required.");
     }
 
     private LauncherInstallations CreateDraftInstallations()
@@ -245,7 +240,7 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
 
     private bool IsOnDifferentDrive(GameInstallationValidationResult validation)
     {
-        if (validation is not { IsValid: true, CanonicalPath: not null })
+        if (!validation.IsValid)
         {
             return false;
         }

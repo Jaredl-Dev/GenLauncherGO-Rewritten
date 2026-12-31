@@ -58,10 +58,10 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
     {
         while (true)
         {
-            if (!TryValidateCompleteConfiguration(
-                    storagePaths,
-                    preferencesService.Current.Installations,
-                    out LauncherInstallations validatedInstallations))
+            LauncherInstallationsValidationResult validation = _installationService.ValidateInstallations(
+                preferencesService.Current.Installations,
+                storagePaths.ExecutableDirectory);
+            if (validation.ValidInstallations is not { } validInstallations)
             {
                 if (!await ShowSetupAsync(storagePaths, preferencesService))
                 {
@@ -71,7 +71,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
                 continue;
             }
 
-            SupportedGame? selectedGame = validatedInstallations.ResolvePreferredGame(
+            SupportedGame? selectedGame = validInstallations.ResolvePreferredGame(
                 preferencesService.Current.LastSelectedGame);
             if (selectedGame == null)
             {
@@ -93,7 +93,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
                 continue;
             }
 
-            string? activePath = validatedInstallations.GetPath(activeGame);
+            string? activePath = validInstallations.GetPath(activeGame);
             if (string.IsNullOrWhiteSpace(activePath))
             {
                 continue;
@@ -145,17 +145,5 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
             window.Closed -= WindowClosed;
             completion.TrySetResult();
         }
-    }
-
-    private bool TryValidateCompleteConfiguration(
-        LauncherStoragePaths storagePaths,
-        LauncherInstallations installations,
-        out LauncherInstallations validatedInstallations)
-    {
-        LauncherInstallationsValidationResult validation = _installationService.ValidateInstallations(
-            installations,
-            storagePaths.ExecutableDirectory);
-        validatedInstallations = validation.CanonicalInstallations;
-        return validation.IsValid;
     }
 }

@@ -126,26 +126,25 @@ internal sealed class LauncherGameSessionCoordinator
             return false;
         }
 
-        LauncherInstallationsValidationResult installationsValidation = _installationService.ValidateInstallations(
+        LauncherInstallationsValidationResult validation = _installationService.ValidateInstallations(
             currentPreferences.Installations,
             _runtimeContext.StoragePaths.ExecutableDirectory);
-        GameInstallationValidationResult validation = installationsValidation.GetValidation(game);
-        if (!installationsValidation.IsValid || !validation.IsValid || string.IsNullOrWhiteSpace(validation.CanonicalPath))
+        if (validation.ValidInstallations?.GetPath(game) is not { } gameDirectory)
         {
             // A valid target still fails the set when the other game's configured folder no longer validates.
-            SupportedGame failedGame = validation.IsValid
+            SupportedGame failedGame = validation.GetValidation(game).IsValid
                 ? PerGame.Select(game, SupportedGame.ZeroHour, SupportedGame.Generals)
                 : game;
             return await RejectSessionChangeAsync(
                 owner,
-                _stringLocalizer[installationsValidation.GetStatusMessageKey(failedGame)],
+                _stringLocalizer[validation.GetStatusMessageKey(failedGame)],
                 rollbackInstallations,
                 rollbackSelectedGame);
         }
 
         LauncherPaths oldPaths = _runtimeContext.RuntimePaths.ActivePaths;
         ColorsInfo oldColors = _runtimeContext.Colors;
-        LauncherPaths newPaths = _runtimeContext.StoragePaths.CreateGamePaths(game, validation.CanonicalPath);
+        LauncherPaths newPaths = _runtimeContext.StoragePaths.CreateGamePaths(game, gameDirectory);
 
         if (oldPaths.Game == newPaths.Game &&
             LexicalPath.AreEquivalent(oldPaths.GameDirectory, newPaths.GameDirectory))

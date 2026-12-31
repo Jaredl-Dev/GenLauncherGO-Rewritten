@@ -218,7 +218,7 @@ internal sealed class WindowsGameInstallationService
                     continue;
                 }
 
-                occupiedPhysicalPaths.Add(candidateResult.CanonicalPath!);
+                occupiedPhysicalPaths.Add(candidateResult.CanonicalPath);
                 discovered = discovered.WithPath(game, candidateResult.CanonicalPath);
                 _logger.LogInformation("Discovered a valid {SupportedGame} installation.", game);
                 break;
