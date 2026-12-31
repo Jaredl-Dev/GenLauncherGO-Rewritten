@@ -687,11 +687,13 @@ internal sealed class ModificationViewModel : ObservableObject
     }
 
     /// <summary>
-    ///     Updates the active download action to reflect whether the transfer is paused.
+    ///     Updates the active download action and status text to reflect whether the transfer is paused.
     /// </summary>
     public void SetPackageDownloadPaused(bool isPaused)
     {
         UpdateButtonContent = _stringLocalizer[isPaused ? "Resume" : "Pause"];
+        SetStatusMessage(_stringLocalizer[isPaused ? "Paused" : "Preparing"]);
+        OnPackageActivityChanged();
     }
 
     /// <summary>

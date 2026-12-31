@@ -303,6 +303,12 @@ internal sealed class LauncherModificationDownloadCoordinator
                 out string message,
                 out int percentage))
         {
+            // Progress sent just before the pause can arrive after it, so it must not put the old speed back.
+            if (_packageActivityService.IsDownloadPaused)
+            {
+                message = _stringLocalizer["Paused"];
+            }
+
             modification.ReportPackageProgress(message, percentage);
         }
     }
