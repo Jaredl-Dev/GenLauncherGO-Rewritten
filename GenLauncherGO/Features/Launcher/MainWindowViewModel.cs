@@ -348,17 +348,13 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>
     ///     Initializes bindable launcher state.
     /// </summary>
-    public void Initialize(bool countLauncherStart = true)
+    public void Initialize()
     {
         HashSet<LauncherContentKey> persistedSelection = GetPersistedSelectionKeys();
 
         UpdateWindowTitle();
         RefreshGameClientOptions();
         RefreshWorldBuilderOptions();
-        if (countLauncherStart)
-        {
-            UpdateLaunchesCount();
-        }
 
         ActiveContentView = LauncherContentViewKind.Modifications;
         RefreshModsList(persistedSelection);
@@ -408,7 +404,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
         PatchesListSource = [];
         AddonsListSource = [];
-        Initialize(false);
+        Initialize();
     }
 
     private ModificationViewModel CreateModificationViewModel(LauncherContent modification)
@@ -903,41 +899,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         foreach (ModificationViewModel tile in ModsListSource)
         {
             tile.RefreshFromModel();
-        }
-    }
-
-    private void UpdateLaunchesCount()
-    {
-        LauncherPreferences preferences = _launcherPreferencesService.Current;
-        LauncherGamePreferences gamePreferences = GetActiveGamePreferences(preferences);
-        int launchesCount = gamePreferences.LaunchesCount;
-
-        if (launchesCount < 0)
-        {
-            launchesCount = LauncherApplicationDefaults.LaunchesCountForUpdateAdvertising;
-        }
-
-        if (launchesCount > LauncherApplicationDefaults.LaunchesCountForUpdateAdvertising)
-        {
-            launchesCount = 0;
-        }
-
-        try
-        {
-            LauncherGamePreferences updatedGamePreferences =
-                gamePreferences with { LaunchesCount = launchesCount + 1 };
-            _launcherPreferencesService.Update(preferences with
-            {
-                Games = preferences.Games.With(
-                    _runtimeContext.CurrentlyManagedGame,
-                    updatedGamePreferences)
-            });
-        }
-        catch (LauncherPreferencesPersistenceException exception)
-        {
-            _logger.LogWarning(
-                exception,
-                "The non-critical launcher count could not be persisted; startup will continue with the previous value.");
         }
     }
 

@@ -6,8 +6,6 @@ namespace GenLauncherGO.Features.Settings;
 
 internal sealed record LauncherGamePreferences
 {
-    public int LaunchesCount { get; init; }
-
     public string SelectedGameClient { get; init; } = string.Empty;
 
     public string SelectedWorldBuilder { get; init; } = string.Empty;

@@ -378,7 +378,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 localContentService);
             WorkflowFixture fixture = new(catalog, packageActivityService);
-            fixture.ViewModel.Initialize(false);
+            fixture.ViewModel.Initialize();
             ModificationViewModel tile = fixture.ViewModel.ModsListSource.Single();
             using CancellationTokenSource windowLifetime = new();
             Task download = UpdateModificationAsync(contentActionCoordinator, fixture, tile);
@@ -444,7 +444,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 localContentService);
             WorkflowFixture fixture = new(catalog, packageActivityService);
-            fixture.ViewModel.Initialize(false);
+            fixture.ViewModel.Initialize();
             ModificationViewModel addonTile = fixture.ViewModel.AddonsListSource.Single();
             addonTile.IsSelected = true;
             using CancellationTokenSource windowLifetime = new();

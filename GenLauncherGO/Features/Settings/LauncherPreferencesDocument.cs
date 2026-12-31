@@ -51,14 +51,11 @@ internal sealed class LauncherPreferencesDocument
 /// </summary>
 internal sealed class LegacyLauncherPreferencesDocument
 {
-    public int? LaunchesCount { get; set; }
-
     public bool? AutoDeleteOldVersions { get; set; }
 
     public string? SelectedGameClient { get; set; }
 
     public bool HasKnownValues =>
-        LaunchesCount.HasValue ||
         AutoDeleteOldVersions.HasValue ||
         SelectedGameClient is not null;
 }
@@ -92,8 +89,6 @@ internal sealed class LauncherGamePreferencesSetDocument
 
 internal sealed class LauncherGamePreferencesDocument
 {
-    public int LaunchesCount { get; set; }
-
     public string? SelectedGameClient { get; set; }
 
     public string? SelectedWorldBuilder { get; set; }

@@ -102,7 +102,6 @@ public sealed class PreferencesServiceTests
         service.PersistLoadedPreferences();
 
         service.Current.Shared.AutoDeleteOldVersions.Should().BeTrue();
-        service.Current.Games.ZeroHour.LaunchesCount.Should().Be(7);
         service.Current.Games.ZeroHour.SelectedGameClient.Should().Be("generalszh.exe");
 
         string migratedYaml = File.ReadAllText(preferencesFilePath);
@@ -164,7 +163,6 @@ public sealed class PreferencesServiceTests
         service.Current.Installations.Should().Be(new LauncherInstallations());
         service.Current.LastSelectedGame.Should().BeNull();
         service.Current.Shared.AutoDeleteOldVersions.Should().BeTrue();
-        service.Current.Games.Generals.LaunchesCount.Should().Be(0);
         service.Current.Games.Generals.SelectedGameClient.Should().BeEmpty();
         service.Current.Games.Generals.SelectedWorldBuilder.Should().BeEmpty();
         service.Current.Games.Generals.WorldBuilderArguments.Should().BeEmpty();
@@ -224,7 +222,6 @@ public sealed class PreferencesServiceTests
             {
                 Generals = new LauncherGamePreferences
                 {
-                    LaunchesCount = 3,
                     SelectedGameClient = " generalsv.exe ",
                     CustomGameClients = new[]
                     {
@@ -234,7 +231,6 @@ public sealed class PreferencesServiceTests
                 },
                 ZeroHour = new LauncherGamePreferences
                 {
-                    LaunchesCount = 7,
                     SelectedGameClient = "generalszh.exe",
                     SelectedWorldBuilder = "worldbuilderzh.exe",
                     GameArguments = "-quickstart",

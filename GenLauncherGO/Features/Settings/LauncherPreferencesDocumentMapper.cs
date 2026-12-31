@@ -59,7 +59,6 @@ internal static class LauncherPreferencesDocumentMapper
             {
                 ZeroHour = new LauncherGamePreferences
                 {
-                    LaunchesCount = document.LaunchesCount ?? 0,
                     SelectedGameClient = document.SelectedGameClient ?? string.Empty
                 }
             }
@@ -142,7 +141,6 @@ internal static class LauncherPreferencesDocumentMapper
             ? new LauncherGamePreferences()
             : new LauncherGamePreferences
             {
-                LaunchesCount = game.LaunchesCount,
                 SelectedGameClient = game.SelectedGameClient ?? string.Empty,
                 SelectedWorldBuilder = game.SelectedWorldBuilder ?? string.Empty,
                 GameArguments = game.GameArguments ?? string.Empty,
@@ -158,7 +156,6 @@ internal static class LauncherPreferencesDocumentMapper
     {
         return new LauncherGamePreferencesDocument
         {
-            LaunchesCount = game.LaunchesCount,
             SelectedGameClient = game.SelectedGameClient,
             SelectedWorldBuilder = game.SelectedWorldBuilder,
             GameArguments = game.GameArguments,
@@ -182,7 +179,6 @@ internal static class LauncherPreferencesDocumentMapper
 
         return preferences with
         {
-            LaunchesCount = Math.Max(0, preferences.LaunchesCount),
             SelectedGameClient = NormalizeSelectedExecutable(gameDirectory, preferences.SelectedGameClient),
             SelectedWorldBuilder = NormalizeSelectedExecutable(gameDirectory, preferences.SelectedWorldBuilder),
             GameArguments = preferences.GameArguments ?? string.Empty,
