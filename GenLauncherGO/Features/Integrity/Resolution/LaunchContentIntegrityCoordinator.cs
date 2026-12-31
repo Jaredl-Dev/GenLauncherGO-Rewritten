@@ -171,11 +171,6 @@ internal sealed class LaunchContentIntegrityCoordinator
         }
     }
 
-    public bool IsManual(LauncherContentVersion version)
-    {
-        return version != null && version.EffectiveContentSourceKind == ContentSourceKind.Manual;
-    }
-
     private Task ShowBlockedVerificationDialogAsync(Window owner, string message)
     {
         ContentIntegrityReport report = new(new[]

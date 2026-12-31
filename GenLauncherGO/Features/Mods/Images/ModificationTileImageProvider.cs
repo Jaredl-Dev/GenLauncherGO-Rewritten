@@ -1,5 +1,7 @@
 using System;
 using System.Globalization;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using GenLauncherGO.Shared.Runtime;
@@ -8,7 +10,7 @@ using Microsoft.Extensions.Logging;
 namespace GenLauncherGO.Features.Mods.Images;
 
 /// <summary>
-///     Loads Avalonia image sources for one modification tile.
+///     Loads and replaces the images of one modification tile.
 /// </summary>
 internal sealed class ModificationTileImageProvider
 {
@@ -103,6 +105,29 @@ internal sealed class ModificationTileImageProvider
         }
 
         return LoadModImage(modification, latestVersion, localMod, grayscale: false);
+    }
+
+    /// <summary>
+    ///     Replaces a modification's cached tile image with a file the user picked.
+    /// </summary>
+    /// <returns><see langword="false" /> when the file cannot be decoded, which keeps the current image.</returns>
+    public async Task<bool> TryReplaceTileImageAsync(
+        LauncherContent modification,
+        LauncherContentVersion version,
+        string sourceImagePath,
+        CancellationToken cancellationToken)
+    {
+        if (!await Task.Run(() => _imageSourceFactory.CanDecodeFileImage(sourceImagePath), cancellationToken))
+        {
+            return false;
+        }
+
+        await _modificationImageFileService.ReplaceImageAsync(
+            modification.Name,
+            ModificationImageCachePath.ResolveTileImageBaseName(version.Version),
+            sourceImagePath,
+            cancellationToken);
+        return true;
     }
 
     private IImage? LoadAdvertisingImage(LauncherContent modification)

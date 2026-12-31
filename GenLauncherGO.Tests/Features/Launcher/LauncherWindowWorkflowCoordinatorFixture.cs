@@ -3,13 +3,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
@@ -168,15 +166,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         ILauncherDialogService resolvedDialogService = dialogService ?? Substitute.For<ILauncherDialogService>();
         FakeLauncherContentCatalog resolvedCatalog = catalog ?? CreateCatalog();
         FakeStringLocalizer stringLocalizer = new();
-        LaunchContentIntegrityCoordinator integrityCoordinator = TestLaunchContentIntegrityCoordinator.Create(
-            packageActivityService: resolvedPackageActivityService,
-            stringLocalizer: stringLocalizer);
         LauncherPackageActivityAdmissionService activityAdmissionService = new(
             resolvedPackageActivityService,
             resolvedDialogService,
             stringLocalizer);
-        LauncherRuntimePathContext runtimePaths =
-            TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create());
 
         return new LauncherContentActionCoordinator(
             resolvedCatalog,
@@ -190,12 +183,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             activityAdmissionService,
             Substitute.For<ILauncherShellService>(),
             new StubLauncherFilePicker(),
-            integrityCoordinator,
             stringLocalizer,
-            TestModificationImageFileService.Create(runtimePaths),
-            new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
             resolvedDialogService,
-            runtimePaths,
             NullLogger<LauncherContentActionCoordinator>.Instance);
     }
 

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
@@ -398,6 +401,44 @@ internal sealed class ModificationViewModel : ObservableObject
         return _imageProvider.LoadThemeBackground(
             ContainerModification,
             ActiveVersion);
+    }
+
+    /// <summary>
+    ///     Replaces the tile image with a file the user picked and shows it.
+    /// </summary>
+    /// <returns><see langword="false" /> when the file cannot be decoded, which keeps the current image.</returns>
+    public async Task<bool> TryReplaceImageAsync(string sourceImagePath, CancellationToken cancellationToken)
+    {
+        if (!await _imageProvider.TryReplaceTileImageAsync(
+                ContainerModification,
+                LatestVersion,
+                sourceImagePath,
+                cancellationToken))
+        {
+            return false;
+        }
+
+        RefreshPresentation();
+        return true;
+    }
+
+    /// <summary>
+    ///     Resolves the folder that holds the active version, or <see langword="null" /> for an incomplete identity.
+    /// </summary>
+    /// <remarks>
+    ///     A legacy unversioned layout has no version folder, so its content folder is used instead.
+    /// </remarks>
+    public string? ResolveFolder()
+    {
+        LauncherPaths paths = _launcherContext.LauncherPaths;
+        string? versionFolder = LauncherContentPathResolver.ResolveVersionPath(paths, ActiveVersion.ContentKey)?.FullPath;
+        if (versionFolder == null || Directory.Exists(versionFolder))
+        {
+            return versionFolder;
+        }
+
+        string? contentFolder = LauncherContentPathResolver.ResolveContentPath(paths, ActiveVersion.ContentKey)?.FullPath;
+        return Directory.Exists(contentFolder) ? contentFolder : versionFolder;
     }
 
     public void RefreshFromModel()

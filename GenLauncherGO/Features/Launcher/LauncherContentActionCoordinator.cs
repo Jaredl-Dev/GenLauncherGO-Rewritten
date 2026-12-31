@@ -1,20 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
-using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
-using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging;
 
@@ -30,13 +25,9 @@ internal sealed class LauncherContentActionCoordinator
     private readonly ILauncherDialogService _dialogService;
     private readonly LauncherModificationDownloadCoordinator _downloadCoordinator;
     private readonly ILauncherFilePicker _filePicker;
-    private readonly LaunchContentIntegrityCoordinator _launchContentIntegrityCoordinator;
     private readonly ILauncherShellService _launcherShellService;
     private readonly ILogger<LauncherContentActionCoordinator> _logger;
     private readonly LauncherManualImportCoordinator _manualImportCoordinator;
-    private readonly FileSystemModificationImageFileService _modificationImageFileService;
-    private readonly ModificationImageSourceFactory _modificationImageSourceFactory;
-    private readonly LauncherRuntimePathContext _runtimePaths;
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LauncherContentActionCoordinator(
@@ -46,12 +37,8 @@ internal sealed class LauncherContentActionCoordinator
         LauncherPackageActivityAdmissionService activityAdmissionService,
         ILauncherShellService launcherShellService,
         ILauncherFilePicker filePicker,
-        LaunchContentIntegrityCoordinator launchContentIntegrityCoordinator,
         ILauncherStringLocalizer stringLocalizer,
-        FileSystemModificationImageFileService modificationImageFileService,
-        ModificationImageSourceFactory modificationImageSourceFactory,
         ILauncherDialogService dialogService,
-        LauncherRuntimePathContext runtimePaths,
         ILogger<LauncherContentActionCoordinator> logger)
     {
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
@@ -62,16 +49,8 @@ internal sealed class LauncherContentActionCoordinator
                                     throw new ArgumentNullException(nameof(activityAdmissionService));
         _launcherShellService = launcherShellService ?? throw new ArgumentNullException(nameof(launcherShellService));
         _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _launchContentIntegrityCoordinator = launchContentIntegrityCoordinator ??
-                                             throw new ArgumentNullException(
-                                                 nameof(launchContentIntegrityCoordinator));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _modificationImageFileService = modificationImageFileService ??
-                                        throw new ArgumentNullException(nameof(modificationImageFileService));
-        _modificationImageSourceFactory = modificationImageSourceFactory ??
-                                          throw new ArgumentNullException(nameof(modificationImageSourceFactory));
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -158,35 +137,18 @@ internal sealed class LauncherContentActionCoordinator
             return;
         }
 
-        LauncherContentVersion targetVersion = modification.ActiveVersion;
-        OwnedContentPath? versionPath = LauncherContentPathResolver.ResolveVersionPath(
-            _runtimePaths.ActivePaths,
-            targetVersion.ContentKey);
-        if (versionPath == null)
+        string? folderToOpen = modification.ResolveFolder();
+        if (folderToOpen == null)
         {
             _logger.LogWarning(
                 "Could not resolve version folder for manual content {ModificationName}.",
-                targetVersion.DisplayName);
+                modification.ActiveVersion.DisplayName);
             return;
-        }
-
-        string folderToOpen = versionPath.FullPath;
-        // If the version subdirectory does not exist, fall back to the content directory for compatibility
-        // with legacy unversioned layouts.
-        if (!Directory.Exists(folderToOpen))
-        {
-            OwnedContentPath? contentPath = LauncherContentPathResolver.ResolveContentPath(
-                _runtimePaths.ActivePaths,
-                targetVersion.ContentKey);
-            if (contentPath != null && Directory.Exists(contentPath.FullPath))
-            {
-                folderToOpen = contentPath.FullPath;
-            }
         }
 
         _logger.LogInformation(
             "Opening folder for manual content {ModificationName} at {FolderPath}.",
-            targetVersion.DisplayName,
+            modification.ActiveVersion.DisplayName,
             folderToOpen);
         _launcherShellService.OpenFolder(folderToOpen, createIfMissing: true);
     }
@@ -405,7 +367,7 @@ internal sealed class LauncherContentActionCoordinator
 
         MainWindowViewModel viewModel = context.ViewModel;
         Window owner = context.Owner;
-        if (!_launchContentIntegrityCoordinator.IsManual(container.LatestVersion))
+        if (!container.CanSetImage)
         {
             _logger.LogWarning(
                 "Modification image replacement was blocked for non-manual content {ModificationName}.",
@@ -427,9 +389,7 @@ internal sealed class LauncherContentActionCoordinator
         viewModel.SetMainControlsEnabled(false);
         try
         {
-            if (!await Task.Run(
-                    () => _modificationImageSourceFactory.CanDecodeFileImage(selectedImageFile),
-                    cancellationToken))
+            if (!await container.TryReplaceImageAsync(selectedImageFile, cancellationToken))
             {
                 await _dialogService.ShowErrorAsync(
                     new LauncherInfoDialogRequest(
@@ -439,16 +399,6 @@ internal sealed class LauncherContentActionCoordinator
                 return;
             }
 
-            _logger.LogDebug(
-                "Replacing modification image for {ModificationName} {ContentVersion}.",
-                    container.ContainerModification.Name,
-                    container.LatestVersion.Version);
-            await _modificationImageFileService.ReplaceImageAsync(
-                container.ContainerModification.Name,
-                ModificationImageCachePath.ResolveTileImageBaseName(container.LatestVersion.Version),
-                selectedImageFile,
-                cancellationToken);
-            container.RefreshPresentation();
             _logger.LogInformation(
                 "Replaced modification image for {ModificationName} {ContentVersion}.",
                 container.ContainerModification.Name,
