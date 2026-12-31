@@ -42,7 +42,7 @@ runtime primitives (`Shared/Runtime`).
 
 - A feature may depend only on features to its left: `Settings`, `Mods`, `Updating`, `Integrity`, `Launching`,
   `Launcher`, `Startup`. A type that several features need belongs to the leftmost one that uses it, or to `Shared` when
-  it is not specific to any feature. Do not add to the links that already break this order.
+  it is not specific to any feature. `FeatureOrderConventionTests` checks this order.
 - `Shared` depends on no feature, except `LauncherYamlContext`, which must list every YAML document.
 - Each mutable model has one owner that changes and saves it. Other code asks the owner, and view models keep only
   display state.
