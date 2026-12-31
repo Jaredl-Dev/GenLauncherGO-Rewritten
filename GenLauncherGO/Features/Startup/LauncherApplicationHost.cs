@@ -333,9 +333,9 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<ILauncherShellService, WindowsLauncherShellService>();
 
         services.AddSingleton<YamlLauncherContentStateStore>();
-        services.AddSingleton<ILocalLauncherContentService, FileSystemLocalLauncherContentService>();
-        services.AddSingleton<IManualModificationImporter, FileSystemManualModificationImporter>();
-        services.AddSingleton<IModificationImageFileService, FileSystemModificationImageFileService>();
+        services.AddSingleton<FileSystemLocalLauncherContentService>();
+        services.AddSingleton<FileSystemManualModificationImporter>();
+        services.AddSingleton<FileSystemModificationImageFileService>();
         services.AddSingleton<FileSystemModificationThemeCache>();
         services.AddSingleton<RemoteLauncherCatalogClient>();
         services.AddSingleton<LauncherCatalogImageCache>();

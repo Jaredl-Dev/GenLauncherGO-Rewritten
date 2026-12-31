@@ -44,10 +44,7 @@ public sealed class LauncherManualImportCoordinatorTests
                     importFolder: false,
                     importDetails: new ManualModificationDialogResult(publishedVersion.Name, publishedVersion.Version)),
                 paths,
-                catalog,
-                new FileSystemManualModificationImporter(
-                    new ArchiveExtractor(),
-                    NullLogger<FileSystemManualModificationImporter>.Instance));
+                catalog);
 
             await coordinator.ImportAsync(ModificationType.Mod, new Window(), null, CancellationToken.None);
 
@@ -74,7 +71,6 @@ public sealed class LauncherManualImportCoordinatorTests
             ILauncherDialogService dialogService = CreateDialogService(
                 importFolder: true,
                 importDetails: new ManualModificationDialogResult("Loop", "1"));
-            IManualModificationImporter importer = Substitute.For<IManualModificationImporter>();
             LauncherManualImportCoordinator coordinator = CreateCoordinator(
                 new StubLauncherFilePicker
                 {
@@ -83,17 +79,18 @@ public sealed class LauncherManualImportCoordinatorTests
                         Path.GetRelativePath(launcherDirectory, paths.OwnedGameDataDirectory))
                 },
                 dialogService,
-                paths,
-                importer: importer);
+                paths);
 
+            // Without the refusal, the import would copy this folder into itself. The cancelled token stops that import
+            // before it starts, so a missing refusal fails this test instead of filling the disk.
             LauncherContent? imported = await coordinator.ImportAsync(
                 ModificationType.Mod,
                 new Window(),
                 null,
-                CancellationToken.None);
+                new CancellationToken(true));
 
             imported.Should().BeNull();
-            importer.DidNotReceiveWithAnyArgs().Import(default!, default!);
+            Directory.EnumerateFileSystemEntries(paths.ModsDirectory).Should().BeEmpty();
             await dialogService.Received(1).ShowErrorAsync(
                 Arg.Is<LauncherInfoDialogRequest>(request =>
                     request.DetailMessage == new FakeStringLocalizer()["ManualImportFolderContainsLauncherData"]),
@@ -151,15 +148,16 @@ public sealed class LauncherManualImportCoordinatorTests
         StubLauncherFilePicker filePicker,
         ILauncherDialogService dialogService,
         LauncherPaths paths,
-        FakeLauncherContentCatalog? catalog = null,
-        IManualModificationImporter? importer = null)
+        FakeLauncherContentCatalog? catalog = null)
     {
         return new LauncherManualImportCoordinator(
             filePicker,
             dialogService,
             catalog ?? new FakeLauncherContentCatalog(),
             TestLauncherPaths.CreateRuntimePathContext(paths),
-            importer ?? Substitute.For<IManualModificationImporter>(),
+            new FileSystemManualModificationImporter(
+                new ArchiveExtractor(),
+                NullLogger<FileSystemManualModificationImporter>.Instance),
             new FakeStringLocalizer(),
             NullLogger<LauncherManualImportCoordinator>.Instance);
     }

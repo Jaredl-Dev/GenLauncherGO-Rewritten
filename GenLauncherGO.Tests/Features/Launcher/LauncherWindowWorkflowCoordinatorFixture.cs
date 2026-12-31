@@ -15,6 +15,7 @@ using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Views;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Errors;
 using GenLauncherGO.Shared.Runtime;
@@ -46,14 +47,14 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     private static LauncherModsFolderChangeCoordinator CreateModsFolderChangeCoordinator(
         FakeLauncherContentCatalog? catalog = null,
         LauncherPackageActivityService? packageActivityService = null,
-        ILocalLauncherContentService? localContentService = null)
+        LauncherPaths? paths = null)
     {
         LauncherPackageActivityService resolvedPackageActivityService =
             packageActivityService ?? new LauncherPackageActivityService();
         return new LauncherModsFolderChangeCoordinator(
             catalog ?? CreateCatalog(),
-            localContentService ?? Substitute.For<ILocalLauncherContentService>(),
-            TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create()),
+            new FileSystemLocalLauncherContentService(NullLogger<FileSystemLocalLauncherContentService>.Instance),
+            TestLauncherPaths.CreateRuntimePathContext(paths ?? TestLauncherPaths.Create()),
             TestLauncherCloseGuard.Create(resolvedPackageActivityService),
             resolvedPackageActivityService,
             new FakeStringLocalizer(),
@@ -175,6 +176,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             resolvedPackageActivityService,
             resolvedDialogService,
             stringLocalizer);
+        LauncherRuntimePathContext runtimePaths =
+            TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create());
 
         return new LauncherContentActionCoordinator(
             resolvedCatalog,
@@ -190,10 +193,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             new StubLauncherFilePicker(),
             integrityCoordinator,
             stringLocalizer,
-            Substitute.For<IModificationImageFileService>(),
+            TestModificationImageFileService.Create(runtimePaths),
             new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
             resolvedDialogService,
-            TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create()),
+            runtimePaths,
             NullLogger<LauncherContentActionCoordinator>.Instance);
     }
 
@@ -216,7 +219,9 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             Substitute.For<ILauncherDialogService>(),
             catalog,
             TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create()),
-            Substitute.For<IManualModificationImporter>(),
+            new FileSystemManualModificationImporter(
+                new ArchiveExtractor(),
+                NullLogger<FileSystemManualModificationImporter>.Instance),
             new FakeStringLocalizer(),
             NullLogger<LauncherManualImportCoordinator>.Instance);
     }

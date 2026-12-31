@@ -364,9 +364,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherContentVersion copiedVersion = TestLauncherContent.Version("Copied", installed: true);
             catalog.Data.AddOrUpdate(downloadingVersion);
             catalog.LocalDataUpdateHandler = () => catalog.Data.AddOrUpdate(copiedVersion);
-            ILocalLauncherContentService localContentService = Substitute.For<ILocalLauncherContentService>();
-            localContentService.FindInstalledVersions(Arg.Any<LauncherPaths>())
-                .Returns([downloadingVersion, copiedVersion]);
+            using TestDirectory directory = new();
+            LauncherPaths paths = TestLauncherPaths.Create(directory);
+            TestLauncherContent.InstallFiles(paths, downloadingVersion);
+            TestLauncherContent.InstallFiles(paths, copiedVersion);
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
@@ -376,7 +377,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherModsFolderChangeCoordinator modsFolderChangeCoordinator = CreateModsFolderChangeCoordinator(
                 catalog,
                 packageActivityService,
-                localContentService);
+                paths);
             WorkflowFixture fixture = new(catalog, packageActivityService);
             fixture.ViewModel.Initialize();
             ModificationViewModel tile = fixture.ViewModel.ModsListSource.Single();
@@ -430,9 +431,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             catalog.Data.AddOrUpdate(modVersion);
             catalog.Data.AddOrUpdate(addonVersion);
             catalog.LocalDataUpdateHandler = () => catalog.Data.AddOrUpdate(copiedVersion);
-            ILocalLauncherContentService localContentService = Substitute.For<ILocalLauncherContentService>();
-            localContentService.FindInstalledVersions(Arg.Any<LauncherPaths>())
-                .Returns([modVersion, copiedVersion]);
+            using TestDirectory directory = new();
+            LauncherPaths paths = TestLauncherPaths.Create(directory);
+            TestLauncherContent.InstallFiles(paths, modVersion);
+            TestLauncherContent.InstallFiles(paths, copiedVersion);
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
@@ -442,7 +444,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherModsFolderChangeCoordinator modsFolderChangeCoordinator = CreateModsFolderChangeCoordinator(
                 catalog,
                 packageActivityService,
-                localContentService);
+                paths);
             WorkflowFixture fixture = new(catalog, packageActivityService);
             fixture.ViewModel.Initialize();
             ModificationViewModel addonTile = fixture.ViewModel.AddonsListSource.Single();
@@ -497,9 +499,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 catalog.Data.AddOrUpdate(copiedVersion);
                 refreshStarted.TrySetResult();
             };
-            ILocalLauncherContentService localContentService = Substitute.For<ILocalLauncherContentService>();
-            localContentService.FindInstalledVersions(Arg.Any<LauncherPaths>())
-                .Returns([downloadingVersion, copiedVersion]);
+            using TestDirectory directory = new();
+            LauncherPaths paths = TestLauncherPaths.Create(directory);
+            TestLauncherContent.InstallFiles(paths, downloadingVersion);
+            TestLauncherContent.InstallFiles(paths, copiedVersion);
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
@@ -512,7 +515,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 CreateCoordinator(packageActivityService, catalog: catalog),
                 new ControlledUiExceptionBoundary(),
                 contentActionCoordinator,
-                CreateModsFolderChangeCoordinator(catalog, packageActivityService, localContentService));
+                CreateModsFolderChangeCoordinator(catalog, packageActivityService, paths));
             ModificationViewModel tile = fixture.ViewModel.ModsListSource.Single();
             LauncherWindowContext context = new(fixture.ViewModel, fixture.Content, window);
             Task download = contentActionCoordinator.UpdateModificationAsync(context, tile);

@@ -2,6 +2,7 @@ using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -16,14 +17,14 @@ internal static class TestModificationTile
         LauncherContent content,
         ILauncherStringLocalizer? localizer = null,
         LauncherPackageActivityService? activity = null,
-        ColorsInfo? colors = null,
-        IModificationImageFileService? imageFileService = null)
+        ColorsInfo? colors = null)
     {
+        LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create(colors: colors);
         return new ModificationViewModel(
             content,
             new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
-            TestLauncherRuntimeContext.Create(colors: colors),
-            imageFileService ?? Substitute.For<IModificationImageFileService>(),
+            runtimeContext,
+            TestModificationImageFileService.Create(runtimeContext.RuntimePaths),
             localizer ?? new FakeStringLocalizer(),
             activity ?? new LauncherPackageActivityService(),
             NullLogger<ModificationViewModel>.Instance);

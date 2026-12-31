@@ -18,14 +18,14 @@ internal sealed class ModificationTileImageProvider
 
     private readonly ILogger _logger;
 
-    private readonly IModificationImageFileService _modificationImageFileService;
+    private readonly FileSystemModificationImageFileService _modificationImageFileService;
 
     private int _advertisingImageIndex = -1;
 
     public ModificationTileImageProvider(
         ModificationImageSourceFactory imageSourceFactory,
         LauncherRuntimeContext launcherContext,
-        IModificationImageFileService modificationImageFileService,
+        FileSystemModificationImageFileService modificationImageFileService,
         ILogger logger)
     {
         _imageSourceFactory = imageSourceFactory ?? throw new ArgumentNullException(nameof(imageSourceFactory));

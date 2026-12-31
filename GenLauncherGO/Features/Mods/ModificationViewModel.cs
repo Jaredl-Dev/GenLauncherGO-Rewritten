@@ -34,7 +34,7 @@ internal sealed class ModificationViewModel : ObservableObject
         LauncherContent modification,
         ModificationImageSourceFactory imageSourceFactory,
         LauncherRuntimeContext launcherContext,
-        IModificationImageFileService modificationImageFileService,
+        FileSystemModificationImageFileService modificationImageFileService,
         ILauncherStringLocalizer stringLocalizer,
         LauncherPackageActivityService packageActivityService,
         ILogger<ModificationViewModel> logger)

@@ -14,12 +14,12 @@ internal sealed class LauncherLocalContentReconciler
 {
     private readonly IContentIntegrityService _integrityService;
 
-    private readonly ILocalLauncherContentService _localContentService;
+    private readonly FileSystemLocalLauncherContentService _localContentService;
 
     private readonly ILogger<LauncherLocalContentReconciler> _logger;
 
     public LauncherLocalContentReconciler(
-        ILocalLauncherContentService localContentService,
+        FileSystemLocalLauncherContentService localContentService,
         IContentIntegrityService integrityService,
         ILogger<LauncherLocalContentReconciler> logger)
     {

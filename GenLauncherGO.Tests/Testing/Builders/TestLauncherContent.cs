@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Testing.Builders;
 
@@ -79,6 +81,16 @@ internal static class TestLauncherContent
             S3BucketName = S3Bucket,
             S3FolderName = s3FolderName ?? $"{name}/{version}"
         };
+    }
+
+    /// <summary>
+    ///     Puts one file in the version's folder, so a scan of the mods folder reports the version as installed.
+    /// </summary>
+    public static void InstallFiles(LauncherPaths paths, LauncherContentVersion version)
+    {
+        string versionDirectory = LauncherContentPathResolver.ResolveVersionPath(paths, version.ContentKey)!.FullPath;
+        Directory.CreateDirectory(versionDirectory);
+        File.WriteAllText(Path.Combine(versionDirectory, "content.big"), "installed content");
     }
 
     /// <summary>

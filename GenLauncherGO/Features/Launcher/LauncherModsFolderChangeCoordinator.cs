@@ -32,7 +32,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
 
     private readonly ILauncherContentCatalog _catalog;
     private readonly LauncherCloseGuard _closeGuard;
-    private readonly ILocalLauncherContentService _localContentService;
+    private readonly FileSystemLocalLauncherContentService _localContentService;
     private readonly ILogger<LauncherModsFolderChangeCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
     private readonly LauncherRuntimePathContext _runtimePaths;
@@ -55,7 +55,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
 
     public LauncherModsFolderChangeCoordinator(
         ILauncherContentCatalog catalog,
-        ILocalLauncherContentService localContentService,
+        FileSystemLocalLauncherContentService localContentService,
         LauncherRuntimePathContext runtimePaths,
         LauncherCloseGuard closeGuard,
         LauncherPackageActivityService packageActivityService,

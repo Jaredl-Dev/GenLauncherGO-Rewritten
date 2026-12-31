@@ -14,7 +14,11 @@ namespace GenLauncherGO.Features.Mods.Images;
 /// <summary>
 ///     Manages cached modification image files on disk.
 /// </summary>
-internal sealed class FileSystemModificationImageFileService : IModificationImageFileService
+/// <remarks>
+///     The modification type participates in cache identity because advertising names retain legacy filesystem
+///     normalization.
+/// </remarks>
+internal sealed class FileSystemModificationImageFileService
 {
     private readonly ILogger<FileSystemModificationImageFileService> _logger;
     private readonly LauncherRuntimePathContext _runtimePathContext;
@@ -27,6 +31,9 @@ internal sealed class FileSystemModificationImageFileService : IModificationImag
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Finds an existing cached modification image with any extension.
+    /// </summary>
     public string? FindExistingImageFilePath(
         ModificationType modificationType,
         string modificationName,
@@ -43,6 +50,9 @@ internal sealed class FileSystemModificationImageFileService : IModificationImag
             .FirstOrDefault();
     }
 
+    /// <summary>
+    ///     Counts cached image files for a modification.
+    /// </summary>
     public int CountImageFiles(ModificationType modificationType, string modificationName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(modificationName);
@@ -60,6 +70,10 @@ internal sealed class FileSystemModificationImageFileService : IModificationImag
         return Directory.EnumerateFiles(imageDirectory).Count();
     }
 
+    /// <summary>
+    ///     Removes cached images for a logical image identity and reports whether no matching image remains.
+    /// </summary>
+    /// <remarks>The logical identity is resolved inside the active image cache ownership boundary.</remarks>
     public bool TryDeleteImage(
         ModificationType modificationType,
         string modificationName,
@@ -89,6 +103,9 @@ internal sealed class FileSystemModificationImageFileService : IModificationImag
         }
     }
 
+    /// <summary>
+    ///     Replaces cached images for a modification image base name with a selected source image.
+    /// </summary>
     public Task<string> ReplaceImageAsync(
         string modificationName,
         string imageBaseName,

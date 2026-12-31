@@ -29,7 +29,7 @@ internal sealed class LauncherManualImportCoordinator
 
     private readonly ILogger<LauncherManualImportCoordinator> _logger;
 
-    private readonly IManualModificationImporter _manualModificationImporter;
+    private readonly FileSystemManualModificationImporter _manualModificationImporter;
 
     private readonly LauncherRuntimePathContext _runtimePaths;
 
@@ -40,7 +40,7 @@ internal sealed class LauncherManualImportCoordinator
         ILauncherDialogService dialogService,
         ILauncherContentCatalog catalog,
         LauncherRuntimePathContext runtimePaths,
-        IManualModificationImporter manualModificationImporter,
+        FileSystemManualModificationImporter manualModificationImporter,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherManualImportCoordinator> logger)
     {

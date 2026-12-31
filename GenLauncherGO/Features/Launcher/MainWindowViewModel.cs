@@ -33,7 +33,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     private readonly ILogger<MainWindowViewModel> _logger;
 
-    private readonly IModificationImageFileService _modificationImageFileService;
+    private readonly FileSystemModificationImageFileService _modificationImageFileService;
 
     private readonly ModificationImageSourceFactory _modificationImageSourceFactory;
 
@@ -60,7 +60,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         LauncherRuntimeContext runtimeContext,
         ILauncherStringLocalizer stringLocalizer,
         ModificationImageSourceFactory modificationImageSourceFactory,
-        IModificationImageFileService modificationImageFileService,
+        FileSystemModificationImageFileService modificationImageFileService,
         LauncherPackageActivityService packageActivityService,
         ILogger<ModificationViewModel> modificationViewModelLogger,
         LauncherLaunchCoordinator launchCoordinator,

@@ -12,7 +12,7 @@ namespace GenLauncherGO.Features.Mods;
 /// <summary>
 ///     Performs local file-system operations for launcher-managed mods, patches, add-ons, and cached images.
 /// </summary>
-internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherContentService
+internal sealed class FileSystemLocalLauncherContentService
 {
     /// <summary>
     ///     The HRESULT of <c>ERROR_SHARING_VIOLATION</c>, raised when another handle already holds a file in a way the
@@ -27,6 +27,9 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Finds installed content versions under the launcher-owned mods directory.
+    /// </summary>
     public IReadOnlyList<LauncherContentVersion> FindInstalledVersions(LauncherPaths paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
@@ -53,6 +56,10 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
         return versions;
     }
 
+    /// <summary>
+    ///     Determines whether another program still holds one of a version's files open for writing, as a copy into the
+    ///     mods directory does until each file is complete.
+    /// </summary>
     /// <remarks>
     ///     Each file is opened for reading while refusing to share write access, which fails while any other handle can
     ///     write it. File sizes and times cannot answer this instead: a folder listing can report a file's state from
@@ -93,6 +100,9 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
         return false;
     }
 
+    /// <summary>
+    ///     Removes empty package-recovery directories that no longer contain a durable backup.
+    /// </summary>
     public void DeleteEmptyPackageBackupDirectories(LauncherPaths paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
@@ -103,6 +113,9 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
         }
     }
 
+    /// <summary>
+    ///     Deletes an installed content version from the launcher-owned mods directory.
+    /// </summary>
     public void DeleteVersion(
         LauncherPaths paths,
         LauncherContentKey contentKey)
@@ -114,6 +127,9 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
             "Deleted launcher content version");
     }
 
+    /// <summary>
+    ///     Deletes all installed content files for a content card from the launcher-owned mods directory.
+    /// </summary>
     public void DeleteContent(
         LauncherPaths paths,
         LauncherContentKey contentKey)
@@ -174,6 +190,9 @@ internal sealed class FileSystemLocalLauncherContentService : ILocalLauncherCont
         }
     }
 
+    /// <summary>
+    ///     Deletes the launcher-owned image cache when no content card still references the same content name.
+    /// </summary>
     public void DeleteImagesIfUnused(
         LauncherPaths paths,
         LauncherContentKey contentKey,

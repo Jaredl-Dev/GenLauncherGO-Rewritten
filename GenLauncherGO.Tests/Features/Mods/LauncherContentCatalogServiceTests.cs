@@ -5,7 +5,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Startup;
-using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.DependencyInjection;
@@ -61,9 +60,7 @@ public sealed class LauncherContentCatalogServiceTests
     private static LauncherContentVersion InstallVersion(LauncherPaths paths)
     {
         LauncherContentVersion version = TestLauncherContent.Version(installed: true);
-        OwnedContentPath ownedPath = LauncherContentPathResolver.ResolveVersionPath(paths, version.ContentKey)!;
-        Directory.CreateDirectory(ownedPath.FullPath);
-        File.WriteAllText(Path.Combine(ownedPath.FullPath, "content.big"), "installed content");
+        TestLauncherContent.InstallFiles(paths, version);
         return version;
     }
 

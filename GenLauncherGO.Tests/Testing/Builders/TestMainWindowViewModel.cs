@@ -43,7 +43,7 @@ internal static class TestMainWindowViewModel
             resolvedRuntimeContext,
             resolvedStringLocalizer,
             new ModificationImageSourceFactory(NullLogger<ModificationImageSourceFactory>.Instance),
-            Substitute.For<IModificationImageFileService>(),
+            TestModificationImageFileService.Create(resolvedRuntimeContext.RuntimePaths),
             resolvedPackageActivityService,
             NullLogger<ModificationViewModel>.Instance,
             launchCoordinator ?? TestLauncherLaunchCoordinator.Create(

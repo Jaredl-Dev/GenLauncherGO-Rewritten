@@ -34,7 +34,7 @@ internal sealed class LauncherContentActionCoordinator
     private readonly ILauncherShellService _launcherShellService;
     private readonly ILogger<LauncherContentActionCoordinator> _logger;
     private readonly LauncherManualImportCoordinator _manualImportCoordinator;
-    private readonly IModificationImageFileService _modificationImageFileService;
+    private readonly FileSystemModificationImageFileService _modificationImageFileService;
     private readonly ModificationImageSourceFactory _modificationImageSourceFactory;
     private readonly LauncherRuntimePathContext _runtimePaths;
     private readonly ILauncherStringLocalizer _stringLocalizer;
@@ -48,7 +48,7 @@ internal sealed class LauncherContentActionCoordinator
         ILauncherFilePicker filePicker,
         LaunchContentIntegrityCoordinator launchContentIntegrityCoordinator,
         ILauncherStringLocalizer stringLocalizer,
-        IModificationImageFileService modificationImageFileService,
+        FileSystemModificationImageFileService modificationImageFileService,
         ModificationImageSourceFactory modificationImageSourceFactory,
         ILauncherDialogService dialogService,
         LauncherRuntimePathContext runtimePaths,
