@@ -1,13 +1,12 @@
 using System;
 using System.Threading;
 using Avalonia.Controls;
+using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
-using GenLauncherGO.Features.Updating.AppUpdate;
 using GenLauncherGO.Shared.Dialogs;
 
-namespace GenLauncherGO.Tests.Features.Updating.AppUpdate;
+namespace GenLauncherGO.Tests.Features.Launcher;
 
 [Collection("Avalonia")]
 public sealed class LauncherApplicationUpdateCoordinatorTests

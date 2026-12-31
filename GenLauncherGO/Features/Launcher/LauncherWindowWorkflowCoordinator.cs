@@ -10,7 +10,6 @@ using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Views;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;

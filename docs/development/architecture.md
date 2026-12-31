@@ -30,13 +30,13 @@ primitives (`Shared/Runtime`).
 
 | Feature | Owns |
 | --- | --- |
-| `Startup` | Host composition, setup, installation discovery (`Installations`), startup workflow, and restart/shutdown |
+| `Startup` | Host composition, setup, installation discovery (`Installations`), startup workflow, and shutdown |
 | `Settings` | Preferences, their persistence mapping, and the settings and executable-management screens |
 | `Mods` | Content identities, catalogs, remote YAML binding (`Remote`), reconciliation, manual import (`Import`), images/themes (`Images`), and mod presentation |
 | `Launching` | Executable selection, arguments, launch coordination, process tracking, and deployment/recovery (`Deployment`) |
 | `Integrity` | Scanning, snapshots, targets, launch-time resolution (`Resolution`), and review |
-| `Updating` | Package updates and activity, HTTP downloads (`Downloads`), S3 sync/repair (`S3`), and application self-updates (`AppUpdate`) |
-| `Launcher` | The main window, its lists, and coordination across user workflows |
+| `Updating` | Package updates and activity, HTTP downloads (`Downloads`), S3 sync/repair (`S3`), and the launcher's own update service (`AppUpdate`) |
+| `Launcher` | The main window, its lists, and coordination across user workflows, including self-update and restart |
 
 ## Dependencies and state
 

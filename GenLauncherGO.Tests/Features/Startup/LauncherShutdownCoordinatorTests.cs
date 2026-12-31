@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
+using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating.AppUpdate;

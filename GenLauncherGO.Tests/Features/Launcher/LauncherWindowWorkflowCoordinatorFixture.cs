@@ -13,7 +13,6 @@ using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Views;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.Dialogs;

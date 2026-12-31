@@ -1,10 +1,9 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Launcher;
 using Microsoft.Extensions.Logging;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Features.Launcher;
 
 /// <summary>
 ///     Records a safe restart request for the application host to execute after Avalonia shutdown and cleanup.

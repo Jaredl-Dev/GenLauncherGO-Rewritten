@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating.AppUpdate;
