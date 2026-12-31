@@ -10,7 +10,7 @@ namespace GenLauncherGO.Features.Updating.AppUpdate;
 /// <summary>
 ///     Owns portable-only Velopack update checks, downloads, and updater handoff.
 /// </summary>
-internal sealed class VelopackLauncherApplicationUpdateService : ILauncherApplicationUpdateService
+internal sealed class VelopackLauncherApplicationUpdateService
 {
     private readonly Func<CancellationToken, Task<string?>> _checkAndDownloadUpdateAsync;
     private readonly Func<string?> _getPendingUpdateVersion;
@@ -70,6 +70,10 @@ internal sealed class VelopackLauncherApplicationUpdateService : ILauncherApplic
         _getPendingUpdateVersion = getPendingUpdateVersion ?? (static () => null);
     }
 
+    /// <summary>
+    ///     Surfaces an already-downloaded update, or checks for and downloads one.
+    /// </summary>
+    /// <returns>The downloaded version string, or <see langword="null" /> when no prompt is needed.</returns>
     public async Task<string?> CheckAndDownloadUpdateAsync(CancellationToken cancellationToken)
     {
         if (!_updatesEnabled)
@@ -116,6 +120,10 @@ internal sealed class VelopackLauncherApplicationUpdateService : ILauncherApplic
         }
     }
 
+    /// <summary>
+    ///     Starts the updater after application cleanup and asks it to wait for this process to exit before applying.
+    /// </summary>
+    /// <returns><see langword="true" /> when the updater handoff started successfully.</returns>
     public bool TryHandoffToUpdateAndRestart()
     {
         if (!_updatesEnabled)

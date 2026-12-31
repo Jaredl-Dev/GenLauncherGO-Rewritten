@@ -296,7 +296,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         AddPreferencesServices(services, runtimeContext.StoragePaths.PreferencesFilePath);
         services.AddSingleton(runtimeContext.RuntimePaths);
         services.AddSingleton(runtimeContext.StoragePaths);
-        services.AddSingleton<ILauncherApplicationUpdateService>(serviceProvider =>
+        services.AddSingleton(serviceProvider =>
             new VelopackLauncherApplicationUpdateService(
                 LauncherApplicationDefaults.GetLauncherRepositoryUrl(),
                 serviceProvider.GetRequiredService<ILogger<VelopackLauncherApplicationUpdateService>>()));

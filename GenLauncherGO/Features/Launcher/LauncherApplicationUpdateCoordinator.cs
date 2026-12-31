@@ -17,7 +17,7 @@ namespace GenLauncherGO.Features.Launcher;
 /// </summary>
 internal sealed class LauncherApplicationUpdateCoordinator
 {
-    private readonly ILauncherApplicationUpdateService _applicationUpdateService;
+    private readonly VelopackLauncherApplicationUpdateService _applicationUpdateService;
     private readonly LauncherCloseCoordinator _closeCoordinator;
     private readonly ILauncherDialogService _dialogService;
     private readonly Func<Window, bool> _isLauncherActive;
@@ -29,7 +29,7 @@ internal sealed class LauncherApplicationUpdateCoordinator
     private bool _started;
 
     public LauncherApplicationUpdateCoordinator(
-        ILauncherApplicationUpdateService applicationUpdateService,
+        VelopackLauncherApplicationUpdateService applicationUpdateService,
         ILauncherDialogService dialogService,
         LauncherCloseCoordinator closeCoordinator,
         ILauncherStringLocalizer stringLocalizer,
@@ -45,7 +45,7 @@ internal sealed class LauncherApplicationUpdateCoordinator
     }
 
     internal LauncherApplicationUpdateCoordinator(
-        ILauncherApplicationUpdateService applicationUpdateService,
+        VelopackLauncherApplicationUpdateService applicationUpdateService,
         ILauncherDialogService dialogService,
         LauncherCloseCoordinator closeCoordinator,
         ILauncherStringLocalizer stringLocalizer,

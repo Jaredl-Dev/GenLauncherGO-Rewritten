@@ -65,12 +65,12 @@ public sealed class LauncherShutdownCoordinatorTests
                 events.Add("cleanup");
                 return true;
             });
-        ILauncherApplicationUpdateService updateService = Substitute.For<ILauncherApplicationUpdateService>();
-        updateService.TryHandoffToUpdateAndRestart().Returns(_ =>
-        {
-            events.Add("update-handoff");
-            return updateHandoffSucceeded;
-        });
+        VelopackLauncherApplicationUpdateService updateService =
+            TestLauncherApplicationUpdateService.Create(tryHandoffToUpdateAndRestart: () =>
+            {
+                events.Add("update-handoff");
+                return updateHandoffSucceeded;
+            });
         ILauncherHostEnvironmentService hostEnvironmentService = Substitute.For<ILauncherHostEnvironmentService>();
         hostEnvironmentService.TryRestartCurrentProcess(false).Returns(_ =>
         {

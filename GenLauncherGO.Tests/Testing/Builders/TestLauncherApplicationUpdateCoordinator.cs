@@ -1,9 +1,6 @@
-using System.Threading;
-using System.Threading.Tasks;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods.Packages;
-using GenLauncherGO.Features.Updating.AppUpdate;
 using GenLauncherGO.Shared.Dialogs;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -16,7 +13,6 @@ internal static class TestLauncherApplicationUpdateCoordinator
         LauncherPackageActivityService? packageActivityService = null,
         ILauncherDialogService? dialogService = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
-        ILauncherApplicationUpdateService? updateService = null,
         string? downloadedVersion = "1.2.0")
     {
         LauncherPackageActivityService resolvedPackageActivityService =
@@ -28,16 +24,9 @@ internal static class TestLauncherApplicationUpdateCoordinator
             resolvedPackageActivityService,
             resolvedDialogService,
             launchCoordinator);
-        ILauncherApplicationUpdateService resolvedUpdateService =
-            updateService ?? Substitute.For<ILauncherApplicationUpdateService>();
-        if (updateService == null)
-        {
-            resolvedUpdateService.CheckAndDownloadUpdateAsync(Arg.Any<CancellationToken>())
-                .Returns(Task.FromResult(downloadedVersion));
-        }
 
         return new LauncherApplicationUpdateCoordinator(
-            resolvedUpdateService,
+            TestLauncherApplicationUpdateService.Create(downloadedVersion),
             resolvedDialogService,
             closeCoordinator,
             stringLocalizer,

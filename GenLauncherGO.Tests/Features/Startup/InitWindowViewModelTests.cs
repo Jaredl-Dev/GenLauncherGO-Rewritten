@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Startup;
-using GenLauncherGO.Features.Updating.AppUpdate;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -69,7 +68,7 @@ public sealed class InitWindowViewModelTests
                 launchPreparation,
                 runtimeContext,
                 Substitute.For<ILauncherHostEnvironmentService>(),
-                Substitute.For<ILauncherApplicationUpdateService>(),
+                TestLauncherApplicationUpdateService.Create(),
                 NullLogger<LauncherShutdownCoordinator>.Instance);
 
             await viewModel.StartAsync();

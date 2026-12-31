@@ -19,7 +19,7 @@ namespace GenLauncherGO.Features.Startup;
 internal sealed class LauncherShutdownCoordinator
 {
     private readonly ILauncherHostEnvironmentService _hostEnvironmentService;
-    private readonly ILauncherApplicationUpdateService _applicationUpdateService;
+    private readonly VelopackLauncherApplicationUpdateService _applicationUpdateService;
     private readonly ILaunchPreparationService _launchPreparationService;
     private readonly ILogger<LauncherShutdownCoordinator> _logger;
     private readonly LauncherRuntimeContext _runtimeContext;
@@ -29,7 +29,7 @@ internal sealed class LauncherShutdownCoordinator
         ILaunchPreparationService launchPreparationService,
         LauncherRuntimeContext runtimeContext,
         ILauncherHostEnvironmentService hostEnvironmentService,
-        ILauncherApplicationUpdateService applicationUpdateService,
+        VelopackLauncherApplicationUpdateService applicationUpdateService,
         ILogger<LauncherShutdownCoordinator> logger)
     {
         _launchPreparationService = launchPreparationService;
