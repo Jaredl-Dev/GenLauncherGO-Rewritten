@@ -318,8 +318,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<FileSystemDeploymentService>();
         services.AddSingleton<ILaunchPreparationService, DeploymentLaunchPreparationService>();
         services.AddSingleton<GameFolderWriteAccess>();
-        services.AddSingleton<ILaunchContentIntegrityResolutionService,
-            FileSystemLaunchContentIntegrityResolutionService>();
+        services.AddSingleton<FileSystemLaunchContentIntegrityResolutionService>();
         services.AddSingleton<IGameProcessLauncher, WindowsGameProcessLauncher>();
         services.AddSingleton<WindowsGameExecutableDiscoveryService>();
 

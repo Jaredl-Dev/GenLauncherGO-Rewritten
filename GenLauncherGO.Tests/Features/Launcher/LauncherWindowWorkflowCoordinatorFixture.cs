@@ -154,7 +154,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         LauncherPackageActivityService? packageActivityService = null,
         ILauncherDialogService? dialogService = null,
         FakeLauncherContentCatalog? catalog = null,
-        IPackageDownloadService? packageDownloadService = null)
+        IPackageDownloadService? packageDownloadService = null,
+        LauncherPaths? paths = null)
     {
         LauncherPackageActivityService resolvedPackageActivityService =
             packageActivityService ?? new LauncherPackageActivityService();
@@ -174,7 +175,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 resolvedDialogService,
                 resolvedCatalog,
                 packageDownloadService,
-                activityAdmissionService),
+                activityAdmissionService,
+                paths),
             activityAdmissionService,
             Substitute.For<ILauncherShellService>(),
             new StubLauncherFilePicker(),
@@ -214,7 +216,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         ILauncherDialogService dialogService,
         FakeLauncherContentCatalog catalog,
         IPackageDownloadService? packageDownloadService = null,
-        LauncherPackageActivityAdmissionService? activityAdmissionService = null)
+        LauncherPackageActivityAdmissionService? activityAdmissionService = null,
+        LauncherPaths? paths = null)
     {
         ILauncherPreferencesService preferencesService = Substitute.For<ILauncherPreferencesService>();
         preferencesService.Current.Returns(new LauncherPreferences());
@@ -223,7 +226,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             catalog,
             packageDownloadService ?? Substitute.For<IPackageDownloadService>(),
             TestLaunchContentIntegrityCoordinator.Create(
-                packageActivityService: packageActivityService),
+                TestLauncherPaths.CreateRuntimePathContext(paths ?? TestLauncherPaths.Create()),
+                packageActivityService),
             packageActivityService,
             activityAdmissionService ?? new LauncherPackageActivityAdmissionService(
                 packageActivityService,

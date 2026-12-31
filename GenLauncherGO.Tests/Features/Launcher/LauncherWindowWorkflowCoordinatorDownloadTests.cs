@@ -67,6 +67,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
             ILauncherDialogService dialogService = StubLauncherDialogService.AnsweringWarningConfirmations(true);
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherPackageActivityService packageActivityService = new();
@@ -75,7 +76,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 dialogService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: TestLauncherPaths.Create(directory));
             ModificationViewModel viewModel = CreateManagedShockwaveTile(packageActivityService);
             WorkflowFixture fixture = new(catalog, packageActivityService);
             fixture.AddTile(viewModel);
@@ -100,6 +102,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
             TaskCompletionSource<bool> confirmationEntered = new();
             Task? download = null;
             ControllablePackageDownloadService downloadService = new();
@@ -125,7 +128,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 dialogService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: TestLauncherPaths.Create(directory));
             ModificationViewModel viewModel = CreateManagedShockwaveTile(packageActivityService);
             WorkflowFixture fixture = new(catalog, packageActivityService);
             fixture.AddTile(viewModel);
@@ -151,6 +155,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
             ILauncherDialogService dialogService = StubLauncherDialogService.AnsweringWarningConfirmations(confirmed);
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherPackageActivityService packageActivityService = new();
@@ -159,7 +164,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 dialogService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: TestLauncherPaths.Create(directory));
             ModificationViewModel viewModel = CreateTile(
                 TestLauncherContent.From(TestLauncherContent.Version(
                     "Shockwave",
@@ -370,7 +376,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
                 packageActivityService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: paths);
             LauncherModsFolderChangeCoordinator modsFolderChangeCoordinator = CreateModsFolderChangeCoordinator(
                 catalog,
                 packageActivityService,
@@ -437,7 +444,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
                 packageActivityService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: paths);
             LauncherModsFolderChangeCoordinator modsFolderChangeCoordinator = CreateModsFolderChangeCoordinator(
                 catalog,
                 packageActivityService,
@@ -505,7 +513,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
                 packageActivityService,
                 catalog: catalog,
-                packageDownloadService: downloadService);
+                packageDownloadService: downloadService,
+                paths: paths);
             WorkflowFixture fixture = new(catalog, packageActivityService);
             MainWindow window = CreateMainWindow(
                 fixture.ViewModel,

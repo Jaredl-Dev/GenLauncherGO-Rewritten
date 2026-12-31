@@ -1,50 +1,53 @@
-using System;
-using System.Collections.Generic;
-using System.Threading;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
-using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Packages;
+using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Updating.S3;
+using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Persistence;
+using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Testing.Builders;
 
 /// <summary>
-///     Builds the integrity coordinator with a resolution service that reports nothing to fix, which is the
-///     arrangement every test that is not about integrity needs.
+///     Builds the integrity coordinator over real files, with only its network access replaced.
 /// </summary>
 internal static class TestLaunchContentIntegrityCoordinator
 {
     public static LaunchContentIntegrityCoordinator Create(
-        ILaunchContentIntegrityResolutionService? resolutionService = null,
         LauncherRuntimePathContext? runtimePaths = null,
         LauncherPackageActivityService? packageActivityService = null,
         ILauncherStringLocalizer? stringLocalizer = null)
     {
-        LauncherRuntimePathContext effectiveRuntimePaths =
-            runtimePaths ?? TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create());
         return new LaunchContentIntegrityCoordinator(
-            resolutionService ?? CreateNoIssueResolutionService(effectiveRuntimePaths.ActivePaths),
-            effectiveRuntimePaths,
+            CreateResolutionService(),
+            runtimePaths ?? TestLauncherPaths.CreateRuntimePathContext(TestLauncherPaths.Create()),
             packageActivityService ?? new LauncherPackageActivityService(),
             stringLocalizer ?? new FakeStringLocalizer(),
             NullLogger<LaunchContentIntegrityCoordinator>.Instance);
     }
 
-    private static ILaunchContentIntegrityResolutionService CreateNoIssueResolutionService(LauncherPaths paths)
+    public static FileSystemLaunchContentIntegrityResolutionService CreateResolutionService()
     {
-        ILaunchContentIntegrityResolutionService resolutionService =
-            Substitute.For<ILaunchContentIntegrityResolutionService>();
-        resolutionService.VerifyAsync(
-                Arg.Any<LauncherPaths>(),
-                Arg.Any<IReadOnlyList<LauncherContentVersion>>(),
-                Arg.Any<CancellationToken>())
-            .Returns(new LaunchContentIntegrityVerificationResult(
-                paths,
-                new ContentIntegrityReport(Array.Empty<ContentIntegrityIssue>()),
-                Array.Empty<LaunchContentIntegrityTargetContext>()));
-        return resolutionService;
+        IResumableFileDownloader fileDownloader = Substitute.For<IResumableFileDownloader>();
+        Md5FileHashService fileHashService = new();
+        return new FileSystemLaunchContentIntegrityResolutionService(
+            new FileSystemContentIntegrityService(
+                new AtomicFileWriter(),
+                NullLogger<FileSystemContentIntegrityService>.Instance),
+            new ManagedPackageSourceResolver(
+                Substitute.For<IDownloadFileMetadataReader>(),
+                Substitute.For<IS3ObjectManifestReader>(),
+                NullLogger<ManagedPackageSourceResolver>.Instance),
+            new S3PackageUpdater(fileDownloader, fileHashService, NullLogger<S3PackageUpdater>.Instance),
+            new SingleFilePackageUpdater(
+                fileDownloader,
+                new ArchiveExtractor(),
+                NullLogger<SingleFilePackageUpdater>.Instance),
+            fileHashService,
+            NullLogger<FileSystemLaunchContentIntegrityResolutionService>.Instance);
     }
 }

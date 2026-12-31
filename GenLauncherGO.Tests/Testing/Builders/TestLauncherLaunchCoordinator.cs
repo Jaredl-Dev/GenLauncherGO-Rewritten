@@ -2,7 +2,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
@@ -25,7 +24,6 @@ internal static class TestLauncherLaunchCoordinator
         ILaunchPreparationService? preparationService = null,
         IGameProcessLauncher? processLauncher = null,
         ILauncherDialogService? dialogService = null,
-        ILaunchContentIntegrityResolutionService? integrityResolutionService = null,
         LauncherRuntimePathContext? runtimePaths = null)
     {
         LauncherPackageActivityService resolvedPackageActivityService =
@@ -48,7 +46,6 @@ internal static class TestLauncherLaunchCoordinator
             resolvedPreparationService,
             resolvedProcessLauncher,
             TestLaunchContentIntegrityCoordinator.Create(
-                integrityResolutionService,
                 resolvedRuntimePaths,
                 resolvedPackageActivityService,
                 resolvedStringLocalizer),

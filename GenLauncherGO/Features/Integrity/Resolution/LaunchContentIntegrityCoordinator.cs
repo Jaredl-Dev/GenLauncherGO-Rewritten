@@ -22,12 +22,12 @@ internal sealed class LaunchContentIntegrityCoordinator
 {
     private readonly ILogger<LaunchContentIntegrityCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
-    private readonly ILaunchContentIntegrityResolutionService _resolutionService;
+    private readonly FileSystemLaunchContentIntegrityResolutionService _resolutionService;
     private readonly LauncherRuntimePathContext _runtimePaths;
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LaunchContentIntegrityCoordinator(
-        ILaunchContentIntegrityResolutionService resolutionService,
+        FileSystemLaunchContentIntegrityResolutionService resolutionService,
         LauncherRuntimePathContext runtimePaths,
         LauncherPackageActivityService packageActivityService,
         ILauncherStringLocalizer stringLocalizer,

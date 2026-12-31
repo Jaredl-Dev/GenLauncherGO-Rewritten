@@ -7,12 +7,8 @@ using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Import;
-using GenLauncherGO.Features.Updating;
-using GenLauncherGO.Features.Updating.S3;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.Dialogs;
-using GenLauncherGO.Shared.Persistence;
-using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -34,7 +30,8 @@ public sealed class LauncherManualImportCoordinatorTests
             LauncherContentVersion publishedVersion = TestLauncherContent.S3Version();
             FakeLauncherContentCatalog catalog = new();
             catalog.Data.AddOrUpdate(publishedVersion);
-            FileSystemLaunchContentIntegrityResolutionService resolutionService = CreateResolutionService();
+            FileSystemLaunchContentIntegrityResolutionService resolutionService =
+                TestLaunchContentIntegrityCoordinator.CreateResolutionService();
             LauncherManualImportCoordinator coordinator = CreateCoordinator(
                 new StubLauncherFilePicker
                 {
@@ -160,26 +157,5 @@ public sealed class LauncherManualImportCoordinatorTests
                 NullLogger<FileSystemManualModificationImporter>.Instance),
             new FakeStringLocalizer(),
             NullLogger<LauncherManualImportCoordinator>.Instance);
-    }
-
-    private static FileSystemLaunchContentIntegrityResolutionService CreateResolutionService()
-    {
-        IResumableFileDownloader fileDownloader = Substitute.For<IResumableFileDownloader>();
-        Md5FileHashService fileHashService = new();
-        return new FileSystemLaunchContentIntegrityResolutionService(
-            new FileSystemContentIntegrityService(
-                new AtomicFileWriter(),
-                NullLogger<FileSystemContentIntegrityService>.Instance),
-            new ManagedPackageSourceResolver(
-                Substitute.For<IDownloadFileMetadataReader>(),
-                Substitute.For<IS3ObjectManifestReader>(),
-                NullLogger<ManagedPackageSourceResolver>.Instance),
-            new S3PackageUpdater(fileDownloader, fileHashService, NullLogger<S3PackageUpdater>.Instance),
-            new SingleFilePackageUpdater(
-                fileDownloader,
-                new ArchiveExtractor(),
-                NullLogger<SingleFilePackageUpdater>.Instance),
-            fileHashService,
-            NullLogger<FileSystemLaunchContentIntegrityResolutionService>.Instance);
     }
 }

@@ -17,7 +17,7 @@ namespace GenLauncherGO.Features.Integrity.Resolution;
 /// <summary>
 ///     Resolves launch-readiness integrity issues using persisted snapshots and package repair.
 /// </summary>
-internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunchContentIntegrityResolutionService
+internal sealed class FileSystemLaunchContentIntegrityResolutionService
 {
     private readonly Md5FileHashService _fileHashService;
     private readonly FileSystemContentIntegrityService _integrityService;
@@ -46,6 +46,9 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         _logger = logger;
     }
 
+    /// <summary>
+    ///     Verifies active launch content and returns the target contexts used for any later resolution.
+    /// </summary>
     public async Task<LaunchContentIntegrityVerificationResult> VerifyAsync(
         LauncherPaths paths,
         IReadOnlyList<LauncherContentVersion> activeVersions,
@@ -61,6 +64,15 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         return new LaunchContentIntegrityVerificationResult(paths, report, contexts);
     }
 
+    /// <summary>
+    ///     Captures initial snapshots for untracked managed remote content whose files already match the remote source,
+    ///     and reports whether any target was initialized.
+    /// </summary>
+    /// <remarks>
+    ///     Content that was installed by an earlier launcher, or moved in from another one, is byte-identical to what a
+    ///     download would produce but carries no snapshot. Adopting it here is what keeps that content out of the launch
+    ///     review dialog without redownloading a package the user already has.
+    /// </remarks>
     public async Task<bool> InitializeUntrackedManagedContentAsync(
         LaunchContentIntegrityVerificationResult verification,
         CancellationToken cancellationToken)
@@ -88,6 +100,9 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         return initializedAny;
     }
 
+    /// <summary>
+    ///     Applies confirmed launch-integrity resolutions, including snapshots, cleanup, and package repair.
+    /// </summary>
     public async Task ResolveAsync(
         LaunchContentIntegrityVerificationResult verification,
         IProgress<LaunchContentIntegrityResolutionProgress>? progress,
@@ -124,6 +139,9 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         }
     }
 
+    /// <summary>
+    ///     Captures the initial package snapshot for a newly installed managed remote version.
+    /// </summary>
     public async Task CaptureManagedInstallSnapshotAsync(
         LauncherPaths paths,
         LauncherContentVersion version,
