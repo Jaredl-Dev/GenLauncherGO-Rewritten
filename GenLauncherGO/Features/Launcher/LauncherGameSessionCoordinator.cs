@@ -26,7 +26,7 @@ internal sealed class LauncherGameSessionCoordinator
     private readonly LauncherCloseCoordinator _closeCoordinator;
     private readonly ILauncherDialogService _dialogService;
     private readonly GameFolderWriteAccess _gameFolderWriteAccess;
-    private readonly IGameInstallationService _installationService;
+    private readonly WindowsGameInstallationService _installationService;
     private readonly ILaunchPreparationService _launchPreparationService;
     private readonly ILogger<LauncherGameSessionCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
@@ -37,7 +37,7 @@ internal sealed class LauncherGameSessionCoordinator
     public LauncherGameSessionCoordinator(
         LauncherRuntimeContext runtimeContext,
         ILauncherPreferencesService preferencesService,
-        IGameInstallationService installationService,
+        WindowsGameInstallationService installationService,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,
         ILauncherContentCatalog catalog,

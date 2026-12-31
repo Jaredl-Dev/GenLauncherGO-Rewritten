@@ -9,6 +9,7 @@ using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Features.Settings.Views;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 
@@ -18,38 +19,29 @@ namespace GenLauncherGO.Tests.Features.Startup;
 public sealed class AvaloniaStandaloneStartupWorkflowTests
 {
     [Theory]
-    [InlineData(SupportedGame.Generals, SupportedGame.ZeroHour, @"C:\Games\Generals")]
-    [InlineData(SupportedGame.ZeroHour, SupportedGame.Generals, @"C:\Games\Zero Hour")]
+    [InlineData(SupportedGame.Generals, SupportedGame.ZeroHour)]
+    [InlineData(SupportedGame.ZeroHour, SupportedGame.Generals)]
     public async Task RunAsync_OneValidInstallation_UsesCanonicalPathAndPersistsFallbackSelectionAsync(
         object availableGameValue,
-        object unavailablePreferenceValue,
-        string canonicalPath)
+        object unavailablePreferenceValue)
     {
         var availableGame = (SupportedGame)availableGameValue;
         var unavailablePreference = (SupportedGame)unavailablePreferenceValue;
-        var storagePaths = new LauncherStoragePaths(@"C:\Launcher");
-        const string ConfiguredPath = @"C:\Games\Alias";
-        var installationService = new FakeGameInstallationService
-        {
-            ValidationRule = (game, _) => game == availableGame
-                ? GameInstallationValidationResult.Valid(canonicalPath)
-                : GameInstallationValidationResult.Invalid(
-                    GameInstallationValidationFailure.DirectoryNotFound)
-        };
+        using TestDirectory directory = new();
+        var storagePaths = new LauncherStoragePaths(directory.CreateDirectory("Launcher"));
+        string gameDirectory = TestGameInstallations.CreateGameDirectory(directory, "Game", availableGame);
         var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
         {
-            Installations = new LauncherInstallations().WithPath(availableGame, ConfiguredPath),
+            Installations = new LauncherInstallations().WithPath(availableGame, gameDirectory.ToUpperInvariant()),
             LastSelectedGame = unavailablePreference
         });
-        AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(installationService);
+        AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow();
 
         StandaloneStartupResult result = await workflow.RunAsync(storagePaths, preferencesService);
 
         result.CanStart.Should().BeTrue();
         result.Game.Should().Be(availableGame);
-        result.GameDirectory.Should().Be(canonicalPath);
-        installationService.ValidateCalls.Should().OnlyContain(
-            call => call.ExecutableDirectory == storagePaths.ExecutableDirectory);
+        result.GameDirectory.Should().Be(PhysicalDirectoryPath.ResolveExisting(gameDirectory));
         preferencesService.Updates.Should().ContainSingle()
             .Which.LastSelectedGame.Should().Be(availableGame);
     }
@@ -59,17 +51,18 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
             var savedInstallations = new LauncherInstallations
             {
-                Generals = @"C:\Games",
-                ZeroHour = @"C:\Games\Zero Hour"
+                Generals = TestGameInstallations.CreateGameDirectory(directory, "Game", SupportedGame.Generals),
+                ZeroHour = TestGameInstallations.CreateGameDirectory(directory, @"Game\Zero Hour", SupportedGame.ZeroHour)
             };
             var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
             {
                 Installations = savedInstallations,
                 LastSelectedGame = SupportedGame.Generals
             });
-            AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(new FakeGameInstallationService());
+            AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow();
             using var themeScope = new ApplicationThemeScope();
             LauncherSetupViewModel? setup = null;
             using IDisposable subscription = Window.WindowOpenedEvent.AddClassHandler<LauncherSetupWindow>((window, _) =>
@@ -78,7 +71,9 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
                 Dispatcher.UIThread.Post(window.Close);
             });
 
-            StandaloneStartupResult result = await workflow.RunAsync(new LauncherStoragePaths(@"C:\Launcher"), preferencesService);
+            StandaloneStartupResult result = await workflow.RunAsync(
+                new LauncherStoragePaths(directory.CreateDirectory("Launcher")),
+                preferencesService);
 
             result.CanStart.Should().BeFalse();
             setup.Should().NotBeNull();
@@ -91,27 +86,21 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
     [Fact]
     public async Task RunAsync_FallbackSelectionCannotBePersisted_ShowsSettingsFailureAndCancelsAsync()
     {
-        var storagePaths = new LauncherStoragePaths(@"C:\Launcher");
-        const string CanonicalPath = @"C:\Games\Generals";
-        var installationService = new FakeGameInstallationService
-        {
-            ValidationRule = (game, _) => game == SupportedGame.Generals
-                ? GameInstallationValidationResult.Valid(CanonicalPath)
-                : GameInstallationValidationResult.Invalid(
-                    GameInstallationValidationFailure.DirectoryNotFound)
-        };
+        using TestDirectory directory = new();
+        var storagePaths = new LauncherStoragePaths(directory.CreateDirectory("Launcher"));
         var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
         {
-            Installations = new LauncherInstallations { Generals = CanonicalPath },
+            Installations = new LauncherInstallations
+            {
+                Generals = TestGameInstallations.CreateGameDirectory(directory, "Game", SupportedGame.Generals)
+            },
             LastSelectedGame = SupportedGame.ZeroHour
         })
         {
             UpdateFailure = new LauncherPreferencesPersistenceException(new IOException("Disk unavailable."))
         };
         var startupDialogService = new RecordingStartupDialogService();
-        AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(
-            installationService,
-            startupDialogService);
+        AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(startupDialogService);
 
         StandaloneStartupResult result = await workflow.RunAsync(storagePaths, preferencesService);
 
@@ -125,11 +114,12 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
     {
         StaTestRunner.Run(async () =>
         {
-            var storagePaths = new LauncherStoragePaths(@"C:\Games\Generals\Launcher");
-            var installationService = new FakeGameInstallationService { ContainingGame = SupportedGame.Generals };
+            using TestDirectory directory = new();
+            TestGameInstallations.CreateGameDirectory(directory, "Game", SupportedGame.Generals);
+            var storagePaths = new LauncherStoragePaths(directory.CreateDirectory(@"Game\Launcher"));
             var startupDialogService = new RecordingStartupDialogService();
             var stringLocalizer = new FakeStringLocalizer();
-            AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(installationService, startupDialogService);
+            AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(startupDialogService);
             using ApplicationThemeScope themeScope = new();
 
             bool blocked = await workflow.ShowBlockingLauncherLocationAsync(storagePaths);
@@ -144,11 +134,10 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
     }
 
     private static AvaloniaStandaloneStartupWorkflow CreateWorkflow(
-        IGameInstallationService installationService,
         RecordingStartupDialogService? startupDialogService = null)
     {
         return new AvaloniaStandaloneStartupWorkflow(
-            installationService,
+            TestGameInstallations.CreateService(),
             new StubLauncherFilePicker(),
             new FakeStringLocalizer(),
             startupDialogService ?? new RecordingStartupDialogService());

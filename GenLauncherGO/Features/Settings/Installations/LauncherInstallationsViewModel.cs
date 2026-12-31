@@ -17,7 +17,7 @@ namespace GenLauncherGO.Features.Settings.Installations;
 internal sealed class LauncherInstallationsViewModel : ObservableObject
 {
     private readonly ILauncherFilePicker _filePicker;
-    private readonly IGameInstallationService _installationService;
+    private readonly WindowsGameInstallationService _installationService;
     private readonly LauncherStoragePaths _storagePaths;
     private readonly ILauncherStringLocalizer _stringLocalizer;
     private string _generalsPath;
@@ -27,7 +27,7 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
     public LauncherInstallationsViewModel(
         LauncherInstallations installations,
         LauncherStoragePaths storagePaths,
-        IGameInstallationService installationService,
+        WindowsGameInstallationService installationService,
         ILauncherFilePicker filePicker,
         ILauncherStringLocalizer stringLocalizer)
     {

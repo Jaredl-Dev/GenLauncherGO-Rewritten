@@ -159,7 +159,6 @@ public sealed class LauncherSettingsViewModelTests
         FakeStringLocalizer stringLocalizer = new();
         LauncherInstallationsViewModel installations = TestLauncherInstallations.CreateViewModel(
             preferencesService.Current.Installations,
-            new FakeGameInstallationService(),
             storagePaths: resolvedRuntimeContext.StoragePaths,
             stringLocalizer: stringLocalizer);
 

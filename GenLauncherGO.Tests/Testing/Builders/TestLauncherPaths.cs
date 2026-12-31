@@ -62,10 +62,10 @@ internal static class TestLauncherPaths
         var storagePaths = new LauncherStoragePaths(directory.CreateDirectory("Launcher"));
         LauncherPaths generalsPaths = CreateOwnedDirectories(storagePaths.CreateGamePaths(
             SupportedGame.Generals,
-            directory.CreateDirectory("Generals")));
+            TestGameInstallations.CreateGameDirectory(directory, "Generals", SupportedGame.Generals)));
         LauncherPaths zeroHourPaths = CreateOwnedDirectories(storagePaths.CreateGamePaths(
             SupportedGame.ZeroHour,
-            directory.CreateDirectory("ZeroHour")));
+            TestGameInstallations.CreateGameDirectory(directory, "ZeroHour", SupportedGame.ZeroHour)));
 
         return (new LauncherRuntimePathContext(storagePaths, zeroHourPaths), generalsPaths, zeroHourPaths);
     }

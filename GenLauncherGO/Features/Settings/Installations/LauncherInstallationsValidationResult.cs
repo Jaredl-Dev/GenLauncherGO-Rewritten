@@ -1,3 +1,4 @@
+using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Settings.Installations;
@@ -7,7 +8,7 @@ namespace GenLauncherGO.Features.Settings.Installations;
 /// </summary>
 internal sealed record LauncherInstallationsValidationResult
 {
-    internal LauncherInstallationsValidationResult(
+    private LauncherInstallationsValidationResult(
         GameInstallationValidationResult generalsValidation,
         GameInstallationValidationResult zeroHourValidation,
         LauncherInstallations canonicalInstallations,
@@ -30,6 +31,49 @@ internal sealed record LauncherInstallationsValidationResult
     public bool HasOverlappingPaths { get; }
 
     public bool IsValid { get; }
+
+    /// <summary>
+    ///     Judges the installation set as a whole from each game's own outcome.
+    ///     Empty paths remain optional, but every nonempty path must be valid, at least one installation must remain,
+    ///     and the two games must not resolve to overlapping physical directory trees.
+    /// </summary>
+    public static LauncherInstallationsValidationResult Create(
+        LauncherInstallations installations,
+        GameInstallationValidationResult generals,
+        GameInstallationValidationResult zeroHour)
+    {
+        string? enteredGeneralsPath = installations.Generals?.Trim();
+        string? enteredZeroHourPath = installations.ZeroHour?.Trim();
+        bool hasGeneralsPath = !string.IsNullOrEmpty(enteredGeneralsPath);
+        bool hasZeroHourPath = !string.IsNullOrEmpty(enteredZeroHourPath);
+        bool hasInvalidNonemptyPath =
+            (hasGeneralsPath && !generals.IsValid) ||
+            (hasZeroHourPath && !zeroHour.IsValid);
+        bool hasOverlappingEnteredPaths =
+            hasGeneralsPath &&
+            hasZeroHourPath &&
+            LexicalPath.AreOverlapping(enteredGeneralsPath, enteredZeroHourPath);
+        bool hasOverlappingCanonicalPaths =
+            generals is { IsValid: true, CanonicalPath: not null } &&
+            zeroHour is { IsValid: true, CanonicalPath: not null } &&
+            LexicalPath.AreOverlapping(generals.CanonicalPath, zeroHour.CanonicalPath);
+        bool hasOverlappingPaths = hasOverlappingEnteredPaths || hasOverlappingCanonicalPaths;
+        var canonicalInstallations = new LauncherInstallations
+        {
+            Generals = generals.IsValid ? generals.CanonicalPath : null,
+            ZeroHour = zeroHour.IsValid ? zeroHour.CanonicalPath : null
+        };
+        bool isValid = !hasInvalidNonemptyPath &&
+                       !hasOverlappingPaths &&
+                       (generals.IsValid || zeroHour.IsValid);
+
+        return new LauncherInstallationsValidationResult(
+            generals,
+            zeroHour,
+            canonicalInstallations,
+            hasOverlappingPaths,
+            isValid);
+    }
 
     public GameInstallationValidationResult GetValidation(SupportedGame game)
     {

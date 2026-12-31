@@ -35,7 +35,7 @@ internal static class TestLauncherGameSessionCoordinator
         return new LauncherGameSessionCoordinator(
             runtimeContext,
             preferencesService,
-            new FakeGameInstallationService(),
+            TestGameInstallations.CreateService(),
             launchPreparationService,
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, resolvedRunElevated),
             catalog ?? new FakeLauncherContentCatalog(),

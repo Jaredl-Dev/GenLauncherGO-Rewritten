@@ -18,12 +18,12 @@ namespace GenLauncherGO.Features.Startup;
 internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWorkflow
 {
     private readonly ILauncherFilePicker _filePicker;
-    private readonly IGameInstallationService _installationService;
+    private readonly WindowsGameInstallationService _installationService;
     private readonly IStartupDialogService _startupDialogService;
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public AvaloniaStandaloneStartupWorkflow(
-        IGameInstallationService installationService,
+        WindowsGameInstallationService installationService,
         ILauncherFilePicker filePicker,
         ILauncherStringLocalizer stringLocalizer,
         IStartupDialogService startupDialogService)

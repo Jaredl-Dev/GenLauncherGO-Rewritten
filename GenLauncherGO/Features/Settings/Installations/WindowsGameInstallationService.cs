@@ -6,14 +6,13 @@ using System.Linq;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Validates selected game directories and discovers candidates from the Windows registry.
 /// </summary>
-internal sealed class WindowsGameInstallationService : IGameInstallationService
+internal sealed class WindowsGameInstallationService
 {
     // Zero Hour wins when one physical directory satisfies both games, so discovery never assigns the same
     // installation to both titles and containing-installation detection stays deterministic.
@@ -27,19 +26,7 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
 
     private readonly IGameInstallationRegistry _registry;
 
-    public WindowsGameInstallationService()
-        : this(
-            new WindowsGameInstallationRegistry(),
-            NullLogger<WindowsGameInstallationService>.Instance)
-    {
-    }
-
-    public WindowsGameInstallationService(ILogger<WindowsGameInstallationService> logger)
-        : this(new WindowsGameInstallationRegistry(), logger)
-    {
-    }
-
-    internal WindowsGameInstallationService(
+    public WindowsGameInstallationService(
         IGameInstallationRegistry registry,
         ILogger<WindowsGameInstallationService> logger)
     {
@@ -47,6 +34,10 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
         _logger = logger;
     }
 
+    /// <summary>
+    ///     Finds the supported game whose root, identified by its core data archives, is at or above the launcher
+    ///     executable directory, or returns <see langword="null" /> for a standalone launcher.
+    /// </summary>
     public SupportedGame? FindContainingGame(string executableDirectory)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(executableDirectory);
@@ -68,6 +59,11 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
         return null;
     }
 
+    /// <summary>
+    ///     Validates that one selected deployment root is an existing safe game directory containing at least one of the
+    ///     game's core data archives, and whose relationship to the launcher is allowed. Executable selection is
+    ///     independent of this directory.
+    /// </summary>
     public GameInstallationValidationResult Validate(
         SupportedGame game,
         string? directory,
@@ -167,6 +163,22 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
         }
     }
 
+    /// <summary>
+    ///     Validates and canonicalizes the complete supported installation set.
+    /// </summary>
+    public LauncherInstallationsValidationResult ValidateInstallations(
+        LauncherInstallations installations,
+        string executableDirectory)
+    {
+        return LauncherInstallationsValidationResult.Create(
+            installations,
+            Validate(SupportedGame.Generals, installations.Generals, executableDirectory),
+            Validate(SupportedGame.ZeroHour, installations.ZeroHour, executableDirectory));
+    }
+
+    /// <summary>
+    ///     Retains valid configured paths and fills only missing or invalid paths from trusted registry views.
+    /// </summary>
     public LauncherInstallations DiscoverValidInstallations(
         LauncherInstallations current,
         string executableDirectory)

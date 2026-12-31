@@ -4,7 +4,6 @@ using System.Linq;
 using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Settings.Installations;
 
@@ -21,7 +20,7 @@ public sealed class WindowsGameInstallationServiceTests
         string gameDirectory = CreateGameDirectory(directory, LauncherFileSystemLayout.GetGameArchiveNames(otherGame));
         string launcherDirectory = directory.CreateDirectory("Launcher");
 
-        GameInstallationValidationResult result = CreateService().Validate(game, gameDirectory, launcherDirectory);
+        GameInstallationValidationResult result = TestGameInstallations.CreateService().Validate(game, gameDirectory, launcherDirectory);
 
         result.Failure.Should().Be(GameInstallationValidationFailure.GameArchivesNotFound);
     }
@@ -36,7 +35,7 @@ public sealed class WindowsGameInstallationServiceTests
         string launcherDirectory = directory.CreateDirectory("Launcher");
 
         GameInstallationValidationResult result =
-            CreateService().Validate(SupportedGame.ZeroHour, gameDirectory, launcherDirectory);
+            TestGameInstallations.CreateService().Validate(SupportedGame.ZeroHour, gameDirectory, launcherDirectory);
 
         result.IsValid.Should().BeTrue();
         result.CanonicalPath.Should().Be(PhysicalDirectoryPath.ResolveExisting(gameDirectory));
@@ -49,7 +48,7 @@ public sealed class WindowsGameInstallationServiceTests
         CreateGameDirectory(directory, LauncherFileSystemLayout.GetGameArchiveNames(SupportedGame.ZeroHour));
         string launcherDirectory = directory.CreateDirectory(Path.Combine("Game", "GenLauncherGO"));
 
-        SupportedGame? containingGame = CreateService().FindContainingGame(launcherDirectory);
+        SupportedGame? containingGame = TestGameInstallations.CreateService().FindContainingGame(launcherDirectory);
 
         containingGame.Should().Be(SupportedGame.ZeroHour);
     }
@@ -63,12 +62,5 @@ public sealed class WindowsGameInstallationServiceTests
         }
 
         return gameDirectory;
-    }
-
-    private static WindowsGameInstallationService CreateService()
-    {
-        return new WindowsGameInstallationService(
-            Substitute.For<IGameInstallationRegistry>(),
-            NullLogger<WindowsGameInstallationService>.Instance);
     }
 }

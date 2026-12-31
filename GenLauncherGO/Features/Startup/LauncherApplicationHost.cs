@@ -228,7 +228,8 @@ internal sealed class LauncherApplicationHost : IDisposable
         // Rolling file logging starts with the runtime provider after setup selects the active game paths.
         services.AddLogging();
         AddPreferencesServices(services, storagePaths.PreferencesFilePath);
-        services.AddSingleton<IGameInstallationService, WindowsGameInstallationService>();
+        services.AddSingleton<IGameInstallationRegistry, WindowsGameInstallationRegistry>();
+        services.AddSingleton<WindowsGameInstallationService>();
         services.AddSingleton<ILauncherFilePicker, AvaloniaLauncherFilePicker>();
         services.AddSingleton<ILauncherHostEnvironmentService>(_hostEnvironmentService);
         services.AddSingleton(_stringLocalizer);
@@ -337,7 +338,8 @@ internal sealed class LauncherApplicationHost : IDisposable
             serviceProvider.GetRequiredService<ILogger<LauncherLocalContentReconciler>>()));
         services.AddSingleton<ILauncherContentCatalog, LauncherContentCatalogService>();
         services.AddSingleton(hostEnvironmentService);
-        services.AddSingleton<IGameInstallationService, WindowsGameInstallationService>();
+        services.AddSingleton<IGameInstallationRegistry, WindowsGameInstallationRegistry>();
+        services.AddSingleton<WindowsGameInstallationService>();
         services.AddSingleton(runtimeContext);
         services.AddSingleton(stringLocalizer);
         services.AddSingleton<ModificationImageSourceFactory>();
@@ -372,7 +374,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddTransient(serviceProvider => new LauncherInstallationsViewModel(
             serviceProvider.GetRequiredService<ILauncherPreferencesService>().Current.Installations,
             serviceProvider.GetRequiredService<LauncherRuntimeContext>().StoragePaths,
-            serviceProvider.GetRequiredService<IGameInstallationService>(),
+            serviceProvider.GetRequiredService<WindowsGameInstallationService>(),
             serviceProvider.GetRequiredService<ILauncherFilePicker>(),
             serviceProvider.GetRequiredService<ILauncherStringLocalizer>()));
         services.AddTransient<LauncherSettingsViewModel>();

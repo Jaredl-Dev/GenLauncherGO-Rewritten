@@ -18,7 +18,6 @@ internal static class TestLauncherInstallations
 
     public static LauncherInstallationsViewModel CreateViewModel(
         LauncherInstallations? installations = null,
-        IGameInstallationService? installationService = null,
         ILauncherFilePicker? filePicker = null,
         LauncherStoragePaths? storagePaths = null,
         ILauncherStringLocalizer? stringLocalizer = null)
@@ -26,7 +25,7 @@ internal static class TestLauncherInstallations
         return new LauncherInstallationsViewModel(
             installations ?? new LauncherInstallations(),
             storagePaths ?? StoragePaths,
-            installationService ?? new FakeGameInstallationService(),
+            TestGameInstallations.CreateService(),
             filePicker ?? new StubLauncherFilePicker(),
             stringLocalizer ?? new FakeStringLocalizer());
     }

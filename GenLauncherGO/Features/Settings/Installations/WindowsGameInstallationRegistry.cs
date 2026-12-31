@@ -49,7 +49,7 @@ internal sealed class WindowsGameInstallationRegistry : IGameInstallationRegistr
 
     private readonly Func<RegistryView, string, string, string?> _readValue;
 
-    internal WindowsGameInstallationRegistry()
+    public WindowsGameInstallationRegistry()
         : this(ReadLocalMachineValue)
     {
     }
