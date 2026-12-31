@@ -9,7 +9,6 @@ using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating.AppUpdate;
-using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -87,7 +86,6 @@ public sealed class InitWindowViewModelTests
         LauncherRuntimeContext? runtimeContext = null)
     {
         return new InitWindowViewModel(
-            Substitute.For<IRemoteConnectionProbe>(),
             launchPreparation,
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, runElevated),
             new FakeLauncherContentCatalog(),

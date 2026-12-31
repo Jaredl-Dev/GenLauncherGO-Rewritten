@@ -12,8 +12,6 @@ internal sealed class FakeLauncherContentCatalog : ILauncherContentCatalog
 {
     private readonly HashSet<LauncherContentKey> _repositoryContent = [];
 
-    public List<(Uri? RemoteManifestUri, LauncherPaths Paths)> InitializationRequests { get; } = [];
-
     public List<string> DownloadRequests { get; } = [];
 
     public List<LauncherContentKey> ChildManifestRequests { get; } = [];
@@ -27,12 +25,6 @@ internal sealed class FakeLauncherContentCatalog : ILauncherContentCatalog
     public int LocalDataUpdateCount { get; private set; }
 
     public int SaveCount { get; private set; }
-
-    public Func<Uri?, LauncherPaths, CancellationToken, Task>? InitializationHandler
-    {
-        get;
-        set;
-    }
 
     public Func<CancellationToken, Task>? OriginalGameChildManifestReadHandler { get; set; }
 
@@ -57,12 +49,10 @@ internal sealed class FakeLauncherContentCatalog : ILauncherContentCatalog
     public IReadOnlySet<LauncherContentKey> UnlistedFolderChanges { get; } = new HashSet<LauncherContentKey>();
 
     public Task InitDataAsync(
-        Uri? remoteManifestUri,
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        InitializationRequests.Add((remoteManifestUri, paths));
-        return InitializationHandler?.Invoke(remoteManifestUri, paths, cancellationToken) ?? Task.CompletedTask;
+        return Task.CompletedTask;
     }
 
     public Task ReadOriginalGameAddonsAndPatchesAsync(CancellationToken cancellationToken)

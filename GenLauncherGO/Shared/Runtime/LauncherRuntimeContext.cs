@@ -60,11 +60,7 @@ internal sealed class LauncherRuntimeContext
     /// </summary>
     public LauncherStoragePaths StoragePaths => RuntimePaths.StoragePaths;
 
-    public string? ModsRepositoryUrl { get; set; }
-
     public SupportedGame CurrentlyManagedGame => LauncherPaths.Game;
-
-    public bool Connected { get; set; }
 
     /// <summary>
     ///     Gets or sets whether startup confirmed write access to the active game folder and recovered its deployment.
@@ -74,20 +70,4 @@ internal sealed class LauncherRuntimeContext
     ///     recovery warning leaves an interrupted deployment for the next start, which asks for access first.
     /// </remarks>
     public bool GameFolderRecovered { get; set; }
-
-    /// <summary>
-    ///     Applies the validated active game's repository and visual defaults as one session update.
-    /// </summary>
-    public void ApplyActiveGameDefaults()
-    {
-        SupportedGame managedGame = LauncherPaths.Game;
-        ModsRepositoryUrl = managedGame switch
-        {
-            SupportedGame.ZeroHour => LauncherApplicationDefaults.ZeroHourRepositoryUrl,
-            SupportedGame.Generals => LauncherApplicationDefaults.GeneralsRepositoryUrl,
-            _ => null
-        };
-
-        Colors = LauncherThemePresets.Create(managedGame);
-    }
 }

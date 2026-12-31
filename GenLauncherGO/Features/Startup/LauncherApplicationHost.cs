@@ -317,7 +317,6 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<SingleFilePackageUpdater>();
         services.AddSingleton<S3PackageUpdater>();
         services.AddSingleton<IPackageDownloadService, PackageDownloadService>();
-        services.AddSingleton<IRemoteConnectionProbe, HttpRemoteConnectionProbe>();
         services.AddSingleton<Md5FileHashService>();
 
         services.AddSingleton<FileSystemContentIntegrityService>();

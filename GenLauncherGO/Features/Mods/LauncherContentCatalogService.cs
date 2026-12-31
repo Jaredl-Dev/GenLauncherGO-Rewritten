@@ -65,7 +65,6 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
     public IReadOnlySet<LauncherContentKey> UnlistedFolderChanges => _state.UnlistedFolderChanges;
 
     public async Task InitDataAsync(
-        Uri? remoteManifestUri,
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
@@ -78,7 +77,7 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
                 try
                 {
                     _state = new CatalogSessionState(paths);
-                    await InitializeDataCoreAsync(remoteManifestUri, cancellationToken).ConfigureAwait(false);
+                    await InitializeDataCoreAsync(cancellationToken).ConfigureAwait(false);
                 }
                 catch
                 {
@@ -328,15 +327,9 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
     /// <summary>
     ///     Loads one game-specific catalog after the previous state has been isolated for rollback.
     /// </summary>
-    private async Task InitializeDataCoreAsync(
-        Uri? remoteManifestUri,
-        CancellationToken cancellationToken)
+    private async Task InitializeDataCoreAsync(CancellationToken cancellationToken)
     {
-        if (remoteManifestUri is not null)
-        {
-            await ReadMainManifestAsync(remoteManifestUri, cancellationToken).ConfigureAwait(false);
-        }
-
+        await ReadMainManifestAsync(cancellationToken).ConfigureAwait(false);
         ReadLocalModsData();
         ReconcileWithModsFolder();
 
@@ -481,10 +474,10 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
     ///     Reads the top-level remote manifest and related advertising metadata. An unreadable manifest leaves the
     ///     catalog offline.
     /// </summary>
-    private async Task ReadMainManifestAsync(Uri manifestUri, CancellationToken cancellationToken)
+    private async Task ReadMainManifestAsync(CancellationToken cancellationToken)
     {
         RemoteLauncherCatalog? repositoryData = await _remoteCatalogClient.ReadCatalogAsync(
-            manifestUri,
+            LauncherApplicationDefaults.GetCatalogUri(Paths.Game),
             cancellationToken).ConfigureAwait(false);
         _state.RepositoryData = repositoryData;
 

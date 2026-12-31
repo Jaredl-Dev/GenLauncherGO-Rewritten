@@ -259,7 +259,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     /// </summary>
     public bool IsLoadingIndicatorVisible => !MainControlsEnabled && !_launchCoordinator.HasActiveProcess;
 
-    public bool CanAddRepositoryModification => _runtimeContext.Connected;
+    public bool CanAddRepositoryModification => _catalog.RepositoryModificationNames != null;
 
     public bool IsAddModButtonVisible =>
         ActiveContentView == LauncherContentViewKind.Modifications &&
@@ -570,7 +570,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
             .OrderBy(modification => modification.NumberInList)
             .ToList();
 
-        if (!_runtimeContext.Connected || _catalog.Advertising is not { } advertising)
+        if (_catalog.Advertising is not { } advertising)
         {
             return modifications;
         }

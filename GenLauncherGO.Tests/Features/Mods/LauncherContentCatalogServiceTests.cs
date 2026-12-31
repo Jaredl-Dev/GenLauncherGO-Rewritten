@@ -14,7 +14,7 @@ namespace GenLauncherGO.Tests.Features.Mods;
 public sealed class LauncherContentCatalogServiceTests
 {
     [Fact]
-    public async Task InitDataAsync_LocalOnly_LoadsInstalledContentWithoutRemoteRequestsAsync()
+    public async Task InitDataAsync_WhenOffline_LoadsInstalledContentAsync()
     {
         using TestDirectory directory = new();
         LauncherPaths paths = TestLauncherPaths.Create(directory);
@@ -23,12 +23,11 @@ public sealed class LauncherContentCatalogServiceTests
         using ServiceProvider provider = CreateProvider(paths, reader);
         ILauncherContentCatalog catalog = provider.GetRequiredService<ILauncherContentCatalog>();
 
-        await catalog.InitDataAsync(null, paths,
-            TestContext.Current.CancellationToken);
+        await catalog.InitDataAsync(paths, TestContext.Current.CancellationToken);
 
         catalog.Data.FindContent(version.ContentKey).Should().NotBeNull();
         catalog.Data.FindContent(version.ContentKey)!.Installed.Should().BeTrue();
-        reader.Requests.Should().BeEmpty();
+        catalog.RepositoryModificationNames.Should().BeNull();
     }
 
     [Fact]
@@ -38,23 +37,21 @@ public sealed class LauncherContentCatalogServiceTests
         LauncherPaths paths = TestLauncherPaths.Create(directory);
         LauncherContentVersion version = InstallVersion(paths);
         using CancellationTokenSource cancellation = new();
-        RecordingUnavailableYamlReader reader = new(cancellation.Cancel);
+        RecordingUnavailableYamlReader reader = new();
         using ServiceProvider provider = CreateProvider(paths, reader);
         ILauncherContentCatalog catalog = provider.GetRequiredService<ILauncherContentCatalog>();
-        await catalog.InitDataAsync(null, paths,
-            TestContext.Current.CancellationToken);
+        await catalog.InitDataAsync(paths, TestContext.Current.CancellationToken);
         LauncherContent selected = catalog.Data.FindContent(version.ContentKey)!;
         selected.IsSelected = true;
-        Uri manifestUri = new("https://example.test/catalog.yaml");
+        reader.OnRequest = cancellation.Cancel;
 
-        Func<Task> act = () => catalog.InitDataAsync(
-            manifestUri, paths,
-            cancellation.Token);
+        Func<Task> act = () => catalog.InitDataAsync(paths, cancellation.Token);
 
         await act.Should().ThrowAsync<OperationCanceledException>();
         catalog.Data.GetSelectedMod().Should().BeSameAs(selected);
         catalog.Data.FindContent(version.ContentKey).Should().BeSameAs(selected);
-        reader.Requests.Should().Equal(manifestUri);
+        Uri catalogUri = LauncherApplicationDefaults.GetCatalogUri(paths.Game);
+        reader.Requests.Should().Equal(catalogUri, catalogUri);
     }
 
     private static LauncherContentVersion InstallVersion(LauncherPaths paths)
@@ -75,14 +72,16 @@ public sealed class LauncherContentCatalogServiceTests
         return services.BuildServiceProvider();
     }
 
-    private sealed class RecordingUnavailableYamlReader(Action? onRequest = null) : IRemoteYamlDocumentReader
+    private sealed class RecordingUnavailableYamlReader : IRemoteYamlDocumentReader
     {
+        public Action? OnRequest { get; set; }
+
         public List<Uri> Requests { get; } = [];
 
         public Task<T> ReadYamlAsync<T>(Uri documentUri, CancellationToken cancellationToken)
         {
             Requests.Add(documentUri);
-            onRequest?.Invoke();
+            OnRequest?.Invoke();
             cancellationToken.ThrowIfCancellationRequested();
             return Task.FromException<T>(new IOException("The remote catalog is unavailable."));
         }

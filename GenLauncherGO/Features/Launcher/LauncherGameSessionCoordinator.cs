@@ -12,7 +12,6 @@ using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;
-using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;
 using Microsoft.Extensions.Logging;
@@ -25,7 +24,6 @@ namespace GenLauncherGO.Features.Launcher;
 internal sealed class LauncherGameSessionCoordinator
 {
     private readonly ILauncherContentCatalog _catalog;
-    private readonly IRemoteConnectionProbe _connectionProbe;
     private readonly ILauncherDialogService _dialogService;
     private readonly GameFolderWriteAccess _gameFolderWriteAccess;
     private readonly IGameInstallationService _installationService;
@@ -43,7 +41,6 @@ internal sealed class LauncherGameSessionCoordinator
         IGameInstallationService installationService,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,
-        IRemoteConnectionProbe connectionProbe,
         ILauncherContentCatalog catalog,
         LauncherPackageActivityService packageActivityService,
         LauncherLaunchCoordinator launchCoordinator,
@@ -58,7 +55,6 @@ internal sealed class LauncherGameSessionCoordinator
                                     throw new ArgumentNullException(nameof(launchPreparationService));
         _gameFolderWriteAccess = gameFolderWriteAccess ??
                                  throw new ArgumentNullException(nameof(gameFolderWriteAccess));
-        _connectionProbe = connectionProbe ?? throw new ArgumentNullException(nameof(connectionProbe));
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _packageActivityService = packageActivityService ??
                                   throw new ArgumentNullException(nameof(packageActivityService));
@@ -73,7 +69,7 @@ internal sealed class LauncherGameSessionCoordinator
     /// </summary>
     public LauncherPaths ActivePaths => _runtimeContext.LauncherPaths;
 
-    public bool IsOnline => _runtimeContext.Connected;
+    public bool IsOnline => _catalog.RepositoryModificationNames != null;
 
     public async Task<bool> SwitchGameAsync(
         SupportedGame game,
@@ -156,8 +152,6 @@ internal sealed class LauncherGameSessionCoordinator
 
         LauncherPaths oldPaths = _runtimeContext.RuntimePaths.ActivePaths;
         ColorsInfo oldColors = _runtimeContext.Colors;
-        string? oldRepositoryUrl = _runtimeContext.ModsRepositoryUrl;
-        bool oldConnected = _runtimeContext.Connected;
         LauncherPaths newPaths = _runtimeContext.StoragePaths.CreateGamePaths(game, validation.CanonicalPath);
 
         if (oldPaths.Game == newPaths.Game &&
@@ -206,13 +200,8 @@ internal sealed class LauncherGameSessionCoordinator
                 throw new InvalidOperationException(_stringLocalizer["GameSwitchRecoveryFailed"]);
             }
 
-            _runtimeContext.ApplyActiveGameDefaults();
-            bool connected = await CheckConnectionAsync(cancellationToken);
-            await _catalog.InitDataAsync(
-                CreateRemoteManifestUri(connected, _runtimeContext.ModsRepositoryUrl),
-                newPaths,
-                cancellationToken);
-            _runtimeContext.Connected = connected && _catalog.RepositoryModificationNames != null;
+            _runtimeContext.Colors = LauncherThemePresets.Create(game);
+            await _catalog.InitDataAsync(newPaths, cancellationToken);
             _logger.LogInformation(
                 "Switched the active launcher session from {OldGame} to {NewGame}.",
                 oldPaths.Game,
@@ -223,11 +212,7 @@ internal sealed class LauncherGameSessionCoordinator
         {
             if (switched)
             {
-                RollBackSession(
-                    oldPaths,
-                    oldColors,
-                    oldRepositoryUrl,
-                    oldConnected);
+                RollBackSession(oldPaths, oldColors);
             }
 
             if (exception is OperationCanceledException)
@@ -252,17 +237,11 @@ internal sealed class LauncherGameSessionCoordinator
     /// <remarks>
     ///     The catalog needs no restoring: reading it is the last step that can fail, and it keeps its previous data then.
     /// </remarks>
-    private void RollBackSession(
-        LauncherPaths oldPaths,
-        ColorsInfo oldColors,
-        string? oldRepositoryUrl,
-        bool oldConnected)
+    private void RollBackSession(LauncherPaths oldPaths, ColorsInfo oldColors)
     {
         _runtimeContext.RuntimePaths.SwitchActive(oldPaths);
         // Restoring the theme republishes it at application scope, so every open window rolls back with it.
         _runtimeContext.Colors = oldColors;
-        _runtimeContext.ModsRepositoryUrl = oldRepositoryUrl;
-        _runtimeContext.Connected = oldConnected;
     }
 
     private async Task<bool> TryPersistSelectedGameAsync(
@@ -329,27 +308,6 @@ internal sealed class LauncherGameSessionCoordinator
         return false;
     }
 
-    private async Task<bool> CheckConnectionAsync(CancellationToken cancellationToken)
-    {
-        if (string.IsNullOrWhiteSpace(_runtimeContext.ModsRepositoryUrl))
-        {
-            return false;
-        }
-
-        return await _connectionProbe.CanConnectAsync(
-            new Uri(_runtimeContext.ModsRepositoryUrl, UriKind.Absolute),
-            cancellationToken);
-    }
-
-    private static Uri? CreateRemoteManifestUri(
-        bool connected,
-        string? repositoryUrl)
-    {
-        return connected && !string.IsNullOrWhiteSpace(repositoryUrl)
-                ? new Uri(repositoryUrl, UriKind.Absolute)
-                : null;
-    }
-
     /// <summary>
     ///     Restores the previous preferences, then tells the user why the session did not change.
     /// </summary>
@@ -368,5 +326,4 @@ internal sealed class LauncherGameSessionCoordinator
             owner);
         return false;
     }
-
 }

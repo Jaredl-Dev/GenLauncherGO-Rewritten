@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,15 +21,15 @@ internal interface ILauncherContentCatalog
     LauncherContentVersion? Advertising { get; }
 
     /// <summary>
-    ///     Gets modification names advertised by the remote repository, or <see langword="null" /> when unavailable.
+    ///     Gets modification names advertised by the remote repository, or <see langword="null" /> when the launcher is
+    ///     offline.
     /// </summary>
     IReadOnlyList<string>? RepositoryModificationNames { get; }
 
     /// <summary>
-    ///     Initializes the catalog from local state and, when available, the remote repository.
+    ///     Initializes the catalog of one game from local state and, unless the launcher is offline, its remote repository.
     /// </summary>
     Task InitDataAsync(
-        Uri? remoteManifestUri,
         LauncherPaths paths,
         CancellationToken cancellationToken);
 

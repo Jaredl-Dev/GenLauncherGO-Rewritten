@@ -5,8 +5,8 @@ using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
-using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
+using GenLauncherGO.Shared.Themes;
 
 namespace GenLauncherGO.Features.Startup;
 
@@ -16,7 +16,6 @@ namespace GenLauncherGO.Features.Startup;
 internal sealed class InitWindowViewModel
 {
     private readonly ILauncherContentCatalog _catalog;
-    private readonly IRemoteConnectionProbe _connectionProbe;
     private readonly GameFolderWriteAccess _gameFolderWriteAccess;
 
     private readonly ILaunchPreparationService _launchPreparationService;
@@ -27,10 +26,7 @@ internal sealed class InitWindowViewModel
 
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
-    private bool _startupAborted;
-
     public InitWindowViewModel(
-        IRemoteConnectionProbe connectionProbe,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,
         ILauncherContentCatalog catalog,
@@ -38,7 +34,6 @@ internal sealed class InitWindowViewModel
         ILauncherStringLocalizer stringLocalizer,
         IStartupDialogService startupDialogService)
     {
-        _connectionProbe = connectionProbe ?? throw new ArgumentNullException(nameof(connectionProbe));
         _launchPreparationService = launchPreparationService ??
                                     throw new ArgumentNullException(nameof(launchPreparationService));
         _gameFolderWriteAccess = gameFolderWriteAccess ??
@@ -65,27 +60,24 @@ internal sealed class InitWindowViewModel
     /// <returns>A task that completes when startup has either completed or aborted.</returns>
     public async Task StartAsync()
     {
-        bool connected = await PrepareLauncherAsync();
-        if (_startupAborted)
+        if (await PrepareLauncherAsync())
         {
-            return;
+            StartupCompleted?.Invoke(this, EventArgs.Empty);
         }
-
-        _runtimeContext.Connected = connected;
-        StartupCompleted?.Invoke(this, EventArgs.Empty);
+        else
+        {
+            ShutdownRequested?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     /// <summary>
-    ///     Initializes launcher content, runtime state, and remote connection state.
+    ///     Prepares the game folders and the launcher theme, then loads the content catalog.
     /// </summary>
-    /// <returns><see langword="true" /> when remote services are available.</returns>
+    /// <returns><see langword="false" /> when the user stopped startup.</returns>
     public async Task<bool> PrepareLauncherAsync()
     {
         LauncherPaths paths = _runtimeContext.LauncherPaths;
-        _runtimeContext.ApplyActiveGameDefaults();
-
-        // Nothing before the catalog needs the answer, so the check runs while the folders are prepared.
-        Task<bool> connectionCheck = CheckConnectionAsync();
+        _runtimeContext.Colors = LauncherThemePresets.Create(paths.Game);
 
         await Task.Run(() => LauncherDirectories.PrepareGameDirectories(paths, true));
 
@@ -108,26 +100,16 @@ internal sealed class InitWindowViewModel
 
         _runtimeContext.GameFolderRecovered = true;
 
-        bool connected = await connectionCheck;
-
-        await _catalog.InitDataAsync(
-            CreateRemoteManifestUri(connected),
-            _runtimeContext.LauncherPaths,
-            CancellationToken.None);
+        await _catalog.InitDataAsync(paths, CancellationToken.None);
 
         if (_catalog.RepositoryModificationNames == null)
-        {
-            connected = false;
-        }
-
-        if (!connected)
         {
             await _startupDialogService.ShowMessageAsync(
                 _stringLocalizer["Info"],
                 _stringLocalizer["CannotConnect"]);
         }
 
-        return connected;
+        return true;
     }
 
     /// <summary>
@@ -140,23 +122,11 @@ internal sealed class InitWindowViewModel
         {
             if (!await _startupDialogService.ShowRetryCancelWarningAsync(title, message))
             {
-                _startupAborted = true;
-                ShutdownRequested?.Invoke(this, EventArgs.Empty);
                 return false;
             }
         }
 
         return true;
-    }
-
-    private Uri? CreateRemoteManifestUri(bool connected)
-    {
-        if (!connected || string.IsNullOrWhiteSpace(_runtimeContext.ModsRepositoryUrl))
-        {
-            return null;
-        }
-
-        return new Uri(_runtimeContext.ModsRepositoryUrl, UriKind.Absolute);
     }
 
     /// <summary>
@@ -171,21 +141,5 @@ internal sealed class InitWindowViewModel
                 paths,
                 CancellationToken.None);
         });
-    }
-
-    /// <summary>
-    ///     Checks whether the active remote manifest URL is reachable.
-    /// </summary>
-    /// <returns><see langword="true" /> when the remote URL is reachable.</returns>
-    private async Task<bool> CheckConnectionAsync()
-    {
-        if (string.IsNullOrWhiteSpace(_runtimeContext.ModsRepositoryUrl))
-        {
-            return false;
-        }
-
-        return await _connectionProbe.CanConnectAsync(
-            new Uri(_runtimeContext.ModsRepositoryUrl, UriKind.Absolute),
-            CancellationToken.None);
     }
 }

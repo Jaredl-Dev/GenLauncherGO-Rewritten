@@ -11,15 +11,23 @@ internal static class LauncherApplicationDefaults
 {
     internal const string GeneralsOnlineDiscordUrl = "https://discord.playgenerals.online/";
 
-    internal const string GeneralsRepositoryUrl =
-        "https://raw.githubusercontent.com/p0ls3r/GenLauncherModsData/master/ReposModificationDataGenerals3.yaml";
-
     internal const string UnavailableLauncherVersion = "Failed to retrieve";
 
-    internal const string ZeroHourRepositoryUrl =
+    private const string GeneralsRepositoryUrl =
+        "https://raw.githubusercontent.com/p0ls3r/GenLauncherModsData/master/ReposModificationDataGenerals3.yaml";
+
+    private const string ZeroHourRepositoryUrl =
         "https://raw.githubusercontent.com/p0ls3r/GenLauncherModsData/master/ReposModificationDataZH3.yaml";
 
     private const string LauncherRepositoryUrlMetadataName = "VelopackUpdateRepositoryUrl";
+
+    /// <summary>
+    ///     Returns the address of the remote catalog that lists one game's modifications.
+    /// </summary>
+    internal static Uri GetCatalogUri(SupportedGame game)
+    {
+        return new Uri(PerGame.Select(game, GeneralsRepositoryUrl, ZeroHourRepositoryUrl), UriKind.Absolute);
+    }
 
     /// <summary>
     ///     Returns the launcher's own GitHub repository, which also publishes its application updates.

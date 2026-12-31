@@ -10,7 +10,6 @@ using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
-using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -39,7 +38,6 @@ internal static class TestLauncherGameSessionCoordinator
             new FakeGameInstallationService(),
             launchPreparationService,
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, resolvedRunElevated),
-            Substitute.For<IRemoteConnectionProbe>(),
             catalog ?? new FakeLauncherContentCatalog(),
             packageActivityService,
             launchCoordinator,

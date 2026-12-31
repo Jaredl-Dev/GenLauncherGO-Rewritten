@@ -12,26 +12,22 @@ internal static class TestLauncherRuntimeContext
 
     public static LauncherRuntimeContext Create(
         SupportedGame currentlyManagedGame = SupportedGame.ZeroHour,
-        ColorsInfo? colors = null,
-        bool connected = false)
+        ColorsInfo? colors = null)
     {
         return Create(
             TestLauncherPaths.Create(game: currentlyManagedGame),
             LauncherVersion,
-            colors,
-            connected);
+            colors);
     }
 
     public static LauncherRuntimeContext Create(
         LauncherPaths paths,
         string version = LauncherVersion,
-        ColorsInfo? colors = null,
-        bool connected = false)
+        ColorsInfo? colors = null)
     {
         return new LauncherRuntimeContext(TestLauncherPaths.CreateRuntimePathContext(paths), version)
         {
-            Colors = colors ?? TestLauncherTheme.Create(),
-            Connected = connected
+            Colors = colors ?? TestLauncherTheme.Create()
         };
     }
 }
