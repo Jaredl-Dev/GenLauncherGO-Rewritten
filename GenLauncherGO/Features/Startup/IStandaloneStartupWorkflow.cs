@@ -17,9 +17,10 @@ internal interface IStandaloneStartupWorkflow
     Task<bool> ShowBlockingLauncherLocationAsync(LauncherStoragePaths storagePaths);
 
     /// <summary>
-    ///     Repairs or creates standalone configuration and returns the selected validated installation.
+    ///     Repairs or creates standalone configuration and returns the selected validated installation, or
+    ///     <see langword="null" /> when startup must stop.
     /// </summary>
-    Task<StandaloneStartupResult> RunAsync(
+    Task<LauncherPaths?> RunAsync(
         LauncherStoragePaths storagePaths,
         PreferencesService preferencesService);
 }

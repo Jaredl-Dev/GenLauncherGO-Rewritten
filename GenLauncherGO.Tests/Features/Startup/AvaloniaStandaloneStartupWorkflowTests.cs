@@ -37,10 +37,10 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
         });
         AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow();
 
-        StandaloneStartupResult result = await workflow.RunAsync(storagePaths, preferencesService);
+        LauncherPaths? result = await workflow.RunAsync(storagePaths, preferencesService);
 
-        result.CanStart.Should().BeTrue();
-        result.Game.Should().Be(availableGame);
+        result.Should().NotBeNull();
+        result!.Game.Should().Be(availableGame);
         result.GameDirectory.Should().Be(PhysicalDirectoryPath.ResolveExisting(gameDirectory));
         TestPreferencesService.Load(directory).Current.LastSelectedGame.Should().Be(availableGame);
     }
@@ -71,11 +71,11 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
                 Dispatcher.UIThread.Post(window.Close);
             });
 
-            StandaloneStartupResult result = await workflow.RunAsync(
+            LauncherPaths? result = await workflow.RunAsync(
                 new LauncherStoragePaths(directory.CreateDirectory("Launcher")),
                 preferencesService);
 
-            result.CanStart.Should().BeFalse();
+            result.Should().BeNull();
             setup.Should().NotBeNull();
             setup!.ContinueCommand.CanExecute(null).Should().BeFalse();
             preferencesService.Current.Should().BeSameAs(savedPreferences);
@@ -99,9 +99,9 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
         var startupDialogService = new RecordingStartupDialogService();
         AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(startupDialogService);
 
-        StandaloneStartupResult result = await workflow.RunAsync(storagePaths, preferencesService);
+        LauncherPaths? result = await workflow.RunAsync(storagePaths, preferencesService);
 
-        result.CanStart.Should().BeFalse();
+        result.Should().BeNull();
         preferencesService.Current.LastSelectedGame.Should().Be(SupportedGame.ZeroHour);
         startupDialogService.TitledMessages.Should().ContainSingle();
     }

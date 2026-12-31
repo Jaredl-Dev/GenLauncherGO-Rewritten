@@ -187,15 +187,15 @@ internal sealed class LauncherApplicationHost : IDisposable
 
                 preferencesService.PersistLoadedPreferences();
 
-                StandaloneStartupResult startup = await startupWorkflow.RunAsync(
-                    storagePaths,
-                    preferencesService);
-                if (!startup.CanStart || string.IsNullOrWhiteSpace(startup.GameDirectory))
+                LauncherPaths? activePaths = await startupWorkflow.RunAsync(storagePaths, preferencesService);
+                if (activePaths == null)
                 {
                     return false;
                 }
 
-                InitializeRuntimeContext(storagePaths, startup);
+                _runtimeContext = new LauncherRuntimeContext(
+                    new LauncherRuntimePathContext(storagePaths, activePaths),
+                    GetCurrentLauncherVersion());
                 InitializeServices(preferencesService.Current.Shared.EnableDiagnosticLogging);
 
                 InitWindow initWindow = GetRequiredService<InitWindow>();
@@ -244,18 +244,6 @@ internal sealed class LauncherApplicationHost : IDisposable
         }
 
         return services.BuildServiceProvider();
-    }
-
-    private void InitializeRuntimeContext(
-        LauncherStoragePaths storagePaths,
-        StandaloneStartupResult startup)
-    {
-        LauncherPaths activePaths = storagePaths.CreateGamePaths(
-            startup.Game,
-            startup.GameDirectory ??
-            throw new InvalidOperationException("A validated game installation was not selected."));
-        LauncherRuntimePathContext runtimePaths = new(storagePaths, activePaths);
-        _runtimeContext = new LauncherRuntimeContext(runtimePaths, GetCurrentLauncherVersion());
     }
 
     private void InitializeServices(bool enableDiagnosticLogging)

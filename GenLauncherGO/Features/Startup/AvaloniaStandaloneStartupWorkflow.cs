@@ -52,7 +52,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
     }
 
     /// <inheritdoc />
-    public async Task<StandaloneStartupResult> RunAsync(
+    public async Task<LauncherPaths?> RunAsync(
         LauncherStoragePaths storagePaths,
         PreferencesService preferencesService)
     {
@@ -65,7 +65,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
             {
                 if (!await ShowSetupAsync(storagePaths, preferencesService))
                 {
-                    return StandaloneStartupResult.Canceled;
+                    return null;
                 }
 
                 continue;
@@ -82,7 +82,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
                 await ShowWindowAsync(selectionWindow);
                 if (!selectionWindow.Accepted)
                 {
-                    return StandaloneStartupResult.Canceled;
+                    return null;
                 }
 
                 selectedGame = preferencesService.Current.LastSelectedGame;
@@ -107,11 +107,11 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
                     var failure =
                         LauncherInfoDialogRequest.CreateSettingsSaveFailure(_stringLocalizer);
                     await _startupDialogService.ShowMessageAsync(failure.MainMessage, failure.DetailMessage);
-                    return StandaloneStartupResult.Canceled;
+                    return null;
                 }
             }
 
-            return StandaloneStartupResult.Ready(activeGame, activePath);
+            return storagePaths.CreateGamePaths(activeGame, activePath);
         }
     }
 

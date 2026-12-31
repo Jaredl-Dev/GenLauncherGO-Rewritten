@@ -261,11 +261,6 @@ public sealed class LauncherApplicationHostTests
 
         public Exception? DispatcherException { get; init; }
 
-        /// <summary>
-        ///     The outcome standalone setup reports, defaulting to the user cancelling it.
-        /// </summary>
-        public StandaloneStartupResult Result { get; init; } = StandaloneStartupResult.Canceled;
-
         public int LocationChecks { get; private set; }
 
         public int RunCount { get; private set; }
@@ -278,7 +273,7 @@ public sealed class LauncherApplicationHostTests
             return Task.FromResult(LauncherLocationBlocked);
         }
 
-        public async Task<StandaloneStartupResult> RunAsync(
+        public async Task<LauncherPaths?> RunAsync(
             LauncherStoragePaths storagePaths,
             PreferencesService preferencesService)
         {
@@ -291,7 +286,7 @@ public sealed class LauncherApplicationHostTests
                 await Dispatcher.UIThread.InvokeAsync(() => { });
             }
 
-            return Result;
+            return null;
         }
     }
 }
