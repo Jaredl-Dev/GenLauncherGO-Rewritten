@@ -151,7 +151,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         }
 
         GetRequiredService<LauncherShutdownCoordinator>().Shutdown(
-            GetRequiredService<LauncherRestartCoordinator>().RestartKind,
+            GetRequiredService<LauncherCloseCoordinator>().RestartKind,
             ReleaseSingleInstance);
     }
 
@@ -361,11 +361,10 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<LauncherPackageActivityAdmissionService>();
         services.AddSingleton<LauncherModificationDownloadCoordinator>();
         services.AddSingleton<LauncherContentActionCoordinator>();
-        services.AddSingleton<LauncherCloseGuard>();
+        services.AddSingleton<LauncherCloseCoordinator>();
         services.AddSingleton<LauncherWindowWorkflowCoordinator>();
         services.AddSingleton<LauncherApplicationUpdateCoordinator>();
         services.AddSingleton<LauncherModsFolderChangeCoordinator>();
-        services.AddTransient<LauncherDragDropController>();
         services.AddTransient<MainWindowViewModel>();
 
         services.AddSingleton<ILauncherDialogService, AvaloniaLauncherDialogService>();
@@ -386,7 +385,6 @@ internal sealed class LauncherApplicationHost : IDisposable
             () => serviceProvider.GetRequiredService<MainWindow>());
         services.AddSingleton<IUiExceptionBoundary, AvaloniaUiExceptionBoundary>();
         services.AddSingleton<IStartupDialogService, AvaloniaStartupDialogService>();
-        services.AddSingleton<LauncherRestartCoordinator>();
         services.AddSingleton<LauncherShutdownCoordinator>();
         services.AddTransient<InitWindowViewModel>();
         services.AddTransient<InitWindow>();

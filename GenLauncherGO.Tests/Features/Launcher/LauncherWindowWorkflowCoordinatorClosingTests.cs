@@ -16,7 +16,7 @@ namespace GenLauncherGO.Tests.Features.Launcher;
 public sealed partial class LauncherWindowWorkflowCoordinatorTests
 {
     [Fact]
-    public void ConfirmCloseDuringActiveOperationsWhenPackageActivity_IsActiveUsesWarningConfirmation()
+    public void CanCloseAsync_WhilePackageActivityIsActive_AsksForConfirmation()
     {
         StaTestRunner.Run(async () =>
         {
@@ -27,14 +27,14 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 .Should()
                 .BeTrue();
             ILauncherDialogService dialogService = StubLauncherDialogService.AnsweringWarningConfirmations(false);
-            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
+            LauncherCloseCoordinator coordinator = TestLauncherCloseCoordinator.Create(
                 packageActivityService,
                 dialogService);
             var owner = new Window();
 
             try
             {
-                bool canClose = await coordinator.ConfirmCloseDuringActiveOperationsAsync(owner);
+                bool canClose = await coordinator.CanCloseAsync(owner, LauncherCloseReason.Exit);
 
                 canClose.Should().BeFalse();
                 await dialogService.Received(1).ShowWarningConfirmationAsync(
@@ -71,7 +71,11 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 preferencesService: preferencesService);
             WorkflowFixture fixture = new(catalog, packageActivityService, preferencesService);
             var boundary = new ControlledUiExceptionBoundary();
-            MainWindow window = CreateMainWindow(fixture.ViewModel, coordinator, boundary);
+            MainWindow window = CreateMainWindow(
+                fixture.ViewModel,
+                coordinator,
+                TestLauncherCloseCoordinator.Create(packageActivityService, dialogService),
+                boundary);
             var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             window.Closed += (_, _) => closed.TrySetResult();
 
@@ -133,6 +137,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             MainWindow window = CreateMainWindow(
                 fixture.ViewModel,
                 coordinator,
+                TestLauncherCloseCoordinator.Create(packageActivityService, dialogService),
                 boundary,
                 contentActionCoordinator);
             var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -208,7 +213,11 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 preferencesService: preferencesService);
             WorkflowFixture fixture = new(catalog, packageActivityService, preferencesService);
             var boundary = new ControlledUiExceptionBoundary();
-            MainWindow window = CreateMainWindow(fixture.ViewModel, coordinator, boundary);
+            MainWindow window = CreateMainWindow(
+                fixture.ViewModel,
+                coordinator,
+                TestLauncherCloseCoordinator.Create(packageActivityService),
+                boundary);
             var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             window.Closed += (_, _) => closed.TrySetResult();
 
@@ -288,7 +297,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     }
 
     [Fact]
-    public void ConfirmCloseDuringActiveOperations_WhileTheGameRuns_RefusesToClose()
+    public void CanCloseAsync_WhileTheGameRuns_RefusesToClose()
     {
         StaTestRunner.Run(async () =>
         {
@@ -299,10 +308,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 packageActivityService,
                 processLauncher: game.Launcher,
                 dialogService: dialogService);
-            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
+            LauncherCloseCoordinator coordinator = TestLauncherCloseCoordinator.Create(
                 packageActivityService,
                 dialogService,
-                launchCoordinator: launchCoordinator);
+                launchCoordinator);
             var owner = new Window();
             game.Start(launchCoordinator, owner);
 
@@ -310,7 +319,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             {
                 await game.WaitUntilRunningAsync();
 
-                bool canClose = await coordinator.ConfirmCloseDuringActiveOperationsAsync(owner);
+                bool canClose = await coordinator.CanCloseAsync(owner, LauncherCloseReason.Exit);
 
                 canClose.Should().BeFalse();
             }

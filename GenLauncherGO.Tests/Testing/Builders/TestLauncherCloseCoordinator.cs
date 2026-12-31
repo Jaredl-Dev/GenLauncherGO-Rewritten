@@ -6,21 +6,21 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Testing.Builders;
 
-internal static class TestLauncherCloseGuard
+internal static class TestLauncherCloseCoordinator
 {
-    public static LauncherCloseGuard Create(
+    public static LauncherCloseCoordinator Create(
         LauncherPackageActivityService packageActivityService,
         ILauncherDialogService? dialogService = null,
         LauncherLaunchCoordinator? launchCoordinator = null)
     {
         ILauncherDialogService resolvedDialogService = dialogService ?? Substitute.For<ILauncherDialogService>();
-        return new LauncherCloseGuard(
+        return new LauncherCloseCoordinator(
             launchCoordinator ?? TestLauncherLaunchCoordinator.Create(
                 packageActivityService,
                 dialogService: resolvedDialogService),
             packageActivityService,
             resolvedDialogService,
             new FakeStringLocalizer(),
-            NullLogger<LauncherCloseGuard>.Instance);
+            NullLogger<LauncherCloseCoordinator>.Instance);
     }
 }

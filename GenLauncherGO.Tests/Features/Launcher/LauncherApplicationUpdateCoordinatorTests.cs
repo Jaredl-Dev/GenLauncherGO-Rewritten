@@ -24,7 +24,7 @@ public sealed class LauncherApplicationUpdateCoordinatorTests
                     Arg.Any<Window?>())
                 .Returns(true);
             LauncherApplicationUpdateCoordinator coordinator = TestLauncherApplicationUpdateCoordinator.Create(
-                out LauncherRestartCoordinator restartCoordinator,
+                out LauncherCloseCoordinator closeCoordinator,
                 packageActivityService,
                 dialogService);
             Window owner = new();
@@ -34,7 +34,7 @@ public sealed class LauncherApplicationUpdateCoordinatorTests
             owner.Show();
             await coordinator.StartAsync(owner, CancellationToken.None);
 
-            restartCoordinator.RestartKind.Should().Be(LauncherRestartKind.ApplicationUpdate);
+            closeCoordinator.RestartKind.Should().Be(LauncherRestartKind.ApplicationUpdate);
             closeRequested.Should().BeTrue();
         });
     }
@@ -52,7 +52,7 @@ public sealed class LauncherApplicationUpdateCoordinatorTests
                     Arg.Any<Window?>())
                 .Returns(false);
             LauncherApplicationUpdateCoordinator coordinator = TestLauncherApplicationUpdateCoordinator.Create(
-                out LauncherRestartCoordinator restartCoordinator,
+                out LauncherCloseCoordinator closeCoordinator,
                 packageActivityService,
                 dialogService);
             Window owner = new();
@@ -63,7 +63,7 @@ public sealed class LauncherApplicationUpdateCoordinatorTests
                 await coordinator.StartAsync(owner, CancellationToken.None);
                 await coordinator.HandleLauncherActivatedAsync(owner);
 
-                restartCoordinator.RestartKind.Should().Be(LauncherRestartKind.None);
+                closeCoordinator.RestartKind.Should().Be(LauncherRestartKind.None);
                 await dialogService.Received(1).ShowInfoActionAsync(
                     Arg.Is<LauncherInfoDialogRequest>(request =>
                         request.DetailMessage.Contains("1.2.0", System.StringComparison.Ordinal) &&

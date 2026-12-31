@@ -25,7 +25,8 @@ internal partial class MainWindow : Window
 {
     private readonly HashSet<Task<UiOperationOutcome>> _activeWindowOperations = [];
     private readonly LauncherWindowListController _contentController = null!;
-    private readonly LauncherDragDropController _dragDropController = null!;
+    private readonly LauncherCloseCoordinator _closeCoordinator = null!;
+    private readonly LauncherDragDropController _dragDropController = new();
     private readonly IUiExceptionBoundary _exceptionBoundary = null!;
     private readonly LauncherContentActionCoordinator _contentActionCoordinator = null!;
     private readonly LauncherApplicationUpdateCoordinator _applicationUpdateCoordinator = null!;
@@ -45,17 +46,16 @@ internal partial class MainWindow : Window
 
     public MainWindow(
         MainWindowViewModel viewModel,
-        LauncherDragDropController dragDropController,
         LauncherRuntimeContext runtimeContext,
         LauncherWindowWorkflowCoordinator workflowCoordinator,
         LauncherContentActionCoordinator contentActionCoordinator,
         LauncherApplicationUpdateCoordinator applicationUpdateCoordinator,
         LauncherModsFolderChangeCoordinator modsFolderChangeCoordinator,
+        LauncherCloseCoordinator closeCoordinator,
         IUiExceptionBoundary exceptionBoundary)
         : this()
     {
         _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _dragDropController = dragDropController ?? throw new ArgumentNullException(nameof(dragDropController));
         ArgumentNullException.ThrowIfNull(runtimeContext);
         _workflowCoordinator = workflowCoordinator ?? throw new ArgumentNullException(nameof(workflowCoordinator));
         _contentActionCoordinator = contentActionCoordinator ??
@@ -64,6 +64,7 @@ internal partial class MainWindow : Window
                                         throw new ArgumentNullException(nameof(applicationUpdateCoordinator));
         _modsFolderChangeCoordinator = modsFolderChangeCoordinator ??
                                        throw new ArgumentNullException(nameof(modsFolderChangeCoordinator));
+        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
         _exceptionBoundary = exceptionBoundary ?? throw new ArgumentNullException(nameof(exceptionBoundary));
 
         DataContext = _viewModel;
@@ -248,7 +249,7 @@ internal partial class MainWindow : Window
 
     private void CancelContentPointerGesture()
     {
-        _dragDropController?.CancelPointerGesture();
+        _dragDropController.CancelPointerGesture();
         HideDragPreview();
     }
 
@@ -326,7 +327,7 @@ internal partial class MainWindow : Window
             return;
         }
 
-        if (!await _workflowCoordinator.ConfirmCloseDuringActiveOperationsAsync(this))
+        if (!await _closeCoordinator.CanCloseAsync(this, LauncherCloseReason.Exit))
         {
             return;
         }
@@ -344,7 +345,7 @@ internal partial class MainWindow : Window
                 _windowLifetime.Cancel();
                 try
                 {
-                    await _workflowCoordinator.PrepareForCloseAsync();
+                    await _closeCoordinator.PrepareForCloseAsync();
                 }
                 finally
                 {
@@ -358,7 +359,7 @@ internal partial class MainWindow : Window
 
         if (outcome != UiOperationOutcome.Succeeded)
         {
-            _workflowCoordinator.CancelRestartAfterFailedClose();
+            _closeCoordinator.CancelRestart();
             _windowLifetime.Dispose();
             _windowLifetime = new CancellationTokenSource();
             _closePreparationInProgress = false;

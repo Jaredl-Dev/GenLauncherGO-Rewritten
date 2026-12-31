@@ -27,18 +27,19 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     private static MainWindow CreateMainWindow(
         MainWindowViewModel viewModel,
         LauncherWindowWorkflowCoordinator coordinator,
+        LauncherCloseCoordinator closeCoordinator,
         IUiExceptionBoundary exceptionBoundary,
         LauncherContentActionCoordinator? contentActionCoordinator = null,
         LauncherModsFolderChangeCoordinator? modsFolderChangeCoordinator = null)
     {
         return new MainWindow(
             viewModel,
-            new LauncherDragDropController(),
             TestLauncherRuntimeContext.Create(),
             coordinator,
             contentActionCoordinator ?? CreateContentActionCoordinator(),
             TestLauncherApplicationUpdateCoordinator.Create(out _, downloadedVersion: null),
             modsFolderChangeCoordinator ?? CreateModsFolderChangeCoordinator(),
+            closeCoordinator,
             exceptionBoundary);
     }
 
@@ -53,7 +54,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             catalog ?? CreateCatalog(),
             new FileSystemLocalLauncherContentService(NullLogger<FileSystemLocalLauncherContentService>.Instance),
             TestLauncherPaths.CreateRuntimePathContext(paths ?? TestLauncherPaths.Create()),
-            TestLauncherCloseGuard.Create(resolvedPackageActivityService),
+            TestLauncherCloseCoordinator.Create(resolvedPackageActivityService),
             resolvedPackageActivityService,
             new FakeStringLocalizer(),
             NullLogger<LauncherModsFolderChangeCoordinator>.Instance);
@@ -119,13 +120,6 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                                                                   stringLocalizer,
                                                                   processLauncher: gameProcessLauncher,
                                                                   dialogService: resolvedDialogService);
-        LauncherCloseGuard closeGuard = TestLauncherCloseGuard.Create(
-            resolvedPackageActivityService,
-            resolvedDialogService,
-            resolvedLaunchCoordinator);
-        LauncherRestartCoordinator restartCoordinator = new(
-            closeGuard,
-            NullLogger<LauncherRestartCoordinator>.Instance);
         LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create();
         ILaunchPreparationService launchPreparation = Substitute.For<ILaunchPreparationService>();
         launchPreparation.Prepare(Arg.Any<LaunchPreparationRequest>(), Arg.Any<CancellationToken>())
@@ -145,14 +139,15 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 resolvedDialogService,
                 stringLocalizer,
                 resolvedCatalog),
-            resolvedPackageActivityService,
             Substitute.For<ILauncherShellService>(),
             resolvedPreferencesService,
             stringLocalizer,
             launcherSettingsWindowFactory ?? (() => null!),
             resolvedDialogService,
-            closeGuard,
-            restartCoordinator);
+            TestLauncherCloseCoordinator.Create(
+                resolvedPackageActivityService,
+                resolvedDialogService,
+                resolvedLaunchCoordinator));
     }
 
     private static LauncherContentActionCoordinator CreateContentActionCoordinator(

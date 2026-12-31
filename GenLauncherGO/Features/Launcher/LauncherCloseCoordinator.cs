@@ -12,25 +12,26 @@ using Microsoft.Extensions.Logging;
 namespace GenLauncherGO.Features.Launcher;
 
 /// <summary>
-///     Applies one active-operation safety policy to launcher exit and restart requests.
+///     Owns how the launcher closes: whether active operations permit it, the restart it leads to, and the package
+///     work it stops first.
 /// </summary>
-internal sealed class LauncherCloseGuard
+internal sealed class LauncherCloseCoordinator
 {
     private readonly ILauncherDialogService _dialogService;
     private readonly LauncherLaunchCoordinator _launchCoordinator;
 
-    private readonly ILogger<LauncherCloseGuard> _logger;
+    private readonly ILogger<LauncherCloseCoordinator> _logger;
 
     private readonly LauncherPackageActivityService _packageActivityService;
 
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
-    public LauncherCloseGuard(
+    public LauncherCloseCoordinator(
         LauncherLaunchCoordinator launchCoordinator,
         LauncherPackageActivityService packageActivityService,
         ILauncherDialogService dialogService,
         ILauncherStringLocalizer stringLocalizer,
-        ILogger<LauncherCloseGuard> logger)
+        ILogger<LauncherCloseCoordinator> logger)
     {
         _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
         _packageActivityService = packageActivityService ??
@@ -46,6 +47,11 @@ internal sealed class LauncherCloseGuard
     ///     Raised when launch or package activity changes and close safety should be reconsidered.
     /// </summary>
     public event EventHandler? ActiveOperationsChanged;
+
+    /// <summary>
+    ///     Gets the replacement path requested for application shutdown.
+    /// </summary>
+    public LauncherRestartKind RestartKind { get; private set; }
 
     /// <summary>
     ///     Determines whether all active operations permit the requested close behavior.
@@ -73,6 +79,71 @@ internal sealed class LauncherCloseGuard
         _launchCoordinator.IsLaunchInProgress ||
         _launchCoordinator.HasActiveProcess ||
         (_packageActivityService.IsActive && !_packageActivityService.IsDownloadPaused);
+
+    /// <summary>
+    ///     Records an application restart when active operations permit it, then closes the main window so shutdown can
+    ///     start the replacement.
+    /// </summary>
+    /// <param name="owner">The main window, which also owns any blocking safety message.</param>
+    /// <param name="restartKind">The replacement path shutdown should start.</param>
+    /// <returns><see langword="true" /> when the restart was accepted and the window asked to close.</returns>
+    public async Task<bool> TryRestartAsync(
+        Window owner,
+        LauncherRestartKind restartKind = LauncherRestartKind.Normal)
+    {
+        ArgumentNullException.ThrowIfNull(owner);
+        if (restartKind == LauncherRestartKind.None)
+        {
+            throw new ArgumentOutOfRangeException(nameof(restartKind));
+        }
+
+        if (!await CanCloseAsync(owner, LauncherCloseReason.Restart))
+        {
+            return false;
+        }
+
+        RestartKind = restartKind;
+        _logger.LogInformation("Closing the main window to restart the launcher with kind {RestartKind}.", restartKind);
+        owner.Close();
+        return true;
+    }
+
+    /// <summary>
+    ///     Drops an accepted restart whose window stayed open, so a later ordinary exit does not restart.
+    /// </summary>
+    public void CancelRestart()
+    {
+        if (RestartKind == LauncherRestartKind.None)
+        {
+            return;
+        }
+
+        _logger.LogInformation("The launcher stayed open, so the {RestartKind} restart was canceled.", RestartKind);
+        RestartKind = LauncherRestartKind.None;
+    }
+
+    /// <summary>
+    ///     Suspends any in-flight download and waits for lifecycle-owned cleanup before the host may be disposed.
+    /// </summary>
+    /// <remarks>
+    ///     Closing never discards a download. The transfer stops and its partial content stays on disk so the next
+    ///     session can resume it; only an explicit cancel throws that content away.
+    /// </remarks>
+    public async Task PrepareForCloseAsync()
+    {
+        Task packageIdle = _packageActivityService.WaitForIdleAsync();
+        Task<PackageDownloadResult>? activeDownload = _packageActivityService.ActiveDownloadTask;
+        if (activeDownload != null)
+        {
+            _packageActivityService.RequestActiveDownloadSuspension();
+            PackageDownloadResult result = await activeDownload;
+            _logger.LogInformation(
+                "Close-time package suspension reached terminal status {DownloadStatus}.",
+                result.Status);
+        }
+
+        await packageIdle;
+    }
 
     private void LaunchCoordinator_PropertyChanged(object? sender, PropertyChangedEventArgs eventArgs)
     {

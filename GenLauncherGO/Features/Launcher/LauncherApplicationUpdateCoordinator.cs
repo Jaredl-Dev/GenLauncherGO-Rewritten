@@ -18,11 +18,10 @@ namespace GenLauncherGO.Features.Launcher;
 internal sealed class LauncherApplicationUpdateCoordinator
 {
     private readonly ILauncherApplicationUpdateService _applicationUpdateService;
-    private readonly LauncherCloseGuard _closeGuard;
+    private readonly LauncherCloseCoordinator _closeCoordinator;
     private readonly ILauncherDialogService _dialogService;
     private readonly Func<Window, bool> _isLauncherActive;
     private readonly ILogger<LauncherApplicationUpdateCoordinator> _logger;
-    private readonly LauncherRestartCoordinator _restartCoordinator;
     private readonly ILauncherStringLocalizer _stringLocalizer;
     private string? _downloadedVersion;
     private Window? _owner;
@@ -32,15 +31,13 @@ internal sealed class LauncherApplicationUpdateCoordinator
     public LauncherApplicationUpdateCoordinator(
         ILauncherApplicationUpdateService applicationUpdateService,
         ILauncherDialogService dialogService,
-        LauncherCloseGuard closeGuard,
-        LauncherRestartCoordinator restartCoordinator,
+        LauncherCloseCoordinator closeCoordinator,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherApplicationUpdateCoordinator> logger)
         : this(
             applicationUpdateService,
             dialogService,
-            closeGuard,
-            restartCoordinator,
+            closeCoordinator,
             stringLocalizer,
             logger,
             static owner => owner.IsActive)
@@ -50,8 +47,7 @@ internal sealed class LauncherApplicationUpdateCoordinator
     internal LauncherApplicationUpdateCoordinator(
         ILauncherApplicationUpdateService applicationUpdateService,
         ILauncherDialogService dialogService,
-        LauncherCloseGuard closeGuard,
-        LauncherRestartCoordinator restartCoordinator,
+        LauncherCloseCoordinator closeCoordinator,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherApplicationUpdateCoordinator> logger,
         Func<Window, bool> isLauncherActive)
@@ -59,12 +55,11 @@ internal sealed class LauncherApplicationUpdateCoordinator
         _applicationUpdateService = applicationUpdateService ??
                                     throw new ArgumentNullException(nameof(applicationUpdateService));
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _closeGuard = closeGuard ?? throw new ArgumentNullException(nameof(closeGuard));
-        _restartCoordinator = restartCoordinator ?? throw new ArgumentNullException(nameof(restartCoordinator));
+        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _isLauncherActive = isLauncherActive ?? throw new ArgumentNullException(nameof(isLauncherActive));
-        _closeGuard.ActiveOperationsChanged += CloseGuard_ActiveOperationsChanged;
+        _closeCoordinator.ActiveOperationsChanged += CloseCoordinator_ActiveOperationsChanged;
     }
 
     /// <summary>
@@ -97,9 +92,9 @@ internal sealed class LauncherApplicationUpdateCoordinator
         return TryShowPromptIfReadyAsync(owner);
     }
 
-    private void CloseGuard_ActiveOperationsChanged(object? sender, EventArgs eventArgs)
+    private void CloseCoordinator_ActiveOperationsChanged(object? sender, EventArgs eventArgs)
     {
-        if (_closeGuard.HasActiveOperations || _owner is not { } owner)
+        if (_closeCoordinator.HasActiveOperations || _owner is not { } owner)
         {
             return;
         }
@@ -132,7 +127,7 @@ internal sealed class LauncherApplicationUpdateCoordinator
         string? downloadedVersion = _downloadedVersion;
         if (downloadedVersion == null ||
             _promptInProgress ||
-            _closeGuard.HasActiveOperations ||
+            _closeCoordinator.HasActiveOperations ||
             !_isLauncherActive(owner))
         {
             return;
@@ -162,7 +157,7 @@ internal sealed class LauncherApplicationUpdateCoordinator
                 return;
             }
 
-            if (await _restartCoordinator.TryRestartAsync(
+            if (await _closeCoordinator.TryRestartAsync(
                     owner,
                     LauncherRestartKind.ApplicationUpdate))
             {

@@ -202,9 +202,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
-            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
-                packageActivityService,
-                catalog: catalog);
+            LauncherCloseCoordinator closeCoordinator = TestLauncherCloseCoordinator.Create(packageActivityService);
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
                 packageActivityService,
                 catalog: catalog,
@@ -215,7 +213,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
 
             Task download = UpdateModificationAsync(contentActionCoordinator, fixture, viewModel);
             await downloadService.Started.Task.WaitAsync(TestTimeouts.Wait);
-            Task closePreparation = coordinator.PrepareForCloseAsync();
+            Task closePreparation = closeCoordinator.PrepareForCloseAsync();
             await downloadService.CancellationObserved.Task.WaitAsync(TestTimeouts.Wait);
 
             closePreparation.IsCompleted.Should().BeFalse();
@@ -243,10 +241,9 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
-            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
+            LauncherCloseCoordinator closeCoordinator = TestLauncherCloseCoordinator.Create(
                 packageActivityService,
-                dialogService,
-                catalog: catalog);
+                dialogService);
             LauncherContentActionCoordinator contentActionCoordinator = CreateContentActionCoordinator(
                 packageActivityService,
                 dialogService,
@@ -259,7 +256,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             Task download = UpdateModificationAsync(contentActionCoordinator, fixture, viewModel);
             await downloadService.Started.Task.WaitAsync(TestTimeouts.Wait);
             Task buttonCancellation = DeleteModificationAsync(contentActionCoordinator, fixture, viewModel);
-            Task closePreparation = coordinator.PrepareForCloseAsync();
+            Task closePreparation = closeCoordinator.PrepareForCloseAsync();
             await downloadService.CancellationObserved.Task.WaitAsync(TestTimeouts.Wait);
 
             buttonCancellation.IsCompleted.Should().BeFalse();
@@ -513,6 +510,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             MainWindow window = CreateMainWindow(
                 fixture.ViewModel,
                 CreateCoordinator(packageActivityService, catalog: catalog),
+                TestLauncherCloseCoordinator.Create(packageActivityService),
                 new ControlledUiExceptionBoundary(),
                 contentActionCoordinator,
                 CreateModsFolderChangeCoordinator(catalog, packageActivityService, paths));

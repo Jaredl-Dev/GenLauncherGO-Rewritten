@@ -12,7 +12,7 @@ namespace GenLauncherGO.Tests.Testing.Builders;
 internal static class TestLauncherApplicationUpdateCoordinator
 {
     public static LauncherApplicationUpdateCoordinator Create(
-        out LauncherRestartCoordinator restartCoordinator,
+        out LauncherCloseCoordinator closeCoordinator,
         LauncherPackageActivityService? packageActivityService = null,
         ILauncherDialogService? dialogService = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
@@ -24,13 +24,10 @@ internal static class TestLauncherApplicationUpdateCoordinator
         ILauncherDialogService resolvedDialogService =
             dialogService ?? Substitute.For<ILauncherDialogService>();
         FakeStringLocalizer stringLocalizer = new();
-        LauncherCloseGuard closeGuard = TestLauncherCloseGuard.Create(
+        closeCoordinator = TestLauncherCloseCoordinator.Create(
             resolvedPackageActivityService,
             resolvedDialogService,
             launchCoordinator);
-        restartCoordinator = new LauncherRestartCoordinator(
-            closeGuard,
-            NullLogger<LauncherRestartCoordinator>.Instance);
         ILauncherApplicationUpdateService resolvedUpdateService =
             updateService ?? Substitute.For<ILauncherApplicationUpdateService>();
         if (updateService == null)
@@ -42,8 +39,7 @@ internal static class TestLauncherApplicationUpdateCoordinator
         return new LauncherApplicationUpdateCoordinator(
             resolvedUpdateService,
             resolvedDialogService,
-            closeGuard,
-            restartCoordinator,
+            closeCoordinator,
             stringLocalizer,
             NullLogger<LauncherApplicationUpdateCoordinator>.Instance,
             _ => true);

@@ -31,7 +31,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
     private static readonly TimeSpan _settleDelay = TimeSpan.FromSeconds(2);
 
     private readonly ILauncherContentCatalog _catalog;
-    private readonly LauncherCloseGuard _closeGuard;
+    private readonly LauncherCloseCoordinator _closeCoordinator;
     private readonly FileSystemLocalLauncherContentService _localContentService;
     private readonly ILogger<LauncherModsFolderChangeCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
@@ -57,7 +57,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
         ILauncherContentCatalog catalog,
         FileSystemLocalLauncherContentService localContentService,
         LauncherRuntimePathContext runtimePaths,
-        LauncherCloseGuard closeGuard,
+        LauncherCloseCoordinator closeCoordinator,
         LauncherPackageActivityService packageActivityService,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherModsFolderChangeCoordinator> logger)
@@ -65,12 +65,12 @@ internal sealed class LauncherModsFolderChangeCoordinator
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _localContentService = localContentService ?? throw new ArgumentNullException(nameof(localContentService));
         _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
-        _closeGuard = closeGuard ?? throw new ArgumentNullException(nameof(closeGuard));
+        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
         _packageActivityService = packageActivityService ??
                                   throw new ArgumentNullException(nameof(packageActivityService));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _closeGuard.ActiveOperationsChanged += CloseGuard_ActiveOperationsChanged;
+        _closeCoordinator.ActiveOperationsChanged += CloseCoordinator_ActiveOperationsChanged;
     }
 
     /// <summary>
@@ -101,7 +101,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
         return CheckIfPendingAsync(context);
     }
 
-    private void CloseGuard_ActiveOperationsChanged(object? sender, EventArgs eventArgs)
+    private void CloseCoordinator_ActiveOperationsChanged(object? sender, EventArgs eventArgs)
     {
         if (Dispatcher.UIThread.CheckAccess())
         {
@@ -114,7 +114,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
 
     private void HandleActiveOperationsChanged()
     {
-        if (_closeGuard.HasRunningOperations)
+        if (_closeCoordinator.HasRunningOperations)
         {
             _checkCancellation?.Cancel();
             return;
@@ -143,7 +143,7 @@ internal sealed class LauncherModsFolderChangeCoordinator
         return !_windowLifetime.IsCancellationRequested &&
                owner.IsActive &&
                owner.OwnedWindows.Count == 0 &&
-               !_closeGuard.HasRunningOperations;
+               !_closeCoordinator.HasRunningOperations;
     }
 
     /// <summary>

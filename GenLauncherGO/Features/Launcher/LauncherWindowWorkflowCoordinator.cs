@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Settings.Views;
@@ -28,7 +27,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
 {
     private const string GenPatcherDownloadPageUrl = "https://legi.cc/genpatcher/";
 
-    private readonly LauncherCloseGuard _closeGuard;
+    private readonly LauncherCloseCoordinator _closeCoordinator;
 
     private readonly ILauncherDialogService _dialogService;
 
@@ -46,10 +45,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
 
     private readonly ILogger<LauncherWindowWorkflowCoordinator> _logger;
 
-    private readonly LauncherPackageActivityService _packageActivityService;
-
-    private readonly LauncherRestartCoordinator _restartCoordinator;
-
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     private bool _retailRecommendationInProgress;
@@ -60,14 +55,12 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherLaunchCoordinator launchCoordinator,
         LauncherLaunchReadinessCoordinator launchReadinessCoordinator,
         LauncherGameSessionCoordinator gameSessionCoordinator,
-        LauncherPackageActivityService packageActivityService,
         ILauncherShellService launcherShellService,
         ILauncherPreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer,
         Func<LauncherSettingsWindow> launcherSettingsWindowFactory,
         ILauncherDialogService dialogService,
-        LauncherCloseGuard closeGuard,
-        LauncherRestartCoordinator restartCoordinator,
+        LauncherCloseCoordinator closeCoordinator,
         ILogger<LauncherWindowWorkflowCoordinator>? logger = null)
     {
         _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
@@ -75,16 +68,13 @@ internal sealed class LauncherWindowWorkflowCoordinator
                                       throw new ArgumentNullException(nameof(launchReadinessCoordinator));
         _gameSessionCoordinator = gameSessionCoordinator ??
                                   throw new ArgumentNullException(nameof(gameSessionCoordinator));
-        _packageActivityService =
-            packageActivityService ?? throw new ArgumentNullException(nameof(packageActivityService));
         _launcherShellService = launcherShellService ?? throw new ArgumentNullException(nameof(launcherShellService));
         _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
         _launcherSettingsWindowFactory = launcherSettingsWindowFactory ??
                                          throw new ArgumentNullException(nameof(launcherSettingsWindowFactory));
         _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _closeGuard = closeGuard ?? throw new ArgumentNullException(nameof(closeGuard));
-        _restartCoordinator = restartCoordinator ?? throw new ArgumentNullException(nameof(restartCoordinator));
+        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
         _logger = logger ?? NullLogger<LauncherWindowWorkflowCoordinator>.Instance;
     }
 
@@ -257,7 +247,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
             catch (Win32Exception exception) when (exception.NativeErrorCode ==
                                                    IGameProcessLauncher.ErrorElevationRequired)
             {
-                // The launch has ended and its deployment is cleaned up, so the close guard allows a restart.
+                // The launch has ended and its deployment is cleaned up, so the close check allows a restart.
                 string executableName = System.IO.Path.GetFileName(executablePath!);
                 _logger.LogInformation(
                     "Windows requires administrator rights to start {ExecutableName}.",
@@ -297,7 +287,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
             owner);
         if (restart)
         {
-            await _restartCoordinator.TryRestartAsync(owner, LauncherRestartKind.Administrator);
+            await _closeCoordinator.TryRestartAsync(owner, LauncherRestartKind.Administrator);
         }
     }
 
@@ -353,7 +343,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
         await settingsWindow.ShowDialog<bool>(context.Owner);
 
         if (settingsWindow.RestartRequested &&
-            await _restartCoordinator.TryRestartAsync(context.Owner))
+            await _closeCoordinator.TryRestartAsync(context.Owner))
         {
             return;
         }
@@ -431,45 +421,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
         }
 
         return true;
-    }
-
-    /// <summary>
-    ///     Applies the shared active-operation safety policy before normal application exit.
-    /// </summary>
-    public Task<bool> ConfirmCloseDuringActiveOperationsAsync(Window owner)
-    {
-        return _closeGuard.CanCloseAsync(owner, LauncherCloseReason.Exit);
-    }
-
-    /// <summary>
-    ///     Keeps a restart requested for a close that failed from applying to a later one.
-    /// </summary>
-    public void CancelRestartAfterFailedClose()
-    {
-        _restartCoordinator.CancelRestart();
-    }
-
-    /// <summary>
-    ///     Suspends any in-flight download and waits for lifecycle-owned cleanup before the host may be disposed.
-    /// </summary>
-    /// <remarks>
-    ///     Closing never discards a download. The transfer stops and its partial content stays on disk so the next
-    ///     session can resume it; only an explicit cancel throws that content away.
-    /// </remarks>
-    public async Task PrepareForCloseAsync()
-    {
-        Task packageIdle = _packageActivityService.WaitForIdleAsync();
-        Task<PackageDownloadResult>? activeDownload = _packageActivityService.ActiveDownloadTask;
-        if (activeDownload != null)
-        {
-            _packageActivityService.RequestActiveDownloadSuspension();
-            PackageDownloadResult result = await activeDownload;
-            _logger.LogInformation(
-                "Close-time package suspension reached terminal status {DownloadStatus}.",
-                result.Status);
-        }
-
-        await packageIdle;
     }
 
     /// <summary>
