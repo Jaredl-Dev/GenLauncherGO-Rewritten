@@ -38,6 +38,18 @@ primitives (`Shared/Runtime`).
 | `Updating` | Package updates and activity, HTTP downloads (`Downloads`), S3 sync/repair (`S3`), and application self-updates (`AppUpdate`) |
 | `Launcher` | The main window, its lists, and coordination across user workflows |
 
+## Dependencies and state
+
+- A feature may depend only on features to its left: `Settings`, `Mods`, `Updating`, `Integrity`, `Launching`,
+  `Launcher`, `Startup`. A type that several features need belongs to the leftmost one that uses it, or to `Shared` when
+  it is not specific to any feature. Do not add to the links that already break this order.
+- `Shared` depends on no feature, except `LauncherYamlContext`, which must list every YAML document.
+- Each mutable model has one owner that changes and saves it. Other code asks the owner, and view models keep only
+  display state.
+- Separate deciding from doing. Compute decisions in functions over plain data, such as
+  `LauncherInstallations.ResolvePreferredGame`, and leave file, process, network, and dialog calls to a thin layer
+  around them.
+
 ## Composition and paths
 
 `LauncherApplicationHost.CreateServiceCollection` owns runtime composition. Bootstrap has a separate provider so it can

@@ -23,6 +23,6 @@ trigger applies.
 
 ## Completion
 
-- In the handoff, list every new production interface, request, result, factory, coordinator, or wrapper and the
-  [code guideline](docs/development/code-guidelines.md#types-and-abstractions) that justified it; say explicitly when
-  none were added.
+- In the handoff, list every new production interface, class, request, or result, and every dependency added to an
+  existing constructor, with the [code guideline](docs/development/code-guidelines.md#types-and-abstractions) that
+  justified it; say explicitly when there are none.

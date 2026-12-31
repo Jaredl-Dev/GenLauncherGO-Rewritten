@@ -6,8 +6,9 @@ Fork the repository, create a branch, make and test your changes, then open a pu
 Open these development docs when your work calls for them:
 
 - [Code guidelines](docs/development/code-guidelines.md): before changing application code.
-- [Architecture](docs/development/architecture.md): before deciding where new code goes, changing service registration
-  or project references, or touching the backend YAML contract.
+- [Architecture](docs/development/architecture.md): before deciding where new code goes, adding a dependency between
+  features, sharing mutable state, changing service registration or project references, or touching the backend YAML
+  contract.
 - [Testing](docs/development/testing.md): before adding or changing tests, or running the symbolic-link or coverage
   checks.
 - [Releasing](docs/development/releasing.md): for release or packaging work.

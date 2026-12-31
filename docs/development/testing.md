@@ -28,6 +28,9 @@ error, before the change makes it pass.
   transitions and outcomes.
 - Use isolated temporary directories for file-system tests. Never require a real game installation, live network
   service, or production credential.
+- Use real collaborators, with temporary directories for files. Replace only a boundary that qualifies for an interface
+  under [Types and abstractions](code-guidelines.md#types-and-abstractions).
+- Exercise production entry points. A boundary's one test seam is the only production code that may exist for tests.
 - Split a test that has repeated act phases or branching assertions.
 - Add a helper to `Testing/` only once a second test needs it.
 

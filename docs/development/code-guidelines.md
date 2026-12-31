@@ -15,14 +15,29 @@
 - Do not add speculative extension points or edge cases; require current behavior, an external contract, a reproduced
   defect, or a safety invariant.
 - Fixed arguments or localization keys do not justify a type.
+- Start with plain data and static functions. Add a class only to own state, a lifetime, an invariant, or an external
+  boundary.
+- Put new behavior on the type that already owns its data. Do not add a class for each operation, or split one only to
+  shorten its constructor.
+- Before adding a dependency to a constructor that already takes eight or more, move a decision into a static function
+  or a responsibility to its owner. Never bundle dependencies into a holder object.
+- Represent each fact once. Pass the original enum or record along; do not restate it as booleans or copy its fields
+  into another request.
+- Make contradictory results impossible: return `null`, an enum, or a closed set of records, not a success flag beside
+  a nullable value.
+- Rely on nullable analysis inside the application. Check for null only where reflection, deserialization, or another
+  library can bypass it. Keep checks that enforce a real rule, such as a non-empty name or a contained path.
+- Some existing code predates these rules. Do not copy it as precedent, and do not refactor it outside the task at
+  hand.
 
 | New artifact | Allowed only when |
 | --- | --- |
-| Interface | It is an external or side-effect boundary, or has multiple production implementations. Testing convenience alone is insufficient. |
+| Interface | It has multiple production implementations, or hides something tests cannot run for real or force to fail: a dialog, another process, the network, elevation, or machine-wide state such as the registry. Temporary-directory file access, pure logic, and mocking convenience do not qualify. |
+| Test seam | It is the boundary's only one: an interface, an injected delegate, or an `HttpClient`. |
 | Request | It validates a stable operation boundary or is genuinely shared; never just bundle arguments for one internal call. |
-| Result | Callers branch on named outcomes or need structured failure data; never just mirror returned properties. |
+| Result | Production callers branch on named outcomes or read structured failure data. Otherwise return `bool`, `null`, or the value itself. |
 | Factory | It selects implementations or owns meaningful construction or lifetime policy; never merely call `new`. |
-| Coordinator | It owns sequencing, state, rollback, or lifecycle; never merely forward calls or group dependencies. |
+| Coordinator | It owns state, rollback, or lifecycle across several steps; never merely sequence, forward calls, or group dependencies. |
 | Mapper or DTO | It crosses an external or persistence boundary. Map once; do not add an intermediate mirror model. |
 | Wrapper | It adds an invariant, ownership, or policy. Otherwise call the existing type directly. |
 
