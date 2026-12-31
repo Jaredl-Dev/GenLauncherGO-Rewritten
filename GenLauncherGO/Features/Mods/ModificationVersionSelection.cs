@@ -26,4 +26,9 @@ internal sealed class ModificationVersionSelection
     public LauncherContentVersion SelectedVersion { get; }
 
     public ModificationViewModel ModificationViewModel { get; }
+
+    public override string ToString()
+    {
+        return VersionName;
+    }
 }

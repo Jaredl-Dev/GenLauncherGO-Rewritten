@@ -207,7 +207,13 @@ internal sealed class IntegrityReviewViewModel
 internal sealed record IntegrityReviewGroup(
     string TargetDisplayName,
     string Summary,
-    IReadOnlyList<IntegrityReviewEntry> Entries);
+    IReadOnlyList<IntegrityReviewEntry> Entries)
+{
+    public override string ToString()
+    {
+        return TargetDisplayName;
+    }
+}
 
 internal sealed record IntegrityReviewEntry(
     string IssueKindLabel,
