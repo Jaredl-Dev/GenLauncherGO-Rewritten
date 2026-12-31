@@ -16,10 +16,10 @@ namespace GenLauncherGO.Features.Updating;
 internal sealed class SingleFilePackageUpdater
 {
     private readonly ArchiveExtractor _archiveExtractor;
-    private readonly IResumableFileDownloader _fileDownloader;
+    private readonly ResumableHttpFileDownloader _fileDownloader;
     private readonly ILogger<SingleFilePackageUpdater> _logger;
     public SingleFilePackageUpdater(
-        IResumableFileDownloader fileDownloader,
+        ResumableHttpFileDownloader fileDownloader,
         ArchiveExtractor archiveExtractor,
         ILogger<SingleFilePackageUpdater> logger)
     {

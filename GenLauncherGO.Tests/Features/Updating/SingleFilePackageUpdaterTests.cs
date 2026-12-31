@@ -15,7 +15,6 @@ using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
-using GenLauncherGO.Tests.Shared.Remote;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Updating;
@@ -126,24 +125,19 @@ public sealed class SingleFilePackageUpdaterTests
         PackageUpdatePathSet paths,
         string content)
     {
-        RecordingFileDownloader downloader = new()
+        using CancellationTokenSource cancellation = new();
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Handler = async (request, _) =>
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(request.DestinationFilePath)!);
-                await File.WriteAllTextAsync(
-                    request.DestinationFilePath,
-                    content,
-                    TestContext.Current.CancellationToken);
-                throw new OperationCanceledException();
-            }
-        };
+            Content = new StreamContent(new CancelAtEndStream(Encoding.UTF8.GetBytes(content), cancellation))
+        });
+        using HttpClient httpClient = new(handler);
         SingleFilePackageUpdater updater = new(
-            downloader,
+            new ResumableHttpFileDownloader(httpClient),
             new ArchiveExtractor(),
             NullLogger<SingleFilePackageUpdater>.Instance);
 
-        Func<Task> update = () => updater.UpdateAsync(metadata, paths, null, CancellationToken.None);
+        Func<Task> update = () => updater.UpdateAsync(metadata, paths, null, cancellation.Token);
 
         await update.Should().ThrowAsync<OperationCanceledException>();
         return Directory.GetFiles(paths.TemporaryPath.FullPath).Single();

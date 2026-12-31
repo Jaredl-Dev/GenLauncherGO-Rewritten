@@ -9,12 +9,12 @@ namespace GenLauncherGO.Shared.Remote;
 
 internal sealed class HttpRemoteAssetDownloader
 {
-    private readonly IResumableFileDownloader _fileDownloader;
+    private readonly ResumableHttpFileDownloader _fileDownloader;
     private readonly AtomicFileWriter _atomicFileWriter;
     private readonly ILogger<HttpRemoteAssetDownloader> _logger;
 
     public HttpRemoteAssetDownloader(
-        IResumableFileDownloader fileDownloader,
+        ResumableHttpFileDownloader fileDownloader,
         AtomicFileWriter atomicFileWriter,
         ILogger<HttpRemoteAssetDownloader> logger)
     {

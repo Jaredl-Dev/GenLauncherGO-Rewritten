@@ -33,8 +33,8 @@ internal static class TestLaunchContentIntegrityCoordinator
 
     public static FileSystemLaunchContentIntegrityResolutionService CreateResolutionService()
     {
-        IResumableFileDownloader fileDownloader = Substitute.For<IResumableFileDownloader>();
         HttpClient httpClient = new(new QueueHttpMessageHandler());
+        ResumableHttpFileDownloader fileDownloader = new(httpClient);
         Md5FileHashService fileHashService = new();
         return new FileSystemLaunchContentIntegrityResolutionService(
             new FileSystemContentIntegrityService(

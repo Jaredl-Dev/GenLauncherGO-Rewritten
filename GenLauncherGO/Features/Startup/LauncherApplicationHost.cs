@@ -301,7 +301,7 @@ internal sealed class LauncherApplicationHost : IDisposable
                 LauncherApplicationDefaults.GetLauncherRepositoryUrl(),
                 serviceProvider.GetRequiredService<ILogger<VelopackLauncherApplicationUpdateService>>()));
         services.AddSingleton<ArchiveExtractor>();
-        services.AddSingleton<IResumableFileDownloader, ResumableHttpFileDownloader>();
+        services.AddSingleton<ResumableHttpFileDownloader>();
         services.AddSingleton<HttpRemoteAssetDownloader>();
         services.AddSingleton<HttpRemoteYamlDocumentReader>();
 

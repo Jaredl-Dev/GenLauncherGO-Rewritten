@@ -17,13 +17,13 @@ internal sealed class S3PackageUpdater
     private const int MaxConcurrentFileDownloads = 6;
     private static readonly TimeSpan _presignedUrlLifetime = TimeSpan.FromHours(12);
 
-    private readonly IResumableFileDownloader _fileDownloader;
+    private readonly ResumableHttpFileDownloader _fileDownloader;
     private readonly Md5FileHashService _fileHashService;
     private readonly ILogger<S3PackageUpdater> _logger;
     private readonly S3ReusablePackageFileCopier _reusableFileCopier;
 
     public S3PackageUpdater(
-        IResumableFileDownloader fileDownloader,
+        ResumableHttpFileDownloader fileDownloader,
         Md5FileHashService fileHashService,
         ILogger<S3PackageUpdater> logger)
     {

@@ -17,7 +17,7 @@ namespace GenLauncherGO.Shared.Remote;
 /// <summary>
 ///     Downloads files over HTTP using range requests, pooled buffers, retry backoff, and idle-transfer detection.
 /// </summary>
-internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
+internal sealed class ResumableHttpFileDownloader
 {
     private const int DefaultBufferSize = 1024 * 1024;
     private const int DefaultMaxAttempts = 5;

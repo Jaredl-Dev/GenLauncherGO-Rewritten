@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -10,7 +13,6 @@ using GenLauncherGO.Features.Updating.S3;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
-using GenLauncherGO.Tests.Shared.Remote;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Updating.S3;
@@ -26,8 +28,8 @@ public sealed class S3PackageUpdaterBehaviorTests
         Directory.CreateDirectory(Path.GetDirectoryName(latestFilePath)!);
         await File.WriteAllTextAsync(latestFilePath, "payload", TestContext.Current.CancellationToken);
 
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        S3PackageUpdater updater = CreateUpdater(handler);
         RecordingProgress<PackageUpdateProgress> progress = new();
 
         await updater.UpdateAsync(
@@ -40,7 +42,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             progress,
             CancellationToken.None);
 
-        downloader.Requests.Should().BeEmpty();
+        handler.Requests.Should().BeEmpty();
         (await File.ReadAllTextAsync(Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt"), TestContext.Current.CancellationToken))
             .Should().Be("payload");
         progress.Reports.Should().Contain(report => report.ProgressPercentage == 100);
@@ -59,8 +61,9 @@ public sealed class S3PackageUpdaterBehaviorTests
         Directory.CreateDirectory(Path.GetDirectoryName(latestFilePath)!);
         await File.WriteAllTextAsync(latestFilePath, latestContents, TestContext.Current.CancellationToken);
 
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => CreateResponse(CreatePayload(7)));
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         await updater.UpdateAsync(
             CreateRequest(
@@ -72,7 +75,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             null,
             CancellationToken.None);
 
-        downloader.Requests.Should().ContainSingle();
+        handler.Requests.Should().ContainSingle();
         (await File.ReadAllBytesAsync(Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt"), TestContext.Current.CancellationToken))
             .Should().Equal(CreatePayload(7));
     }
@@ -86,8 +89,8 @@ public sealed class S3PackageUpdaterBehaviorTests
         Directory.CreateDirectory(Path.GetDirectoryName(latestFilePath)!);
         await File.WriteAllTextAsync(latestFilePath, "payload", TestContext.Current.CancellationToken);
 
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         await updater.UpdateAsync(
             CreateRequest(
@@ -99,7 +102,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             null,
             CancellationToken.None);
 
-        downloader.Requests.Should().BeEmpty();
+        handler.Requests.Should().BeEmpty();
         (await File.ReadAllTextAsync(Path.Combine(paths.InstalledPath.FullPath, "Data", "archive.gib"), TestContext.Current.CancellationToken))
             .Should().Be("payload");
         File.Exists(Path.Combine(paths.InstalledPath.FullPath, "Data", "archive.big")).Should().BeFalse();
@@ -111,7 +114,7 @@ public sealed class S3PackageUpdaterBehaviorTests
         using TestDirectory testDirectory = new();
         LauncherPaths launcherPaths = TestLauncherPaths.Create(testDirectory);
         PackageUpdatePathSet paths = CreatePackagePaths(launcherPaths);
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
+        S3PackageUpdater updater = CreateUpdater(new QueueHttpMessageHandler());
 
         Func<Task> act = async () => await updater.UpdateAsync(
             CreateRequest(
@@ -140,7 +143,7 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(Path.Combine(paths.TemporaryPath.FullPath, "stale.txt"), "stale", TestContext.Current.CancellationToken);
         await File.WriteAllTextAsync(Path.Combine(paths.TemporaryPath.FullPath, "readme.txt"), "payload", TestContext.Current.CancellationToken);
 
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
+        S3PackageUpdater updater = CreateUpdater(new QueueHttpMessageHandler());
 
         await updater.UpdateAsync(
             CreateRequest(
@@ -170,7 +173,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             Path.Combine(paths.TemporaryPath.FullPath, "linked"),
             outsidePath);
 
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
+        S3PackageUpdater updater = CreateUpdater(new QueueHttpMessageHandler());
 
         await updater.UpdateAsync(
             CreateRequest(
@@ -193,19 +196,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
         using CancellationTokenSource cancellation = new();
-        RecordingFileDownloader downloader = new()
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Handler = async (request, _) =>
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(request.DestinationFilePath)!);
-                await File.WriteAllBytesAsync(
-                    request.DestinationFilePath,
-                    CreatePayload(5),
-                    CancellationToken.None);
-                await cancellation.CancelAsync();
-            }
-        };
-        S3PackageUpdater updater = CreateUpdater(downloader);
+            Content = new StreamContent(new CancelAtEndStream(CreatePayload(5), cancellation))
+        });
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         Func<Task> update = () => updater.UpdateAsync(
             CreateRequest(
@@ -233,8 +229,9 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(staleFilePath, "stale", TestContext.Current.CancellationToken);
         await File.WriteAllTextAsync(keepFilePath, "keep", TestContext.Current.CancellationToken);
 
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => CreateResponse(CreatePayload(5)));
+        S3PackageUpdater updater = CreateUpdater(handler);
         RecordingProgress<PackageUpdateProgress> progress = new();
 
         await updater.RepairFilesAsync(
@@ -244,9 +241,8 @@ public sealed class S3PackageUpdaterBehaviorTests
             progress,
             CancellationToken.None);
 
-        DownloadFileRequest request = downloader.Requests.Should().ContainSingle().Which;
-        request.DestinationFilePath.Should().Be(staleFilePath);
-        request.SourceUri.AbsolutePath.Should().Be("/mods/folder/Data/readme.txt");
+        HttpRequestMessage request = handler.Requests.Should().ContainSingle().Which;
+        request.RequestUri!.AbsolutePath.Should().Be("/mods/folder/Data/readme.txt");
         (await File.ReadAllBytesAsync(staleFilePath, TestContext.Current.CancellationToken)).Should().AllBeEquivalentTo((byte)'x');
         (await File.ReadAllTextAsync(keepFilePath, TestContext.Current.CancellationToken)).Should().Be("keep");
         progress.Reports.Should().ContainSingle(report =>
@@ -264,8 +260,8 @@ public sealed class S3PackageUpdaterBehaviorTests
         string outsideFilePath = Path.Combine(outsidePath, "readme.txt");
         await File.WriteAllTextAsync(outsideFilePath, "outside", TestContext.Current.CancellationToken);
         ReparsePointTestSupport.CreateDirectoryJunction(paths.InstalledPath.FullPath, outsidePath);
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
@@ -276,7 +272,7 @@ public sealed class S3PackageUpdaterBehaviorTests
 
         await repair.Should().ThrowAsync<InvalidDataException>()
             .WithMessage("*reparse point*");
-        downloader.Requests.Should().BeEmpty();
+        handler.Requests.Should().BeEmpty();
         (await File.ReadAllTextAsync(outsideFilePath, TestContext.Current.CancellationToken)).Should().Be("outside");
     }
 
@@ -288,24 +284,17 @@ public sealed class S3PackageUpdaterBehaviorTests
         string destinationPath = Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt");
         Directory.CreateDirectory(Path.GetDirectoryName(destinationPath)!);
         await File.WriteAllBytesAsync(destinationPath, [1, 2], TestContext.Current.CancellationToken);
-        RecordingFileDownloader downloader = new()
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ =>
         {
-            Handler = async (request, cancellationToken) =>
+            HttpResponseMessage response = new(HttpStatusCode.PartialContent)
             {
-                request.Resume.Should().BeTrue();
-                (await File.ReadAllBytesAsync(request.DestinationFilePath, cancellationToken))
-                    .Should().Equal([1, 2]);
-                await using FileStream stream = new(
-                    request.DestinationFilePath,
-                    FileMode.Append,
-                    FileAccess.Write,
-                    FileShare.Read,
-                    4096,
-                    FileOptions.Asynchronous);
-                await stream.WriteAsync(new byte[] { 3, 4, 5 }, cancellationToken);
-            }
-        };
-        S3PackageUpdater updater = CreateUpdater(downloader);
+                Content = new ByteArrayContent([3, 4, 5])
+            };
+            response.Content.Headers.ContentRange = new ContentRangeHeaderValue(2, 4, 5);
+            return response;
+        });
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         await updater.RepairFilesAsync(
             CreateRepairRequest(
@@ -314,7 +303,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             null,
             CancellationToken.None);
 
-        downloader.Requests.Should().ContainSingle();
+        handler.RangeHeaders.Should().Equal("bytes=2-");
         (await File.ReadAllBytesAsync(destinationPath, TestContext.Current.CancellationToken)).Should().Equal([1, 2, 3, 4, 5]);
     }
 
@@ -326,29 +315,21 @@ public sealed class S3PackageUpdaterBehaviorTests
         string destinationPath = Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt");
         Directory.CreateDirectory(Path.GetDirectoryName(destinationPath)!);
         await File.WriteAllBytesAsync(destinationPath, [1, 2, 3, 4, 5], TestContext.Current.CancellationToken);
-        bool staleFilePresentWhenDownloadStarted = false;
-        RecordingFileDownloader downloader = new()
-        {
-            Handler = async (request, cancellationToken) =>
-            {
-                staleFilePresentWhenDownloadStarted = File.Exists(request.DestinationFilePath);
-                await File.WriteAllBytesAsync(
-                    request.DestinationFilePath,
-                    CreatePayload(5),
-                    cancellationToken);
-            }
-        };
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => CreateResponse(CreatePayload(5)));
+        S3PackageUpdater updater = CreateUpdater(handler);
+        RecordingProgress<PackageUpdateProgress> progress = new();
 
         await updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
                 new RemoteFileManifestEntry("Data/readme.txt", HashOf(CreatePayload(5)), 5)),
-            null,
+            progress,
             CancellationToken.None);
 
-        staleFilePresentWhenDownloadStarted.Should().BeFalse();
-        downloader.Requests.Should().ContainSingle();
+        // A leftover file of the right size passes for a finished download, so the repair would count it twice.
+        progress.Reports.Should().OnlyContain(report => report.TotalBytes == 5);
+        handler.Requests.Should().ContainSingle();
         (await File.ReadAllBytesAsync(destinationPath, TestContext.Current.CancellationToken)).Should().Equal(CreatePayload(5));
     }
 
@@ -359,17 +340,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
         string destinationPath = Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt");
         using CancellationTokenSource cancellation = new();
-        RecordingFileDownloader downloader = new()
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => new HttpResponseMessage(HttpStatusCode.OK)
         {
-            Handler = async (request, cancellationToken) =>
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(request.DestinationFilePath)!);
-                await File.WriteAllBytesAsync(request.DestinationFilePath, [1, 2], CancellationToken.None);
-                await cancellation.CancelAsync();
-                cancellationToken.ThrowIfCancellationRequested();
-            }
-        };
-        S3PackageUpdater updater = CreateUpdater(downloader);
+            Content = new StreamContent(new CancelAtEndStream([1, 2], cancellation))
+        });
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
@@ -379,7 +355,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             cancellation.Token);
 
         await repair.Should().ThrowAsync<OperationCanceledException>();
-        downloader.Requests.Should().ContainSingle().Which.Resume.Should().BeTrue();
+        handler.Requests.Should().ContainSingle();
         (await File.ReadAllBytesAsync(destinationPath, TestContext.Current.CancellationToken)).Should().Equal([1, 2]);
     }
 
@@ -388,8 +364,13 @@ public sealed class S3PackageUpdaterBehaviorTests
     {
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
-        RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader);
+        QueueHttpMessageHandler handler = new();
+        for (int attempt = 0; attempt < 3; attempt++)
+        {
+            handler.Enqueue(_ => CreateResponse(CreatePayload(5)));
+        }
+
+        S3PackageUpdater updater = CreateUpdater(handler);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
@@ -399,7 +380,7 @@ public sealed class S3PackageUpdaterBehaviorTests
             CancellationToken.None);
 
         await repair.Should().ThrowAsync<IOException>();
-        downloader.Requests.Should().HaveCount(3);
+        handler.Requests.Should().HaveCount(3);
     }
 
     [Theory]
@@ -411,7 +392,7 @@ public sealed class S3PackageUpdaterBehaviorTests
     {
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
+        S3PackageUpdater updater = CreateUpdater(new QueueHttpMessageHandler());
         S3PackageUpdateRequest request = CreateRequest(
             paths,
             new RemoteFileManifestEntry(firstFile, string.Empty, 1),
@@ -426,10 +407,10 @@ public sealed class S3PackageUpdaterBehaviorTests
             .WithMessage("*duplicate local file destinations*");
     }
 
-    private static S3PackageUpdater CreateUpdater(IResumableFileDownloader downloader)
+    private static S3PackageUpdater CreateUpdater(QueueHttpMessageHandler handler)
     {
         return new S3PackageUpdater(
-            downloader,
+            new ResumableHttpFileDownloader(new HttpClient(handler)),
             new Md5FileHashService(),
             NullLogger<S3PackageUpdater>.Instance);
     }
@@ -494,6 +475,11 @@ public sealed class S3PackageUpdaterBehaviorTests
     private static string HashOf(byte[] contents)
     {
         return Convert.ToHexString(MD5.HashData(contents));
+    }
+
+    private static HttpResponseMessage CreateResponse(byte[] payload)
+    {
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) };
     }
 
     private static byte[] CreatePayload(int length)
