@@ -48,12 +48,12 @@ internal sealed class FileSystemManualModificationImporter : IManualModification
         "Textures"
     };
 
-    private readonly IArchiveExtractor _archiveExtractor;
+    private readonly ArchiveExtractor _archiveExtractor;
 
     private readonly ILogger<FileSystemManualModificationImporter> _logger;
 
     public FileSystemManualModificationImporter(
-        IArchiveExtractor archiveExtractor,
+        ArchiveExtractor archiveExtractor,
         ILogger<FileSystemManualModificationImporter> logger)
     {
         _archiveExtractor = archiveExtractor ?? throw new ArgumentNullException(nameof(archiveExtractor));

@@ -14,12 +14,12 @@ namespace GenLauncherGO.Features.Updating;
 
 internal sealed class SingleFilePackageUpdater : ISingleFilePackageUpdater
 {
-    private readonly IArchiveExtractor _archiveExtractor;
+    private readonly ArchiveExtractor _archiveExtractor;
     private readonly IResumableFileDownloader _fileDownloader;
     private readonly ILogger<SingleFilePackageUpdater> _logger;
     public SingleFilePackageUpdater(
         IResumableFileDownloader fileDownloader,
-        IArchiveExtractor archiveExtractor,
+        ArchiveExtractor archiveExtractor,
         ILogger<SingleFilePackageUpdater> logger)
     {
         _fileDownloader = fileDownloader ?? throw new ArgumentNullException(nameof(fileDownloader));

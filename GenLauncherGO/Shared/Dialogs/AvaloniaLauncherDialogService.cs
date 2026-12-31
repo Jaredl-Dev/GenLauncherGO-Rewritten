@@ -24,7 +24,7 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
 
     private readonly ILogger<AvaloniaLauncherDialogService> _logger;
 
-    private readonly IRemotePackageSizeResolver _packageSizeResolver;
+    private readonly ManagedPackageSourceResolver _packageSizeResolver;
 
     private readonly ILauncherShellService _shellService;
 
@@ -33,7 +33,7 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
     public AvaloniaLauncherDialogService(
         ILauncherStringLocalizer stringLocalizer,
         ILauncherContentCatalog catalog,
-        IRemotePackageSizeResolver packageSizeResolver,
+        ManagedPackageSourceResolver packageSizeResolver,
         ILauncherShellService shellService,
         ILogger<AvaloniaLauncherDialogService>? logger = null,
         ILogger<AddModificationViewModel>? addModificationLogger = null)

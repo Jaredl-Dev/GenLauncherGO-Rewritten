@@ -23,15 +23,15 @@ namespace GenLauncherGO.Features.Mods.Images;
 /// </remarks>
 internal sealed class LauncherCatalogImageCache
 {
-    private readonly IRemoteAssetDownloader _assetDownloader;
+    private readonly HttpRemoteAssetDownloader _assetDownloader;
 
     private readonly ILogger<LauncherCatalogImageCache> _logger;
 
-    private readonly IModificationThemeCache _themeCache;
+    private readonly FileSystemModificationThemeCache _themeCache;
 
     public LauncherCatalogImageCache(
-        IRemoteAssetDownloader assetDownloader,
-        IModificationThemeCache themeCache,
+        HttpRemoteAssetDownloader assetDownloader,
+        FileSystemModificationThemeCache themeCache,
         ILogger<LauncherCatalogImageCache> logger)
     {
         _assetDownloader = assetDownloader ?? throw new ArgumentNullException(nameof(assetDownloader));

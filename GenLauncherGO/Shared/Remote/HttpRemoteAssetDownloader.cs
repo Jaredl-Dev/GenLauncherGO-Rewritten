@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Shared.Remote;
 
-internal sealed class HttpRemoteAssetDownloader : IRemoteAssetDownloader
+internal sealed class HttpRemoteAssetDownloader
 {
     private readonly IResumableFileDownloader _fileDownloader;
     private readonly IAtomicFileWriter _atomicFileWriter;

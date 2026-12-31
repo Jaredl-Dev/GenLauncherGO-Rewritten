@@ -8,17 +8,17 @@ namespace GenLauncherGO.Features.Settings;
 /// </summary>
 internal sealed class PreferencesService : ILauncherPreferencesService
 {
-    private readonly IYamlDocumentStore<LauncherPreferencesDocument> _documentStore;
+    private readonly YamlDocumentStore<LauncherPreferencesDocument> _documentStore;
 
-    private readonly IYamlDocumentStore<LegacyLauncherPreferencesDocument> _legacyDocumentStore;
-    private readonly IYamlDocumentStore<LauncherPreferencesSchemaDocument> _schemaDocumentStore;
+    private readonly YamlDocumentStore<LegacyLauncherPreferencesDocument> _legacyDocumentStore;
+    private readonly YamlDocumentStore<LauncherPreferencesSchemaDocument> _schemaDocumentStore;
 
     private bool _loadedPreferencesNeedSaving;
 
     public PreferencesService(
-        IYamlDocumentStore<LauncherPreferencesSchemaDocument> schemaDocumentStore,
-        IYamlDocumentStore<LauncherPreferencesDocument> documentStore,
-        IYamlDocumentStore<LegacyLauncherPreferencesDocument> legacyDocumentStore)
+        YamlDocumentStore<LauncherPreferencesSchemaDocument> schemaDocumentStore,
+        YamlDocumentStore<LauncherPreferencesDocument> documentStore,
+        YamlDocumentStore<LegacyLauncherPreferencesDocument> legacyDocumentStore)
     {
         _schemaDocumentStore = schemaDocumentStore ?? throw new ArgumentNullException(nameof(schemaDocumentStore));
         _documentStore = documentStore ?? throw new ArgumentNullException(nameof(documentStore));

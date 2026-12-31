@@ -8,7 +8,7 @@ namespace GenLauncherGO.Features.Mods;
 /// <summary>
 ///     Stores launcher content state in a YAML-backed document.
 /// </summary>
-internal sealed class YamlLauncherContentStateStore : ILauncherContentStateStore
+internal sealed class YamlLauncherContentStateStore
 {
     private readonly IAtomicFileWriter _atomicFileWriter;
 
@@ -22,6 +22,9 @@ internal sealed class YamlLauncherContentStateStore : ILauncherContentStateStore
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Loads persisted launcher content state, returning an empty state when none can be loaded.
+    /// </summary>
     public LauncherContentState Load(LauncherPaths paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
@@ -37,7 +40,7 @@ internal sealed class YamlLauncherContentStateStore : ILauncherContentStateStore
         CreateDocumentStore(paths).Save(state);
     }
 
-    private IYamlDocumentStore<LauncherContentState> CreateDocumentStore(LauncherPaths paths)
+    private YamlDocumentStore<LauncherContentState> CreateDocumentStore(LauncherPaths paths)
     {
         return new YamlDocumentStore<LauncherContentState>(
             paths.LauncherDataFilePath,

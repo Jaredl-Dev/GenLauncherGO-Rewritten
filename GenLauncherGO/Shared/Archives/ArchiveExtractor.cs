@@ -14,7 +14,7 @@ namespace GenLauncherGO.Shared.Archives;
 ///     Extracts archive files using the configured infrastructure archive library, creating destination directories,
 ///     overwriting extracted files, and optionally renaming extracted <c>.big</c> entries to <c>.gib</c>.
 /// </summary>
-internal sealed class ArchiveExtractor : IArchiveExtractor
+internal sealed class ArchiveExtractor
 {
     private readonly ILogger<ArchiveExtractor> _logger;
 
@@ -23,6 +23,24 @@ internal sealed class ArchiveExtractor : IArchiveExtractor
         _logger = logger ?? NullLogger<ArchiveExtractor>.Instance;
     }
 
+    /// <summary>
+    ///     Extracts an archive into the specified destination directory, creating directories and overwriting existing
+    ///     extracted files when needed. Entries may not escape the destination, and extraction can optionally rename
+    ///     <c>.big</c> files to <c>.gib</c>.
+    /// </summary>
+    /// <exception cref="ArgumentException">
+    ///     Thrown when <paramref name="archiveFilePath" /> or <paramref name="destinationDirectory" /> is empty or
+    ///     whitespace.
+    /// </exception>
+    /// <exception cref="IOException">
+    ///     Thrown when the archive or destination files cannot be read or written.
+    /// </exception>
+    /// <exception cref="InvalidDataException">
+    ///     Thrown when the archive is invalid or contains an entry that would extract outside the destination directory.
+    /// </exception>
+    /// <exception cref="UnauthorizedAccessException">
+    ///     Thrown when the current process does not have access to read the archive or write extracted files.
+    /// </exception>
     public void ExtractToDirectory(
         string archiveFilePath,
         string destinationDirectory,

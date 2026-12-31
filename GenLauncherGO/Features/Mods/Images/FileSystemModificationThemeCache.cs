@@ -8,14 +8,18 @@ using Microsoft.Extensions.Logging;
 namespace GenLauncherGO.Features.Mods.Images;
 
 /// <summary>
-///     Caches published modification palettes as YAML beside the artwork they belong to.
+///     Caches published modification palettes as YAML beside the artwork they belong to, so a themed launcher survives
+///     an offline restart.
 /// </summary>
 /// <remarks>
+///     This is a cache of remote manifest data, never an authority: whenever the catalog reaches the backend the
+///     published palette wins, and a missing or unreadable entry simply means the launcher wears the active game's
+///     palette instead.
 ///     Reusing the modification image cache directory is deliberate: that folder already has an ownership boundary,
 ///     reparse-point defences, and removal when the content card goes away, so the palette inherits all of it instead
 ///     of needing a second cache location with its own lifetime rules.
 /// </remarks>
-internal sealed class FileSystemModificationThemeCache : IModificationThemeCache
+internal sealed class FileSystemModificationThemeCache
 {
     private readonly IAtomicFileWriter _atomicFileWriter;
 
@@ -36,6 +40,9 @@ internal sealed class FileSystemModificationThemeCache : IModificationThemeCache
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Stores the palette published for one content version, replacing any previously cached entry.
+    /// </summary>
     public void Save(LauncherContentKey contentKey, LauncherContentTheme theme)
     {
         ArgumentNullException.ThrowIfNull(theme);
@@ -63,6 +70,9 @@ internal sealed class FileSystemModificationThemeCache : IModificationThemeCache
         }
     }
 
+    /// <summary>
+    ///     Loads the palette cached for one content version, or <see langword="null" /> when none is available.
+    /// </summary>
     public LauncherContentTheme? Load(LauncherContentKey contentKey)
     {
         if (!TryResolveDocumentPath(contentKey, out string documentPath))
@@ -72,7 +82,7 @@ internal sealed class FileSystemModificationThemeCache : IModificationThemeCache
 
         try
         {
-            IYamlDocumentStore<LauncherContentTheme> store = CreateDocumentStore(documentPath);
+            YamlDocumentStore<LauncherContentTheme> store = CreateDocumentStore(documentPath);
             if (!store.DocumentExists)
             {
                 return null;
@@ -122,7 +132,7 @@ internal sealed class FileSystemModificationThemeCache : IModificationThemeCache
         }
     }
 
-    private IYamlDocumentStore<LauncherContentTheme> CreateDocumentStore(string documentPath)
+    private YamlDocumentStore<LauncherContentTheme> CreateDocumentStore(string documentPath)
     {
         return new YamlDocumentStore<LauncherContentTheme>(documentPath, _atomicFileWriter, _documentLogger);
     }

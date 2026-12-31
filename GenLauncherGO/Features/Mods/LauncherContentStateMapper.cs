@@ -19,7 +19,9 @@ internal static class LauncherContentStateMapper
     ///     holds no remote manifest metadata, so a themed launcher only survives an offline restart because the
     ///     palette is restored here from its own cache.
     /// </param>
-    public static LauncherData ToLauncherData(LauncherContentState state, IModificationThemeCache? themeCache = null)
+    public static LauncherData ToLauncherData(
+        LauncherContentState state,
+        FileSystemModificationThemeCache? themeCache = null)
     {
         ArgumentNullException.ThrowIfNull(state);
 
@@ -67,7 +69,7 @@ internal static class LauncherContentStateMapper
         LauncherData launcherData,
         IEnumerable<LauncherContentEntryState> entries,
         ModificationType fallbackType,
-        IModificationThemeCache? themeCache)
+        FileSystemModificationThemeCache? themeCache)
     {
         foreach (LauncherContentEntryState entry in entries ?? [])
         {
@@ -96,7 +98,7 @@ internal static class LauncherContentStateMapper
         LauncherContentEntryState entry,
         LauncherContentVersionState version,
         ModificationType fallbackType,
-        IModificationThemeCache? themeCache)
+        FileSystemModificationThemeCache? themeCache)
     {
         ModificationType contentType = ResolveContentType(
             version.ModificationType,

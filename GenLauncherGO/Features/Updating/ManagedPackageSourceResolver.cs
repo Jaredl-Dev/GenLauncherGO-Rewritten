@@ -12,7 +12,7 @@ namespace GenLauncherGO.Features.Updating;
 /// <summary>
 ///     Resolves and caches the remote metadata shared by package sizing, installation, and repair.
 /// </summary>
-internal sealed class ManagedPackageSourceResolver : IRemotePackageSizeResolver
+internal sealed class ManagedPackageSourceResolver
 {
     private readonly Dictionary<CacheKey, PackageSource> _sourceCache = [];
     private readonly Lock _cacheSync = new();
@@ -32,6 +32,10 @@ internal sealed class ManagedPackageSourceResolver : IRemotePackageSizeResolver
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    /// <summary>
+    ///     Resolves the total remote payload size, or returns <see langword="null" /> when the source cannot provide it.
+    ///     It reads remote metadata only and never starts a package download.
+    /// </summary>
     public async Task<long?> GetTotalBytesAsync(
         LauncherContentVersion version,
         CancellationToken cancellationToken)

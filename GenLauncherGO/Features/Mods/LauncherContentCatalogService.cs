@@ -22,7 +22,7 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
     /// </summary>
     private readonly SemaphoreSlim _catalogMutationGate = new(1, 1);
 
-    private readonly ILauncherContentStateStore _contentStateStore;
+    private readonly YamlLauncherContentStateStore _contentStateStore;
 
     private readonly LauncherCatalogImageCache _imageCache;
 
@@ -32,16 +32,16 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
 
     private readonly RemoteLauncherCatalogClient _remoteCatalogClient;
 
-    private readonly IModificationThemeCache _themeCache;
+    private readonly FileSystemModificationThemeCache _themeCache;
 
     private CatalogSessionState _state = new();
 
     public LauncherContentCatalogService(
-        ILauncherContentStateStore contentStateStore,
+        YamlLauncherContentStateStore contentStateStore,
         RemoteLauncherCatalogClient remoteCatalogClient,
         LauncherCatalogImageCache imageCache,
         LauncherLocalContentReconciler localContentReconciler,
-        IModificationThemeCache themeCache,
+        FileSystemModificationThemeCache themeCache,
         ILogger<LauncherContentCatalogService> logger)
     {
         _contentStateStore = contentStateStore ?? throw new ArgumentNullException(nameof(contentStateStore));

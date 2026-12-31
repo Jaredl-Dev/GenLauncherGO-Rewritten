@@ -318,16 +318,14 @@ internal sealed class LauncherApplicationHost : IDisposable
             new VelopackLauncherApplicationUpdateService(
                 LauncherApplicationDefaults.GetLauncherRepositoryUrl(),
                 serviceProvider.GetRequiredService<ILogger<VelopackLauncherApplicationUpdateService>>()));
-        services.AddSingleton<IArchiveExtractor, ArchiveExtractor>();
+        services.AddSingleton<ArchiveExtractor>();
         services.AddSingleton<IResumableFileDownloader, ResumableHttpFileDownloader>();
-        services.AddSingleton<IRemoteAssetDownloader, HttpRemoteAssetDownloader>();
+        services.AddSingleton<HttpRemoteAssetDownloader>();
         services.AddSingleton<IRemoteYamlDocumentReader, HttpRemoteYamlDocumentReader>();
 
         services.AddSingleton<IDownloadFileMetadataReader, HttpDownloadFileMetadataReader>();
         services.AddSingleton<IS3ObjectManifestReader, S3ObjectManifestReader>();
         services.AddSingleton<ManagedPackageSourceResolver>();
-        services.AddSingleton<IRemotePackageSizeResolver>(serviceProvider =>
-            serviceProvider.GetRequiredService<ManagedPackageSourceResolver>());
         services.AddSingleton<ISingleFilePackageUpdater, SingleFilePackageUpdater>();
         services.AddSingleton<IS3PackageUpdater, S3PackageUpdater>();
         services.AddSingleton<IPackageDownloadService, PackageDownloadService>();
@@ -347,11 +345,11 @@ internal sealed class LauncherApplicationHost : IDisposable
 
         services.AddSingleton<ILauncherShellService, WindowsLauncherShellService>();
 
-        services.AddSingleton<ILauncherContentStateStore, YamlLauncherContentStateStore>();
+        services.AddSingleton<YamlLauncherContentStateStore>();
         services.AddSingleton<ILocalLauncherContentService, FileSystemLocalLauncherContentService>();
         services.AddSingleton<IManualModificationImporter, FileSystemManualModificationImporter>();
         services.AddSingleton<IModificationImageFileService, FileSystemModificationImageFileService>();
-        services.AddSingleton<IModificationThemeCache, FileSystemModificationThemeCache>();
+        services.AddSingleton<FileSystemModificationThemeCache>();
         services.AddSingleton<RemoteLauncherCatalogClient>();
         services.AddSingleton<LauncherCatalogImageCache>();
         services.AddSingleton<LauncherLocalContentReconciler>();
@@ -409,17 +407,17 @@ internal sealed class LauncherApplicationHost : IDisposable
     private static void AddPreferencesServices(IServiceCollection services, string preferencesFilePath)
     {
         services.TryAddSingleton<IAtomicFileWriter, AtomicFileWriter>();
-        services.AddSingleton<IYamlDocumentStore<LauncherPreferencesSchemaDocument>>(serviceProvider =>
+        services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LauncherPreferencesSchemaDocument>(
                 preferencesFilePath,
                 serviceProvider.GetRequiredService<IAtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LauncherPreferencesSchemaDocument>>>()));
-        services.AddSingleton<IYamlDocumentStore<LauncherPreferencesDocument>>(serviceProvider =>
+        services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LauncherPreferencesDocument>(
                 preferencesFilePath,
                 serviceProvider.GetRequiredService<IAtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LauncherPreferencesDocument>>>()));
-        services.AddSingleton<IYamlDocumentStore<LegacyLauncherPreferencesDocument>>(serviceProvider =>
+        services.AddSingleton(serviceProvider =>
             new YamlDocumentStore<LegacyLauncherPreferencesDocument>(
                 preferencesFilePath,
                 serviceProvider.GetRequiredService<IAtomicFileWriter>(),

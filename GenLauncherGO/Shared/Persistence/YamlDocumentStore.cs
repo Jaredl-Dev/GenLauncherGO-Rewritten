@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Shared.Persistence;
 
-internal sealed class YamlDocumentStore<TDocument> : IYamlDocumentStore<TDocument>
+internal sealed class YamlDocumentStore<TDocument>
     where TDocument : class
 {
     private readonly IAtomicFileWriter _atomicFileWriter;
@@ -27,6 +27,10 @@ internal sealed class YamlDocumentStore<TDocument> : IYamlDocumentStore<TDocumen
 
     public bool DocumentExists => File.Exists(_documentFilePath);
 
+    /// <summary>
+    ///     Loads the document from disk.
+    /// </summary>
+    /// <returns>The loaded document, or <paramref name="defaultDocument" />.</returns>
     public TDocument Load(TDocument defaultDocument)
     {
         ArgumentNullException.ThrowIfNull(defaultDocument);
@@ -55,6 +59,10 @@ internal sealed class YamlDocumentStore<TDocument> : IYamlDocumentStore<TDocumen
         }
     }
 
+    /// <summary>
+    ///     Saves the document to disk.
+    /// </summary>
+    /// <remarks>Persistence failures are logged and propagated to the caller.</remarks>
     public void Save(TDocument document)
     {
         ArgumentNullException.ThrowIfNull(document);

@@ -32,7 +32,7 @@ internal sealed class AddModificationViewModel : ObservableObject, IDisposable
 
     private readonly CancellationTokenSource _metadataCancellation = new();
 
-    private readonly IRemotePackageSizeResolver _packageSizeResolver;
+    private readonly ManagedPackageSourceResolver _packageSizeResolver;
 
     private readonly string _packageSizeUnavailableText;
 
@@ -42,7 +42,7 @@ internal sealed class AddModificationViewModel : ObservableObject, IDisposable
     public AddModificationViewModel(
         IReadOnlyList<string> modificationNames,
         ILauncherContentCatalog catalog,
-        IRemotePackageSizeResolver packageSizeResolver,
+        ManagedPackageSourceResolver packageSizeResolver,
         ILauncherStringLocalizer stringLocalizer,
         ILogger<AddModificationViewModel>? logger = null)
     {
