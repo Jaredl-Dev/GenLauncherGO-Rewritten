@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
@@ -115,9 +116,9 @@ internal sealed class PackageDownloadService : IPackageDownloadService
         }
         // The host answered but refuses the file: it was deleted, moved or made private, as with the repository's
         // OneDrive links, which are now deleted or behind a sign-in. Unlike a network failure, retrying cannot help.
-        catch (HttpRequestException exception) when (exception.StatusCode is HttpStatusCode.Unauthorized or
-                                                          HttpStatusCode.Forbidden or HttpStatusCode.NotFound or
-                                                          HttpStatusCode.Gone)
+        catch (Exception exception) when ((FindNetworkFailure(exception) as HttpRequestException)?.StatusCode is
+                                              HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or
+                                              HttpStatusCode.NotFound or HttpStatusCode.Gone)
         {
             _logger.LogWarning(
                 exception,
@@ -126,7 +127,7 @@ internal sealed class PackageDownloadService : IPackageDownloadService
                 version.Version);
             return PackageDownloadResult.RecoverableFailure("PackageDownloadFileUnavailable");
         }
-        catch (Exception exception) when (exception is HttpRequestException or TimeoutException)
+        catch (Exception exception) when (FindNetworkFailure(exception) is not null)
         {
             return CreateRecoverableProviderFailure(version, exception);
         }
@@ -241,6 +242,26 @@ internal sealed class PackageDownloadService : IPackageDownloadService
                    version.ContentKey)
                ?? throw new InvalidOperationException(
                    "The package version did not resolve to a supported launcher content path.");
+    }
+
+    /// <summary>
+    ///     Finds the network failure behind an exception, or returns <see langword="null" /> when there is none.
+    /// </summary>
+    /// <remarks>
+    ///     The downloader reports its last failed attempt inside an <see cref="IOException" />, and a dropped connection is
+    ///     an <see cref="IOException" /> itself, so the type alone cannot tell a network failure from a storage failure.
+    /// </remarks>
+    private static Exception? FindNetworkFailure(Exception exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is HttpRequestException or HttpIOException or SocketException or TimeoutException)
+            {
+                return current;
+            }
+        }
+
+        return null;
     }
 
     private PackageDownloadResult CreateRecoverableProviderFailure(
