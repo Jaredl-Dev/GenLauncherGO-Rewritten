@@ -5,7 +5,6 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Remote;
 using GenLauncherGO.Shared.Remote;

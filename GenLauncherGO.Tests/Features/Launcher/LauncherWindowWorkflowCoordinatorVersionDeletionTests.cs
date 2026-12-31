@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Dialogs;

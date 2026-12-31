@@ -5,7 +5,6 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Updating;

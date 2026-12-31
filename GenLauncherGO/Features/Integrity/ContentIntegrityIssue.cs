@@ -1,3 +1,5 @@
+using GenLauncherGO.Features.Mods;
+
 namespace GenLauncherGO.Features.Integrity;
 
 internal sealed record ContentIntegrityIssue(

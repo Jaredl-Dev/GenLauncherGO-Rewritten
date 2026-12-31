@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;

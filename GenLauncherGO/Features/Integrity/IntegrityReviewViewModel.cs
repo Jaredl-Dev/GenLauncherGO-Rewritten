@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
+using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Formatting;
 using GenLauncherGO.Shared.Localization;
 

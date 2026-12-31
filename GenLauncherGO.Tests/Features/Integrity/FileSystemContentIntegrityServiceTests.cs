@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Integrity;
+using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;

@@ -1,5 +1,4 @@
 using System.IO;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;

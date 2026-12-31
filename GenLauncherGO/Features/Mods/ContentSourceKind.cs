@@ -1,4 +1,4 @@
-namespace GenLauncherGO.Features.Integrity;
+namespace GenLauncherGO.Features.Mods;
 
 /// <summary>
 ///     Describes the authoritative source for installed launcher content.

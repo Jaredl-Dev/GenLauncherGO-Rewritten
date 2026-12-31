@@ -1,4 +1,3 @@
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
 
 namespace GenLauncherGO.Tests.Features.Mods;

@@ -6,7 +6,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Images;

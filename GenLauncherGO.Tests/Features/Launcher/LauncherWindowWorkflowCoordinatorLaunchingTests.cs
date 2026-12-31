@@ -1,5 +1,4 @@
 using System.Threading;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
