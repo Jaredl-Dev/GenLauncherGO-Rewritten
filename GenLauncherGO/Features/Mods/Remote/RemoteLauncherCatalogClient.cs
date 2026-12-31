@@ -50,15 +50,6 @@ internal sealed class RemoteLauncherCatalogClient
             cancellationToken).ConfigureAwait(false);
     }
 
-    public IReadOnlyList<string> GetModificationNames(RemoteLauncherCatalog catalog)
-    {
-        ArgumentNullException.ThrowIfNull(catalog);
-
-        return catalog.Modifications
-            .Select(modification => modification.Name)
-            .ToList();
-    }
-
     public async Task<IReadOnlyList<RemoteModificationManifest>> DownloadInstalledModDataAsync(
         RemoteLauncherCatalog catalog,
         IReadOnlyCollection<string> installedModNames,

@@ -275,10 +275,10 @@ public sealed class LauncherApplicationHostTests
             return ExecutableDirectory;
         }
 
-        public LauncherRestartResult TryRestartCurrentProcess(bool asAdministrator)
+        public bool TryRestartCurrentProcess(bool asAdministrator)
         {
             RestartCount++;
-            return LauncherRestartResult.Success;
+            return true;
         }
 
         public ILauncherSingleInstanceGuard TryAcquireSingleInstance(string instanceName, TimeSpan retryDelay)

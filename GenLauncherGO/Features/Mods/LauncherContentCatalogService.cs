@@ -348,7 +348,9 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
 
         RemoteLauncherCatalog repositoryData = _state.RepositoryData;
         var installedMods = _state.Data.Modifications.Select(mod => mod.Name).ToList();
-        _state.RepositoryModificationNames = _remoteCatalogClient.GetModificationNames(repositoryData);
+        _state.RepositoryModificationNames = repositoryData.Modifications
+            .Select(modification => modification.Name)
+            .ToList();
 
         IReadOnlyList<RemoteModificationManifest> installedManifests = await _remoteCatalogClient
             .DownloadInstalledModDataAsync(

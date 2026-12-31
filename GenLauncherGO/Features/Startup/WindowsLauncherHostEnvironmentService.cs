@@ -82,16 +82,15 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
         return Path.GetDirectoryName(executablePath) ?? AppContext.BaseDirectory;
     }
 
-    public LauncherRestartResult TryRestartCurrentProcess(bool asAdministrator)
+    public bool TryRestartCurrentProcess(bool asAdministrator)
     {
         try
         {
             string? executablePath = _processPathResolver();
             if (string.IsNullOrWhiteSpace(executablePath))
             {
-                const string MissingExecutableMessage = "The launcher executable path could not be resolved.";
-                _logger.LogError(MissingExecutableMessage);
-                return LauncherRestartResult.Failure(MissingExecutableMessage);
+                _logger.LogError("The launcher executable path could not be resolved.");
+                return false;
             }
 
             var process = Process.Start(new ProcessStartInfo
@@ -103,21 +102,20 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
             });
             if (process == null)
             {
-                const string StartFailureMessage = "Windows did not start the replacement launcher process.";
-                _logger.LogError(StartFailureMessage);
-                return LauncherRestartResult.Failure(StartFailureMessage);
+                _logger.LogError("Windows did not start the replacement launcher process.");
+                return false;
             }
 
             process.Dispose();
             _logger.LogInformation(
                 "Started a replacement launcher process for restart. As administrator: {AsAdministrator}.",
                 asAdministrator);
-            return LauncherRestartResult.Success;
+            return true;
         }
         catch (Exception exception)
         {
             _logger.LogError(exception, "Could not start a replacement launcher process.");
-            return LauncherRestartResult.Failure(exception.Message);
+            return false;
         }
     }
 

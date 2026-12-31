@@ -572,7 +572,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         IReadOnlyList<LauncherContent> patches = _catalog.Data.GetPatchesFor(
             SelectedModifications.FirstOrDefault()?.ContainerModification);
         PatchesListSource = CreateChildActivityViewModels(patches);
-        NormalizeSelection(PatchesListSource, false);
+        NormalizeSelection(PatchesListSource);
         TrackChildActivityTiles(PatchesListSource);
         UpdateChildDownloadTabIndicators();
     }
@@ -1304,16 +1304,14 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         }
     }
 
-    private static void NormalizeSelection(
-        IEnumerable<ModificationViewModel> modifications,
-        bool allowsMultiple)
+    private static void NormalizeSelection(IEnumerable<ModificationViewModel> modifications)
     {
         IReadOnlyList<ModificationViewModel> materialized = modifications.ToList();
         var selectedKeys = materialized
             .Where(modification => modification.IsSelected)
             .Select(modification => modification.ContainerModification.ContentKey)
             .ToHashSet();
-        RestoreSelection(materialized, selectedKeys, allowsMultiple);
+        RestoreSelection(materialized, selectedKeys, false);
     }
 
     private void AddImportedChildContent(

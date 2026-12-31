@@ -117,7 +117,6 @@ internal sealed class PackageProgressTracker
                 totalBytes,
                 _totalBytesRead,
                 progressPercentage,
-                null,
                 speedBytesPerSecond,
                 estimatedTimeRemaining);
         }

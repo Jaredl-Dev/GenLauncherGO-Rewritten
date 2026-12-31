@@ -25,7 +25,8 @@ internal interface ILauncherHostEnvironmentService
     /// <param name="asAdministrator">
     ///     <see langword="true" /> to have Windows ask for elevation; declining the prompt is reported as a failure.
     /// </param>
-    LauncherRestartResult TryRestartCurrentProcess(bool asAdministrator);
+    /// <returns><see langword="true" /> when the replacement process started; failures are logged.</returns>
+    bool TryRestartCurrentProcess(bool asAdministrator);
 
     /// <summary>
     ///     Attempts to acquire the launcher single-instance guard; the returned guard reports whether startup may continue.

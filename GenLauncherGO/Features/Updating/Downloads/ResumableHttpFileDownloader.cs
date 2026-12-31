@@ -170,7 +170,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
             File.Exists(request.DestinationFilePath) &&
             new FileInfo(request.DestinationFilePath).Length == request.ExpectedBytes.Value)
         {
-            ReportProgress(progress, request.ExpectedBytes, existingBytes);
+            progress?.Report(new DownloadProgress(request.ExpectedBytes, existingBytes));
             return;
         }
 
@@ -217,7 +217,7 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         long? totalBytes = ResolveTotalBytes(request, response, existingBytes, serverAcceptedResume);
         FileMode fileMode = existingBytes > 0 && serverAcceptedResume ? FileMode.Append : FileMode.Create;
         long bytesDownloaded = existingBytes;
-        ReportProgress(progress, totalBytes, bytesDownloaded);
+        progress?.Report(new DownloadProgress(totalBytes, bytesDownloaded));
 
         await using FileStream destinationStream = new(
             request.DestinationFilePath,
@@ -378,12 +378,12 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
                 TimeSpan elapsed = _timeProvider.GetElapsedTime(progressStartTimestamp);
                 if (elapsed - lastReportElapsed >= _progressReportInterval)
                 {
-                    ReportProgress(progress, totalBytes, bytesDownloaded);
+                    progress?.Report(new DownloadProgress(totalBytes, bytesDownloaded));
                     lastReportElapsed = elapsed;
                 }
             }
 
-            ReportProgress(progress, totalBytes, bytesDownloaded);
+            progress?.Report(new DownloadProgress(totalBytes, bytesDownloaded));
             return bytesDownloaded;
         }
         finally
@@ -403,19 +403,5 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         double multiplier = Math.Pow(2, Math.Max(0, attempt - 1));
         double delayMilliseconds = _initialRetryDelay.TotalMilliseconds * multiplier;
         return TimeSpan.FromMilliseconds(Math.Min(delayMilliseconds, TimeSpan.FromSeconds(30).TotalMilliseconds));
-    }
-
-    private static void ReportProgress(
-        IProgress<DownloadProgress>? progress,
-        long? totalBytes,
-        long bytesDownloaded)
-    {
-        double? percentage = null;
-        if (totalBytes is > 0)
-        {
-            percentage = Math.Round((double)bytesDownloaded / totalBytes.Value * 100, 2);
-        }
-
-        progress?.Report(new DownloadProgress(totalBytes, bytesDownloaded, percentage));
     }
 }

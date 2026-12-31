@@ -42,7 +42,7 @@ public sealed class S3PackageUpdaterBehaviorTests
         downloader.Requests.Should().BeEmpty();
         (await File.ReadAllTextAsync(Path.Combine(paths.InstalledPath.FullPath, "Data", "readme.txt"), TestContext.Current.CancellationToken))
             .Should().Be("payload");
-        progress.Reports.Should().Contain(report => report.FileName == null);
+        progress.Reports.Should().Contain(report => report.ProgressPercentage == 100);
     }
 
     [Theory]

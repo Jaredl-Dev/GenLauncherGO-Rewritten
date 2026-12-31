@@ -89,24 +89,18 @@ internal sealed class LauncherShutdownCoordinator
         }
         else if (restartKind == LauncherRestartKind.Administrator)
         {
-            LauncherRestartResult administratorResult =
-                _hostEnvironmentService.TryRestartCurrentProcess(asAdministrator: true);
-            if (administratorResult.Succeeded)
+            if (_hostEnvironmentService.TryRestartCurrentProcess(asAdministrator: true))
             {
                 return;
             }
 
             _logger.LogWarning(
-                "The launcher could not restart as administrator; falling back to a normal launcher restart. {RestartError}",
-                administratorResult.ErrorMessage);
+                "The launcher could not restart as administrator; falling back to a normal launcher restart.");
         }
 
-        LauncherRestartResult result = _hostEnvironmentService.TryRestartCurrentProcess(asAdministrator: false);
-        if (!result.Succeeded)
+        if (!_hostEnvironmentService.TryRestartCurrentProcess(asAdministrator: false))
         {
-            _logger.LogError(
-                "The requested launcher restart could not start a replacement process. {RestartError}",
-                result.ErrorMessage);
+            _logger.LogError("The requested launcher restart could not start a replacement process.");
         }
     }
 

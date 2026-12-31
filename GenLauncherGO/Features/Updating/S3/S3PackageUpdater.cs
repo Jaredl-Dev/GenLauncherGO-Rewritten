@@ -181,7 +181,7 @@ internal sealed class S3PackageUpdater : IS3PackageUpdater
         var progressState = new PackageProgressTracker(totalPackageSize, resumedBytes);
         if (downloadWorkItems.Count == 0)
         {
-            progress?.Report(new PackageUpdateProgress(0, 0, 100, null));
+            progress?.Report(new PackageUpdateProgress(0, 0, 100));
         }
 
         SemaphoreSlim downloadSlots = new(MaxConcurrentFileDownloads);
