@@ -30,13 +30,13 @@ internal sealed class LauncherGameSessionCoordinator
     private readonly ILaunchPreparationService _launchPreparationService;
     private readonly ILogger<LauncherGameSessionCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
     private readonly LauncherRuntimeContext _runtimeContext;
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LauncherGameSessionCoordinator(
         LauncherRuntimeContext runtimeContext,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         WindowsGameInstallationService installationService,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,

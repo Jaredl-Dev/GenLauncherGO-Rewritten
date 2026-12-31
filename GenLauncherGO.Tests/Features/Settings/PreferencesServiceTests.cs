@@ -2,9 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Settings.Executables;
-using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Settings;
 
@@ -17,13 +15,13 @@ public sealed class PreferencesServiceTests
         using var directory = new TestDirectory();
         string filePath = directory.GetPath("LauncherPreferences.yaml");
         string externalPath = directory.CreateFile("AppData/Community Client/client.exe", string.Empty);
-        PreferencesService service = CreateService(filePath);
+        PreferencesService service = TestPreferencesService.Load(filePath);
         LauncherGamePreferences game = new LauncherGamePreferences()
             .WithCustomExecutables(Kind, [new LauncherCustomExecutable("External", externalPath)])
             .WithSelectedExecutable(Kind, externalPath);
 
         service.Update(new LauncherPreferences { Games = new LauncherGamePreferencesSet { ZeroHour = game } });
-        PreferencesService reloaded = CreateService(filePath);
+        PreferencesService reloaded = TestPreferencesService.Load(filePath);
 
         reloaded.Current.Games.ZeroHour.GetCustomExecutables(Kind).Should().ContainSingle()
             .Which.ExecutablePath.Should().Be(externalPath);
@@ -42,7 +40,7 @@ public sealed class PreferencesServiceTests
         string rootPath = directory.CreateFile("Game/custom.exe", string.Empty);
         string externalPath = directory.CreateFile("External/custom.exe", string.Empty);
         string builtInPath = directory.CreateFile("Game/generals.exe", string.Empty);
-        PreferencesService service = CreateService(directory.GetPath("LauncherPreferences.yaml"));
+        PreferencesService service = TestPreferencesService.Load(directory.GetPath("LauncherPreferences.yaml"));
 
         service.Update(new LauncherPreferences
         {
@@ -76,7 +74,7 @@ public sealed class PreferencesServiceTests
         string preferencesFilePath = directory.CreateFile(
             "LauncherPreferences.yaml",
             "Installations: [");
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         service.PersistLoadedPreferences();
 
@@ -97,7 +95,7 @@ public sealed class PreferencesServiceTests
             AutoDeleteOldVersions: true
             SelectedGameClient: generalszh.exe
             """);
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         service.PersistLoadedPreferences();
 
@@ -126,7 +124,7 @@ public sealed class PreferencesServiceTests
         string preferencesFilePath = directory.CreateFile(
             "LauncherPreferences.yaml",
             FuturePreferences);
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         service.PersistLoadedPreferences();
 
@@ -158,7 +156,7 @@ public sealed class PreferencesServiceTests
                 GameArguments:
             """);
 
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         service.Current.Installations.Should().Be(new LauncherInstallations());
         service.Current.LastSelectedGame.Should().BeNull();
@@ -185,7 +183,7 @@ public sealed class PreferencesServiceTests
             "RealSettings");
         string preferencesFilePath = Path.Combine(linkedDirectory, "LauncherPreferences.yaml");
         File.WriteAllText(preferencesFilePath, MalformedPreferences);
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         Action act = service.PersistLoadedPreferences;
 
@@ -201,7 +199,7 @@ public sealed class PreferencesServiceTests
         string preferencesFilePath = Path.Combine(directory.Path, "LauncherPreferences.yaml");
         string generalsDirectory = directory.CreateDirectory("Generals");
         string zeroHourDirectory = directory.CreateDirectory("ZeroHour");
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
         var preferences = new LauncherPreferences
         {
             Installations = new LauncherInstallations
@@ -250,7 +248,7 @@ public sealed class PreferencesServiceTests
         };
 
         service.Update(preferences);
-        PreferencesService reloadedService = CreateService(preferencesFilePath);
+        PreferencesService reloadedService = TestPreferencesService.Load(preferencesFilePath);
 
         LauncherPreferences persisted = reloadedService.Current;
         persisted.Installations.Generals.Should().Be(Path.GetFullPath(generalsDirectory));
@@ -313,7 +311,7 @@ public sealed class PreferencesServiceTests
                   ExecutableName: generals.exe
             """);
 
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
 
         service.Current.Shared.HasShownRetailGenPatcherRecommendation.Should().BeFalse();
         service.Current.Games.ZeroHour.CustomGameClients.Should().ContainSingle()
@@ -329,7 +327,7 @@ public sealed class PreferencesServiceTests
     {
         using var directory = new TestDirectory();
         string preferencesFilePath = Path.Combine(directory.Path, "LauncherPreferences.yaml");
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
         LauncherPreferences? changedPreferences = null;
         service.PreferencesChanged += (_, current) => changedPreferences = current;
         var preferences = new LauncherPreferences
@@ -351,7 +349,7 @@ public sealed class PreferencesServiceTests
     {
         using var directory = new TestDirectory();
         string preferencesFilePath = directory.CreateDirectory("LauncherPreferences.yaml");
-        PreferencesService service = CreateService(preferencesFilePath);
+        PreferencesService service = TestPreferencesService.Load(preferencesFilePath);
         LauncherPreferences? changedPreferences = null;
         service.PreferencesChanged += (_, current) => changedPreferences = current;
         var preferences = new LauncherPreferences
@@ -366,22 +364,5 @@ public sealed class PreferencesServiceTests
         service.Current.Should().Be(new LauncherPreferences());
         changedPreferences.Should().BeNull();
         Directory.Exists(preferencesFilePath).Should().BeTrue();
-    }
-
-    private static PreferencesService CreateService(string preferencesFilePath)
-    {
-        return new PreferencesService(
-            new YamlDocumentStore<LauncherPreferencesSchemaDocument>(
-                preferencesFilePath,
-                new AtomicFileWriter(),
-                NullLogger<YamlDocumentStore<LauncherPreferencesSchemaDocument>>.Instance),
-            new YamlDocumentStore<LauncherPreferencesDocument>(
-                preferencesFilePath,
-                new AtomicFileWriter(),
-                NullLogger<YamlDocumentStore<LauncherPreferencesDocument>>.Instance),
-            new YamlDocumentStore<LegacyLauncherPreferencesDocument>(
-                preferencesFilePath,
-                new AtomicFileWriter(),
-                NullLogger<YamlDocumentStore<LegacyLauncherPreferencesDocument>>.Instance));
     }
 }

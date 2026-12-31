@@ -19,7 +19,7 @@ internal static class TestLauncherLaunchCoordinator
 {
     public static LauncherLaunchCoordinator Create(
         LauncherPackageActivityService? packageActivityService = null,
-        ILauncherPreferencesService? preferencesService = null,
+        PreferencesService? preferencesService = null,
         ILauncherStringLocalizer? stringLocalizer = null,
         ILaunchPreparationService? preparationService = null,
         IGameProcessLauncher? processLauncher = null,
@@ -28,8 +28,8 @@ internal static class TestLauncherLaunchCoordinator
     {
         LauncherPackageActivityService resolvedPackageActivityService =
             packageActivityService ?? new LauncherPackageActivityService();
-        ILauncherPreferencesService resolvedPreferencesService =
-            preferencesService ?? new RecordingLauncherPreferencesService(new LauncherPreferences());
+        PreferencesService resolvedPreferencesService =
+            preferencesService ?? TestPreferencesService.CreateDefault();
         ILauncherStringLocalizer resolvedStringLocalizer =
             stringLocalizer ?? new FakeStringLocalizer();
         ILauncherDialogService resolvedDialogService =

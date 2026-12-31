@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Features.Launcher;
@@ -17,12 +18,13 @@ public sealed class LauncherWindowListControllerTests
     {
         StaTestRunner.Run(() =>
         {
+            using TestDirectory directory = new();
             FakeLauncherContentCatalog catalog = TestLauncherContent.Catalog()
                 .WithMod("First")
                 .WithMod("Second")
                 .Selected("First")
                 .Build();
-            ControllerFixture fixture = CreateFixture(catalog, true);
+            ControllerFixture fixture = CreateFixture(catalog, true, TestPreferencesService.Load(directory));
             ModificationViewModel firstTile = fixture.ViewModel.ModsListSource[0];
             ModificationViewModel secondTile = fixture.ViewModel.ModsListSource[1];
 
@@ -78,12 +80,13 @@ public sealed class LauncherWindowListControllerTests
     {
         StaTestRunner.Run(() =>
         {
+            using TestDirectory directory = new();
             FakeLauncherContentCatalog catalog = TestLauncherContent.Catalog()
                 .WithMod("First")
                 .WithMod("Second")
                 .Selected("First")
                 .Build();
-            ControllerFixture fixture = CreateFixture(catalog, true);
+            ControllerFixture fixture = CreateFixture(catalog, true, TestPreferencesService.Load(directory));
             fixture.ViewModel.ModsListSource[0].IsSelected = false;
             fixture.ViewModel.ModsListSource[1].IsSelected = true;
 
@@ -181,11 +184,13 @@ public sealed class LauncherWindowListControllerTests
 
     private static ControllerFixture CreateFixture(
         FakeLauncherContentCatalog? catalog = null,
-        bool initializeViewModel = false)
+        bool initializeViewModel = false,
+        PreferencesService? preferencesService = null)
     {
         return new ControllerFixture(
             catalog ?? new FakeLauncherContentCatalog(),
-            initializeViewModel);
+            initializeViewModel,
+            preferencesService);
     }
 
     private static ListBox CreateBoundListBox(
@@ -226,11 +231,12 @@ public sealed class LauncherWindowListControllerTests
     {
         public ControllerFixture(
             FakeLauncherContentCatalog catalog,
-            bool initializeViewModel)
+            bool initializeViewModel,
+            PreferencesService? preferencesService)
         {
             LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create();
             RuntimeContext = runtimeContext;
-            ViewModel = TestMainWindowViewModel.Create(catalog, runtimeContext: runtimeContext);
+            ViewModel = TestMainWindowViewModel.Create(catalog, preferencesService, runtimeContext);
             ModsList = CreateBoundListBox("ModsList", SelectionMode.Single, ViewModel.ModsListSource);
             PatchesList = CreateBoundListBox("PatchesList", SelectionMode.Single, ViewModel.PatchesListSource);
             AddonsList = CreateBoundListBox(

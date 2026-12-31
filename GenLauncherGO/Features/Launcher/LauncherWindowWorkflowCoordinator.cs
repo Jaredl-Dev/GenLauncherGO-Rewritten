@@ -41,7 +41,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
 
     private readonly ILauncherShellService _launcherShellService;
 
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
 
     private readonly ILogger<LauncherWindowWorkflowCoordinator> _logger;
 
@@ -56,7 +56,7 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherLaunchReadinessCoordinator launchReadinessCoordinator,
         LauncherGameSessionCoordinator gameSessionCoordinator,
         ILauncherShellService launcherShellService,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer,
         Func<LauncherSettingsWindow> launcherSettingsWindowFactory,
         ILauncherDialogService dialogService,

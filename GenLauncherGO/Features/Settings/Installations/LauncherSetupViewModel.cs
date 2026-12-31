@@ -9,10 +9,10 @@ namespace GenLauncherGO.Features.Settings.Installations;
 /// </summary>
 internal sealed class LauncherSetupViewModel
 {
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
 
     public LauncherSetupViewModel(
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         LauncherInstallationsViewModel installations,
         bool detectInstallationsOnOpen = true)
     {

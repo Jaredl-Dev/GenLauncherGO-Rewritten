@@ -21,5 +21,5 @@ internal interface IStandaloneStartupWorkflow
     /// </summary>
     Task<StandaloneStartupResult> RunAsync(
         LauncherStoragePaths storagePaths,
-        ILauncherPreferencesService preferencesService);
+        PreferencesService preferencesService);
 }

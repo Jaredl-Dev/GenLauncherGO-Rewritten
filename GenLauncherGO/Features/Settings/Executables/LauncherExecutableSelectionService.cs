@@ -15,14 +15,14 @@ internal sealed class LauncherExecutableSelectionService
 
     private readonly LauncherRuntimeContext _launcherContext;
 
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
 
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LauncherExecutableSelectionService(
         WindowsGameExecutableDiscoveryService gameExecutableDiscoveryService,
         LauncherRuntimeContext launcherContext,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer)
     {
         _gameExecutableDiscoveryService = gameExecutableDiscoveryService;

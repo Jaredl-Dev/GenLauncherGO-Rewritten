@@ -12,7 +12,8 @@ public sealed class LauncherSettingsViewModelTests
     [Fact]
     public void GameArguments_WhenChanged_PersistsImmediately()
     {
-        var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
+        using TestDirectory directory = new();
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, new LauncherPreferences
         {
             Games = new LauncherGamePreferencesSet
             {
@@ -24,7 +25,7 @@ public sealed class LauncherSettingsViewModelTests
 
         viewModel.GameArguments = "-quickstart";
 
-        preferencesService.Updates.Should().ContainSingle();
+        preferencesService = TestPreferencesService.Load(directory);
         preferencesService.Current.Games.Generals.GameArguments.Should().Be("-generals");
         preferencesService.Current.Games.ZeroHour.GameArguments.Should().Be("-quickstart");
         viewModel.GameArguments.Should().Be("-quickstart");
@@ -33,19 +34,19 @@ public sealed class LauncherSettingsViewModelTests
     [Fact]
     public void UseSystemLanguage_WhenSelected_PersistsAndRequestsRestartPrompt()
     {
+        using TestDirectory directory = new();
         var preferences = new LauncherPreferences
         {
             Shared = new LauncherSharedPreferences { UseEnglishLanguage = true }
         };
-        var preferencesService = new RecordingLauncherPreferencesService(preferences);
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, preferences);
         LauncherSettingsViewModel viewModel = CreateViewModel(preferencesService);
         int promptRequestCount = 0;
         viewModel.LanguagePreferenceChanged += (_, _) => promptRequestCount++;
 
         viewModel.UseSystemLanguage = true;
 
-        preferencesService.Updates.Should().ContainSingle();
-        preferencesService.Current.Shared.UseEnglishLanguage.Should().BeFalse();
+        TestPreferencesService.Load(directory).Current.Shared.UseEnglishLanguage.Should().BeFalse();
         promptRequestCount.Should().Be(1);
         viewModel.UseEnglishLanguage.Should().BeFalse();
         viewModel.UseSystemLanguage.Should().BeTrue();
@@ -54,14 +55,13 @@ public sealed class LauncherSettingsViewModelTests
     [Fact]
     public void UseSystemLanguage_WhenPersistenceFails_RestoresPreviousValueWithoutRequestingRestart()
     {
+        using TestDirectory directory = new();
         var preferences = new LauncherPreferences
         {
             Shared = new LauncherSharedPreferences { UseEnglishLanguage = true }
         };
-        var preferencesService = new RecordingLauncherPreferencesService(preferences)
-        {
-            UpdateFailure = new LauncherPreferencesPersistenceException(new IOException("locked"))
-        };
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, preferences);
+        using FileStream savingBlocked = TestPreferencesService.BlockSaving(directory);
         LauncherSettingsViewModel viewModel = CreateViewModel(preferencesService);
         int failureRequestCount = 0;
         int restartRequestCount = 0;
@@ -80,6 +80,7 @@ public sealed class LauncherSettingsViewModelTests
     [Fact]
     public void RefreshAfterGameManagementChange_RefreshesCachedPreferencesForActiveSession()
     {
+        using TestDirectory directory = new();
         var preferences = new LauncherPreferences
         {
             Installations = new LauncherInstallations
@@ -89,7 +90,7 @@ public sealed class LauncherSettingsViewModelTests
             },
             LastSelectedGame = SupportedGame.ZeroHour
         };
-        var preferencesService = new RecordingLauncherPreferencesService(preferences);
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, preferences);
         LauncherSettingsViewModel viewModel = CreateViewModel(preferencesService);
         preferencesService.Update(preferences with
         {
@@ -111,7 +112,8 @@ public sealed class LauncherSettingsViewModelTests
     [Fact]
     public void RefreshAfterGameManagementChange_AfterRuntimeSwitch_RefreshesGameSpecificArgumentFields()
     {
-        var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
+        using TestDirectory directory = new();
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, new LauncherPreferences
         {
             Games = new LauncherGamePreferencesSet
             {
@@ -149,7 +151,7 @@ public sealed class LauncherSettingsViewModelTests
     }
 
     private static LauncherSettingsViewModel CreateViewModel(
-        RecordingLauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILauncherShellService? shellService = null,
         LauncherRuntimeContext? runtimeContext = null)
     {

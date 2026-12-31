@@ -96,7 +96,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         ILauncherDialogService? dialogService = null,
         FakeLauncherContentCatalog? catalog = null,
         LauncherPaths? executablePaths = null,
-        ILauncherPreferencesService? preferencesService = null,
+        PreferencesService? preferencesService = null,
         IGameProcessLauncher? gameProcessLauncher = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
         Func<LauncherSettingsWindow>? launcherSettingsWindowFactory = null)
@@ -105,13 +105,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             packageActivityService ?? new LauncherPackageActivityService();
         ILauncherDialogService resolvedDialogService = dialogService ?? Substitute.For<ILauncherDialogService>();
         FakeLauncherContentCatalog resolvedCatalog = catalog ?? CreateCatalog();
-        ILauncherPreferencesService resolvedPreferencesService =
-            preferencesService ?? Substitute.For<ILauncherPreferencesService>();
-        if (preferencesService == null)
-        {
-            resolvedPreferencesService.Current.Returns(new LauncherPreferences());
-        }
-
+        PreferencesService resolvedPreferencesService =
+            preferencesService ?? TestPreferencesService.CreateDefault();
         FakeStringLocalizer stringLocalizer = new();
         LauncherLaunchCoordinator resolvedLaunchCoordinator = launchCoordinator ??
                                                               TestLauncherLaunchCoordinator.Create(
@@ -219,10 +214,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         LauncherPackageActivityAdmissionService? activityAdmissionService = null,
         LauncherPaths? paths = null)
     {
-        ILauncherPreferencesService preferencesService = Substitute.For<ILauncherPreferencesService>();
-        preferencesService.Current.Returns(new LauncherPreferences());
         return new LauncherModificationDownloadCoordinator(
-            preferencesService,
+            TestPreferencesService.CreateDefault(),
             catalog,
             packageDownloadService ?? Substitute.For<IPackageDownloadService>(),
             TestLaunchContentIntegrityCoordinator.Create(
@@ -236,6 +229,21 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             dialogService,
             new FakeStringLocalizer(),
             NullLogger<LauncherModificationDownloadCoordinator>.Instance);
+    }
+
+    /// <summary>
+    ///     Checks that a closed window no longer follows preference changes, so nothing keeps it in memory.
+    /// </summary>
+    private static void AssertIgnoresPreferenceChanges(
+        MainWindowViewModel viewModel,
+        PreferencesService preferencesService)
+    {
+        preferencesService.Update(new LauncherPreferences
+        {
+            Installations = new LauncherInstallations { Generals = @"C:\Games\Generals" }
+        });
+
+        viewModel.GameChoices.Should().OnlyContain(choice => !choice.IsAvailable);
     }
 
     private static FakeLauncherContentCatalog CreateCatalog()
@@ -364,7 +372,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         public WorkflowFixture(
             FakeLauncherContentCatalog? catalog = null,
             LauncherPackageActivityService? packageActivityService = null,
-            ILauncherPreferencesService? preferencesService = null,
+            PreferencesService? preferencesService = null,
             LauncherLaunchCoordinator? launchCoordinator = null)
         {
             FakeLauncherContentCatalog resolvedCatalog = catalog ?? CreateCatalog();

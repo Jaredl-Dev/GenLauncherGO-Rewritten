@@ -17,15 +17,15 @@ internal static class TestMainWindowViewModel
 {
     public static MainWindowViewModel Create(
         ILauncherContentCatalog? catalog = null,
-        ILauncherPreferencesService? preferencesService = null,
+        PreferencesService? preferencesService = null,
         LauncherRuntimeContext? runtimeContext = null,
         LauncherPackageActivityService? packageActivityService = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
         ILauncherStringLocalizer? stringLocalizer = null)
     {
         ILauncherContentCatalog resolvedCatalog = catalog ?? new FakeLauncherContentCatalog();
-        ILauncherPreferencesService resolvedPreferencesService =
-            preferencesService ?? new RecordingLauncherPreferencesService(new LauncherPreferences());
+        PreferencesService resolvedPreferencesService =
+            preferencesService ?? TestPreferencesService.CreateDefault();
         LauncherRuntimeContext resolvedRuntimeContext = runtimeContext ?? TestLauncherRuntimeContext.Create();
         ILauncherStringLocalizer resolvedStringLocalizer =
             stringLocalizer ?? new FakeStringLocalizer();

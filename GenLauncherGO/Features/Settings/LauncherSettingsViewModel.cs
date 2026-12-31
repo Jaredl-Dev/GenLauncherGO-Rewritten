@@ -13,7 +13,7 @@ internal sealed class LauncherSettingsViewModel : ObservableObject
 {
     private readonly string _logsDirectory;
 
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
 
     private readonly LauncherRuntimeContext _runtimeContext;
 
@@ -24,7 +24,7 @@ internal sealed class LauncherSettingsViewModel : ObservableObject
     private LauncherPreferences _preferences;
 
     public LauncherSettingsViewModel(
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILauncherShellService shellService,
         LauncherRuntimeContext runtimeContext,
         LauncherInstallationsViewModel installations,

@@ -30,7 +30,7 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
         using TestDirectory directory = new();
         var storagePaths = new LauncherStoragePaths(directory.CreateDirectory("Launcher"));
         string gameDirectory = TestGameInstallations.CreateGameDirectory(directory, "Game", availableGame);
-        var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, new LauncherPreferences
         {
             Installations = new LauncherInstallations().WithPath(availableGame, gameDirectory.ToUpperInvariant()),
             LastSelectedGame = unavailablePreference
@@ -42,8 +42,7 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
         result.CanStart.Should().BeTrue();
         result.Game.Should().Be(availableGame);
         result.GameDirectory.Should().Be(PhysicalDirectoryPath.ResolveExisting(gameDirectory));
-        preferencesService.Updates.Should().ContainSingle()
-            .Which.LastSelectedGame.Should().Be(availableGame);
+        TestPreferencesService.Load(directory).Current.LastSelectedGame.Should().Be(availableGame);
     }
 
     [Fact]
@@ -57,11 +56,12 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
                 Generals = TestGameInstallations.CreateGameDirectory(directory, "Game", SupportedGame.Generals),
                 ZeroHour = TestGameInstallations.CreateGameDirectory(directory, @"Game\Zero Hour", SupportedGame.ZeroHour)
             };
-            var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
+            PreferencesService preferencesService = TestPreferencesService.Create(directory, new LauncherPreferences
             {
                 Installations = savedInstallations,
                 LastSelectedGame = SupportedGame.Generals
             });
+            LauncherPreferences savedPreferences = preferencesService.Current;
             AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow();
             using var themeScope = new ApplicationThemeScope();
             LauncherSetupViewModel? setup = null;
@@ -78,8 +78,7 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
             result.CanStart.Should().BeFalse();
             setup.Should().NotBeNull();
             setup!.ContinueCommand.CanExecute(null).Should().BeFalse();
-            preferencesService.Current.Installations.Should().Be(savedInstallations);
-            preferencesService.Updates.Should().BeEmpty();
+            preferencesService.Current.Should().BeSameAs(savedPreferences);
         });
     }
 
@@ -88,24 +87,22 @@ public sealed class AvaloniaStandaloneStartupWorkflowTests
     {
         using TestDirectory directory = new();
         var storagePaths = new LauncherStoragePaths(directory.CreateDirectory("Launcher"));
-        var preferencesService = new RecordingLauncherPreferencesService(new LauncherPreferences
+        PreferencesService preferencesService = TestPreferencesService.Create(directory, new LauncherPreferences
         {
             Installations = new LauncherInstallations
             {
                 Generals = TestGameInstallations.CreateGameDirectory(directory, "Game", SupportedGame.Generals)
             },
             LastSelectedGame = SupportedGame.ZeroHour
-        })
-        {
-            UpdateFailure = new LauncherPreferencesPersistenceException(new IOException("Disk unavailable."))
-        };
+        });
+        using FileStream savingBlocked = TestPreferencesService.BlockSaving(directory);
         var startupDialogService = new RecordingStartupDialogService();
         AvaloniaStandaloneStartupWorkflow workflow = CreateWorkflow(startupDialogService);
 
         StandaloneStartupResult result = await workflow.RunAsync(storagePaths, preferencesService);
 
         result.CanStart.Should().BeFalse();
-        preferencesService.Updates.Should().BeEmpty();
+        preferencesService.Current.LastSelectedGame.Should().Be(SupportedGame.ZeroHour);
         startupDialogService.TitledMessages.Should().ContainSingle();
     }
 

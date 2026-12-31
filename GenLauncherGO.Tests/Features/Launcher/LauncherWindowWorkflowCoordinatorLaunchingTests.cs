@@ -22,7 +22,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 dialogService: dialogService,
                 executablePaths: TestLauncherPaths.Create(directory),
                 gameProcessLauncher: processLauncher);
-            WorkflowFixture fixture = new();
+            WorkflowFixture fixture = new(preferencesService: TestPreferencesService.Load(directory));
             fixture.ViewModel.SelectedGameClientOption = new ExecutableOption(
                 "Generals",
                 "generals.exe",
@@ -56,7 +56,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
                 catalog: catalog,
                 executablePaths: TestLauncherPaths.Create(directory));
-            WorkflowFixture fixture = new(catalog);
+            WorkflowFixture fixture = new(catalog, preferencesService: TestPreferencesService.Load(directory));
             ModificationViewModel selectedTile = CreateTile(catalog.Data.GetSelectedMod()!);
             fixture.AddTile(selectedTile);
             selectedTile.IsSelected = true;

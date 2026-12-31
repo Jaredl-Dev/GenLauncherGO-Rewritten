@@ -41,7 +41,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
 
     private readonly ILauncherDialogService _launcherDialogService;
 
-    private readonly ILauncherPreferencesService _launcherPreferencesService;
+    private readonly PreferencesService _launcherPreferencesService;
 
     private readonly ILogger<LauncherLaunchCoordinator> _logger;
 
@@ -62,7 +62,7 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
     private bool _isWorldBuilderRunning;
 
     public LauncherLaunchCoordinator(
-        ILauncherPreferencesService launcherPreferencesService,
+        PreferencesService launcherPreferencesService,
         ILaunchPreparationService launchPreparationService,
         IGameProcessLauncher gameProcessLauncher,
         LaunchContentIntegrityCoordinator launchContentIntegrityCoordinator,

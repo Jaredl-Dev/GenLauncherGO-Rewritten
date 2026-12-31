@@ -28,7 +28,7 @@ public sealed class LauncherGameSessionCoordinatorTests
             {
                 Colors = TestLauncherTheme.Create()
             };
-            var preferences = new RecordingLauncherPreferencesService(new LauncherPreferences
+            PreferencesService preferences = TestPreferencesService.Create(directory, new LauncherPreferences
             {
                 Installations = new LauncherInstallations
                 {
@@ -70,7 +70,7 @@ public sealed class LauncherGameSessionCoordinatorTests
             using var directory = new TestDirectory();
             (LauncherRuntimePathContext runtimePaths, LauncherPaths generals, LauncherPaths zeroHour) =
                 TestLauncherPaths.CreateTwoGameRuntime(directory);
-            var preferences = new RecordingLauncherPreferencesService(new LauncherPreferences
+            PreferencesService preferences = TestPreferencesService.Create(directory, new LauncherPreferences
             {
                 Installations = new LauncherInstallations
                 {

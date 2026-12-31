@@ -26,7 +26,7 @@ internal sealed class LauncherModificationDownloadCoordinator
     private readonly ILauncherContentCatalog _catalog;
     private readonly ILauncherDialogService _dialogService;
     private readonly LaunchContentIntegrityCoordinator _launchContentIntegrityCoordinator;
-    private readonly ILauncherPreferencesService _launcherPreferencesService;
+    private readonly PreferencesService _launcherPreferencesService;
     private readonly ILogger<LauncherModificationDownloadCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
     private readonly IPackageDownloadService _packageDownloadService;
@@ -36,7 +36,7 @@ internal sealed class LauncherModificationDownloadCoordinator
     ///     Initializes the package download sequencing workflow.
     /// </summary>
     public LauncherModificationDownloadCoordinator(
-        ILauncherPreferencesService launcherPreferencesService,
+        PreferencesService launcherPreferencesService,
         ILauncherContentCatalog catalog,
         IPackageDownloadService packageDownloadService,
         LaunchContentIntegrityCoordinator launchContentIntegrityCoordinator,

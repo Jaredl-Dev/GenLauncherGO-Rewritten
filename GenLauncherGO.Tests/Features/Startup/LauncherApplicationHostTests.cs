@@ -284,7 +284,7 @@ public sealed class LauncherApplicationHostTests
 
         public async Task<StandaloneStartupResult> RunAsync(
             LauncherStoragePaths storagePaths,
-            ILauncherPreferencesService preferencesService)
+            PreferencesService preferencesService)
         {
             Events?.Add("setup");
             RunCount++;

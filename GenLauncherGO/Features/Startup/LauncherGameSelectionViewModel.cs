@@ -14,10 +14,10 @@ namespace GenLauncherGO.Features.Startup;
 /// </summary>
 internal sealed class LauncherGameSelectionViewModel : ObservableObject
 {
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
 
     public LauncherGameSelectionViewModel(
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer)
     {
         _preferencesService = preferencesService;

@@ -30,7 +30,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     private readonly LauncherExecutableSelectionService _executableSelectionService;
 
     private readonly LauncherLaunchCoordinator _launchCoordinator;
-    private readonly ILauncherPreferencesService _launcherPreferencesService;
+    private readonly PreferencesService _launcherPreferencesService;
 
     private readonly ILogger<MainWindowViewModel> _logger;
 
@@ -47,7 +47,7 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     private bool _startupAddModPromptEvaluated;
 
     public MainWindowViewModel(
-        ILauncherPreferencesService launcherPreferencesService,
+        PreferencesService launcherPreferencesService,
         LauncherExecutableSelectionService executableSelectionService,
         ILauncherContentCatalog catalog,
         LauncherRuntimeContext runtimeContext,

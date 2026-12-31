@@ -110,8 +110,8 @@ internal sealed class LauncherApplicationHost : IDisposable
         {
             LauncherStoragePaths storagePaths = new(_hostEnvironmentService.GetLauncherRootDirectory());
             bootstrapProvider = CreateBootstrapServiceProvider(storagePaths);
-            ILauncherPreferencesService preferencesService =
-                bootstrapProvider.GetRequiredService<ILauncherPreferencesService>();
+            PreferencesService preferencesService =
+                bootstrapProvider.GetRequiredService<PreferencesService>();
             IStandaloneStartupWorkflow startupWorkflow =
                 bootstrapProvider.GetRequiredService<IStandaloneStartupWorkflow>();
 
@@ -156,7 +156,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         IClassicDesktopStyleApplicationLifetime desktop,
         LauncherStoragePaths storagePaths,
         ServiceProvider bootstrapProvider,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         IStandaloneStartupWorkflow startupWorkflow)
     {
         using (bootstrapProvider)
@@ -372,7 +372,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<ILauncherDialogService, AvaloniaLauncherDialogService>();
 
         services.AddTransient(serviceProvider => new LauncherInstallationsViewModel(
-            serviceProvider.GetRequiredService<ILauncherPreferencesService>().Current.Installations,
+            serviceProvider.GetRequiredService<PreferencesService>().Current.Installations,
             serviceProvider.GetRequiredService<LauncherRuntimeContext>().StoragePaths,
             serviceProvider.GetRequiredService<WindowsGameInstallationService>(),
             serviceProvider.GetRequiredService<ILauncherFilePicker>(),
@@ -412,7 +412,7 @@ internal sealed class LauncherApplicationHost : IDisposable
                 preferencesFilePath,
                 serviceProvider.GetRequiredService<AtomicFileWriter>(),
                 serviceProvider.GetRequiredService<ILogger<YamlDocumentStore<LegacyLauncherPreferencesDocument>>>()));
-        services.AddSingleton<ILauncherPreferencesService, PreferencesService>();
+        services.AddSingleton<PreferencesService>();
     }
 
     private void AttachDispatcherExceptionBoundary(

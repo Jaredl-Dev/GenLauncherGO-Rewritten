@@ -382,7 +382,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 catalog,
                 packageActivityService,
                 paths);
-            WorkflowFixture fixture = new(catalog, packageActivityService);
+            WorkflowFixture fixture = new(
+                catalog,
+                packageActivityService,
+                TestPreferencesService.Load(directory));
             fixture.ViewModel.Initialize();
             ModificationViewModel tile = fixture.ViewModel.ModsListSource.Single();
             using CancellationTokenSource windowLifetime = new();
@@ -450,7 +453,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 catalog,
                 packageActivityService,
                 paths);
-            WorkflowFixture fixture = new(catalog, packageActivityService);
+            WorkflowFixture fixture = new(
+                catalog,
+                packageActivityService,
+                TestPreferencesService.Load(directory));
             fixture.ViewModel.Initialize();
             ModificationViewModel addonTile = fixture.ViewModel.AddonsListSource.Single();
             addonTile.IsSelected = true;
@@ -515,7 +521,10 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 catalog: catalog,
                 packageDownloadService: downloadService,
                 paths: paths);
-            WorkflowFixture fixture = new(catalog, packageActivityService);
+            WorkflowFixture fixture = new(
+                catalog,
+                packageActivityService,
+                TestPreferencesService.Load(directory));
             MainWindow window = CreateMainWindow(
                 fixture.ViewModel,
                 CreateCoordinator(packageActivityService, catalog: catalog),

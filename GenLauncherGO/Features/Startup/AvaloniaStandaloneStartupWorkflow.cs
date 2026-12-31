@@ -54,7 +54,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
     /// <inheritdoc />
     public async Task<StandaloneStartupResult> RunAsync(
         LauncherStoragePaths storagePaths,
-        ILauncherPreferencesService preferencesService)
+        PreferencesService preferencesService)
     {
         while (true)
         {
@@ -117,7 +117,7 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
 
     private async Task<bool> ShowSetupAsync(
         LauncherStoragePaths storagePaths,
-        ILauncherPreferencesService preferencesService)
+        PreferencesService preferencesService)
     {
         var installations = new LauncherInstallationsViewModel(
             preferencesService.Current.Installations,

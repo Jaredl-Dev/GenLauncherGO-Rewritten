@@ -17,7 +17,7 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
 {
     private readonly List<ExecutableOption> _allEntries = [];
     private readonly WindowsGameExecutableDiscoveryService _discoveryService;
-    private readonly ILauncherPreferencesService _preferencesService;
+    private readonly PreferencesService _preferencesService;
     private readonly LauncherRuntimeContext _runtimeContext;
     private readonly LauncherExecutableSelectionService _selectionService;
     private readonly ILauncherStringLocalizer _stringLocalizer;
@@ -25,7 +25,7 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
     private GameLaunchTargetKind _kind;
 
     public LauncherExecutableManagementViewModel(
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         WindowsGameExecutableDiscoveryService discoveryService,
         LauncherExecutableSelectionService selectionService,
         LauncherRuntimeContext runtimeContext,

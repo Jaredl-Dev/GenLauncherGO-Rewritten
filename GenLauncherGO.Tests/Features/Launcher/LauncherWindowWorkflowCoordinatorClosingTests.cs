@@ -54,6 +54,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
             LauncherPackageActivityService packageActivityService = new();
             packageActivityService.TryBegin(
                     "Shockwave",
@@ -61,15 +62,15 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
                 .Should()
                 .BeTrue();
             ILauncherDialogService dialogService = StubLauncherDialogService.AnsweringWarningConfirmations(false);
-            ILauncherPreferencesService preferencesService = Substitute.For<ILauncherPreferencesService>();
-            preferencesService.Current.Returns(new LauncherPreferences());
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
                 packageActivityService,
                 dialogService,
-                catalog: catalog,
-                preferencesService: preferencesService);
-            WorkflowFixture fixture = new(catalog, packageActivityService, preferencesService);
+                catalog: catalog);
+            WorkflowFixture fixture = new(
+                catalog,
+                packageActivityService,
+                TestPreferencesService.Load(directory));
             var boundary = new ControlledUiExceptionBoundary();
             MainWindow window = CreateMainWindow(
                 fixture.ViewModel,
@@ -112,8 +113,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         StaTestRunner.Run(async () =>
         {
             ILauncherDialogService dialogService = StubLauncherDialogService.AnsweringWarningConfirmations(true);
-            ILauncherPreferencesService preferencesService = Substitute.For<ILauncherPreferencesService>();
-            preferencesService.Current.Returns(new LauncherPreferences());
+            using TestDirectory directory = new();
+            PreferencesService preferencesService = TestPreferencesService.Load(directory);
             FakeLauncherContentCatalog catalog = CreateCatalog();
             LauncherPackageActivityService packageActivityService = new();
             ControllablePackageDownloadService downloadService = new();
@@ -172,8 +173,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
 
                 boundary.HeldWindowOperationSucceeded.Should().BeTrue();
                 catalog.SaveCount.Should().Be(1);
-                preferencesService.Received(1).PreferencesChanged -=
-                    Arg.Any<EventHandler<LauncherPreferences>>();
+                AssertIgnoresPreferenceChanges(fixture.ViewModel, preferencesService);
             }
             finally
             {
@@ -194,8 +194,8 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
-            ILauncherPreferencesService preferencesService = Substitute.For<ILauncherPreferencesService>();
-            preferencesService.Current.Returns(new LauncherPreferences());
+            using TestDirectory directory = new();
+            PreferencesService preferencesService = TestPreferencesService.Load(directory);
             FakeLauncherContentCatalog catalog = CreateCatalog();
             bool failFirstSave = true;
             catalog.SaveHandler = () =>
@@ -242,8 +242,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
 
                 boundary.CloseAttemptCount.Should().Be(2);
                 catalog.SaveCount.Should().Be(2);
-                preferencesService.Received(1).PreferencesChanged -=
-                    Arg.Any<EventHandler<LauncherPreferences>>();
+                AssertIgnoresPreferenceChanges(fixture.ViewModel, preferencesService);
             }
             finally
             {

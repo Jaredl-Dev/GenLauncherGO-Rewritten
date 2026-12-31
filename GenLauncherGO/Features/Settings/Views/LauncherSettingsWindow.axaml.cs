@@ -29,7 +29,7 @@ internal partial class LauncherSettingsWindow : Window
 
     private readonly ILauncherFilePicker _filePicker = null!;
 
-    private readonly ILauncherPreferencesService _preferencesService = null!;
+    private readonly PreferencesService _preferencesService = null!;
 
     private readonly IStartupDialogService _startupDialogService = null!;
 
@@ -49,7 +49,7 @@ internal partial class LauncherSettingsWindow : Window
     public LauncherSettingsWindow(
         LauncherSettingsViewModel viewModel,
         ILauncherStringLocalizer stringLocalizer,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         IStartupDialogService startupDialogService,
         LauncherExecutableManagementViewModel executableManagementViewModel,
         ILauncherFilePicker filePicker,

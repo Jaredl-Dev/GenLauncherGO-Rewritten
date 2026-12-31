@@ -7,7 +7,7 @@ namespace GenLauncherGO.Features.Settings;
 internal static class LauncherPreferencesUpdate
 {
     public static bool TryApply(
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         LauncherPreferences preferences)
     {
         try

@@ -19,7 +19,7 @@ internal static class TestLauncherGameSessionCoordinator
 {
     public static LauncherGameSessionCoordinator Create(
         LauncherRuntimeContext runtimeContext,
-        ILauncherPreferencesService preferencesService,
+        PreferencesService preferencesService,
         ILaunchPreparationService launchPreparationService,
         LauncherPackageActivityService packageActivityService,
         LauncherLaunchCoordinator launchCoordinator,
