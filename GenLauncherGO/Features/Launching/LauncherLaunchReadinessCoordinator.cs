@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 

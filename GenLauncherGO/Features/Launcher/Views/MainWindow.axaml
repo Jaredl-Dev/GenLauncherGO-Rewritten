@@ -3,7 +3,7 @@
         xmlns:controls="using:GenLauncherGO.Shared.Controls"
         xmlns:localization="using:GenLauncherGO.Shared.Localization"
         xmlns:launcherModels="using:GenLauncherGO.Features.Launcher"
-    xmlns:launcherModels2="using:GenLauncherGO.Features.Launching"
+        xmlns:executables="using:GenLauncherGO.Features.Settings.Executables"
         xmlns:launcherViews="using:GenLauncherGO.Features.Launcher.Views"
         xmlns:mods="using:GenLauncherGO.Features.Mods"
         xmlns:installations="using:GenLauncherGO.Features.Settings.Installations"
@@ -18,8 +18,8 @@
         Title="{Binding WindowTitle}">
 
     <Window.DataTemplates>
-        <DataTemplate DataType="launcherModels2:ExecutableOption"
-                      x:DataType="launcherModels2:ExecutableOption">
+        <DataTemplate DataType="executables:ExecutableOption"
+                      x:DataType="executables:ExecutableOption">
             <StackPanel>
                 <Border Classes="executable-group-header"
                         Classes.group-start="{Binding ShowGroupHeader}"

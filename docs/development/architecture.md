@@ -21,19 +21,19 @@ Production code is feature-first. Each feature under `GenLauncherGO/Features` ke
 implementations, and presentation together, with purposeful `Views` (holding `.axaml`, `.axaml.cs`, and view-only
 controls, while ViewModels stay with their feature or sub-capability) and resource directories. When a feature owns
 distinct internal workflows, organize them into domain sub-capability folders (such as `Integrity/Resolution`,
-`Launching/Deployment`, `Mods/Remote`, `Mods/Images`, `Mods/Import`, `Settings/Installations`, and
-`Updating/AppUpdate`, `Updating/Downloads`, `Updating/S3`), keeping each sub-capability's interfaces, implementations,
-and data types together. Do not add technical layer folders such as `Contracts`, `Models`, `Services`, or `Support`,
-or any folder solely for file count, symmetry, or anticipated growth. `GenLauncherGO/Shared` holds cross-feature code,
-including app-wide dialogs and file pickers (`Shared/Dialogs`, with `Shared/Dialogs/Views`) and core runtime
-primitives (`Shared/Runtime`).
+`Launching/Deployment`, `Mods/Remote`, `Mods/Images`, `Mods/Import`, `Settings/Installations`, `Settings/Executables`,
+`Updating/AppUpdate`, `Updating/Downloads`, and `Updating/S3`), keeping each sub-capability's interfaces,
+implementations, and data types together. Do not add technical layer folders such as `Contracts`, `Models`, `Services`,
+or `Support`, or any folder solely for file count, symmetry, or anticipated growth. `GenLauncherGO/Shared` holds
+cross-feature code, including app-wide dialogs and file pickers (`Shared/Dialogs`, with `Shared/Dialogs/Views`) and core
+runtime primitives (`Shared/Runtime`).
 
 | Feature | Owns |
 | --- | --- |
 | `Startup` | Host composition, startup workflow, choosing the game at startup, and shutdown |
-| `Settings` | Preferences and their persistence mapping, game discovery and setup (`Installations`), and the settings and executable-management screens |
+| `Settings` | Preferences and their persistence mapping, game discovery and setup (`Installations`), executable discovery and selection (`Executables`), and the settings screens |
 | `Mods` | Content identities, catalogs, remote YAML binding (`Remote`), reconciliation, manual import (`Import`), images/themes (`Images`), and mod presentation |
-| `Launching` | Executable selection, arguments, launch coordination, process tracking, and deployment/recovery (`Deployment`) |
+| `Launching` | Arguments, launch coordination, process tracking, and deployment/recovery (`Deployment`) |
 | `Integrity` | Scanning, snapshots, targets, launch-time resolution (`Resolution`), and review |
 | `Updating` | Package updates and activity, HTTP downloads (`Downloads`), S3 sync/repair (`S3`), and the launcher's own update service (`AppUpdate`) |
 | `Launcher` | The main window, its lists, and coordination across user workflows, including self-update and restart |

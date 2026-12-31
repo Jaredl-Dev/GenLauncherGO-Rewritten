@@ -13,6 +13,7 @@ using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;

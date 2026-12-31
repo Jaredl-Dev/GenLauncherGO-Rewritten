@@ -3,6 +3,7 @@ using System.Threading;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Dialogs;
 
 namespace GenLauncherGO.Tests.Features.Launcher;

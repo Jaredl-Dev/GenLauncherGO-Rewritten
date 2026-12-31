@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Launching;

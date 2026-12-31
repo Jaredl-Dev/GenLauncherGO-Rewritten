@@ -10,6 +10,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Errors;

@@ -5,6 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32.SafeHandles;

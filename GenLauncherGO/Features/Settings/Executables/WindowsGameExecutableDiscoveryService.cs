@@ -7,7 +7,7 @@ using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 
-namespace GenLauncherGO.Features.Launching;
+namespace GenLauncherGO.Features.Settings.Executables;
 
 /// <summary>
 ///     Discovers Windows game and World Builder executables through file-system probes, and the GeneralsOnline launcher

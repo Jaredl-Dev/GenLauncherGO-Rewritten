@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Settings.Executables;
 
 namespace GenLauncherGO.Features.Settings;
 

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.IO;
-using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Tests.Features.Launching;
+namespace GenLauncherGO.Tests.Features.Settings.Executables;
 
 public sealed class WindowsGameExecutableDiscoveryServiceTests
 {

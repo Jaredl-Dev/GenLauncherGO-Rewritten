@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Settings.Executables;
 
 namespace GenLauncherGO.Features.Launching;
 

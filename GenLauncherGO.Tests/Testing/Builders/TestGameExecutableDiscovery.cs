@@ -1,4 +1,4 @@
-using GenLauncherGO.Features.Launching;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 

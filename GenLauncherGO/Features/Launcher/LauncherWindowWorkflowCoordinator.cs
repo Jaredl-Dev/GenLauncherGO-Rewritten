@@ -9,6 +9,7 @@ using Avalonia.Controls;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Settings.Views;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;

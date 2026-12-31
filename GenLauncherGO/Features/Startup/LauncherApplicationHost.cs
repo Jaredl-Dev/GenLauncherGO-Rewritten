@@ -16,6 +16,7 @@ using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Mods.Remote;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Features.Settings.Views;
 using GenLauncherGO.Features.Startup.Views;

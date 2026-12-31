@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Launching;
+
+namespace GenLauncherGO.Features.Settings.Executables;
 
 internal enum GameLaunchTargetKind
 {

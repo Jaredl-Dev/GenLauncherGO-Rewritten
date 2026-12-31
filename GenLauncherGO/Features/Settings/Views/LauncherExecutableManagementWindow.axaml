@@ -1,9 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:GenLauncherGO.Shared.Controls"
-        xmlns:launcherModels="using:GenLauncherGO.Features.Launching"
         xmlns:localization="using:GenLauncherGO.Shared.Localization"
-        xmlns:vm="using:GenLauncherGO.Features.Settings"
+        xmlns:vm="using:GenLauncherGO.Features.Settings.Executables"
         x:Class="GenLauncherGO.Features.Settings.Views.LauncherExecutableManagementWindow"
         x:ClassModifier="internal"
         x:DataType="vm:LauncherExecutableManagementViewModel"
@@ -105,7 +104,7 @@
                      ItemsSource="{Binding Entries}"
                      SelectionMode="Single">
                 <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="launcherModels:ExecutableOption">
+                    <DataTemplate x:DataType="vm:ExecutableOption">
                         <Border Classes="executable-row"
                                 Margin="0,0,0,6"
                                 Padding="11,8"

@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Launching;
+namespace GenLauncherGO.Features.Settings.Executables;
 
 /// <summary>
 ///     Builds executable selector options for the launcher UI.

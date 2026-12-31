@@ -1,7 +1,7 @@
 using System;
 using System.IO;
-using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Settings.Executables;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;

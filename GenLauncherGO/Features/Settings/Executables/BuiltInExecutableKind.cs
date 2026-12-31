@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Launching;
+
+namespace GenLauncherGO.Features.Settings.Executables;
 
 /// <summary>
 ///     Identifies the launcher-specific behavior of a built-in executable.

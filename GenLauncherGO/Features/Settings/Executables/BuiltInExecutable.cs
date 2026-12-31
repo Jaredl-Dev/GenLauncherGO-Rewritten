@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Launching;
+namespace GenLauncherGO.Features.Settings.Executables;
 
 /// <summary>
 ///     Describes one built-in game or World Builder executable: a file name in the active game directory, or the full

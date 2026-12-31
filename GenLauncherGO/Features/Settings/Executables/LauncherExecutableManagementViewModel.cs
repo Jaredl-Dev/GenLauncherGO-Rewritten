@@ -5,11 +5,10 @@ using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Settings;
+namespace GenLauncherGO.Features.Settings.Executables;
 
 /// <summary>
 ///     Provides searchable executable registration and editor state for one active-game category.
