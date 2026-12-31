@@ -31,7 +31,7 @@ internal static class S3PackageFileMatch
     /// <param name="hashCheckedExtensions">The file kinds whose manifest MD5 is validated.</param>
     /// <param name="cancellationToken">The token that cancels hashing.</param>
     public static async Task<bool> MatchesAsync(
-        IFileHashService fileHashService,
+        Md5FileHashService fileHashService,
         RemoteFileManifestEntry file,
         string destinationFilePath,
         IReadOnlySet<string> hashCheckedExtensions,

@@ -15,12 +15,12 @@ namespace GenLauncherGO.Features.Updating.S3;
 /// </summary>
 internal sealed class S3ReusablePackageFileCopier
 {
-    private readonly IFileHashService _fileHashService;
+    private readonly Md5FileHashService _fileHashService;
 
     private readonly ILogger _logger;
 
     public S3ReusablePackageFileCopier(
-        IFileHashService fileHashService,
+        Md5FileHashService fileHashService,
         ILogger logger)
     {
         _fileHashService = fileHashService ?? throw new ArgumentNullException(nameof(fileHashService));

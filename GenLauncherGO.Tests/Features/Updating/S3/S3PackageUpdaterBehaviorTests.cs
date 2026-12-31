@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Updating;
@@ -26,7 +27,7 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(latestFilePath, "payload", TestContext.Current.CancellationToken);
 
         RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
         RecordingProgress<PackageUpdateProgress> progress = new();
 
         await updater.UpdateAsync(
@@ -34,7 +35,7 @@ public sealed class S3PackageUpdaterBehaviorTests
                 paths,
                 new RemoteFileManifestEntry(
                     "Data/readme.txt",
-                    StubFileHashService.MatchingHash,
+                    HashOf("payload"),
                     (ulong)new FileInfo(latestFilePath).Length)),
             progress,
             CancellationToken.None);
@@ -46,11 +47,11 @@ public sealed class S3PackageUpdaterBehaviorTests
     }
 
     [Theory]
-    [InlineData("payload", StubFileHashService.MismatchedHash)]
-    [InlineData("stale", StubFileHashService.MatchingHash)]
+    [InlineData("payload", true)]
+    [InlineData("stale", false)]
     public async Task UpdateAsync_LatestFileFailingIntegrity_DownloadsReplacementAsync(
         string latestContents,
-        string latestHash)
+        bool manifestPublishesHash)
     {
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory), "latest");
@@ -59,19 +60,15 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(latestFilePath, latestContents, TestContext.Current.CancellationToken);
 
         RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(
-            downloader,
-            new StubFileHashService
-            {
-                HashForPath = path => string.Equals(path, latestFilePath, StringComparison.OrdinalIgnoreCase)
-                    ? latestHash
-                    : StubFileHashService.MatchingHash
-            });
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         await updater.UpdateAsync(
             CreateRequest(
                 paths,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 7)),
+                new RemoteFileManifestEntry(
+                    "Data/readme.txt",
+                    manifestPublishesHash ? HashOf(CreatePayload(7)) : string.Empty,
+                    7)),
             null,
             CancellationToken.None);
 
@@ -90,14 +87,14 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(latestFilePath, "payload", TestContext.Current.CancellationToken);
 
         RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         await updater.UpdateAsync(
             CreateRequest(
                 paths,
                 new RemoteFileManifestEntry(
                     "Data/archive.big",
-                    StubFileHashService.MatchingHash,
+                    HashOf("payload"),
                     (ulong)new FileInfo(latestFilePath).Length)),
             null,
             CancellationToken.None);
@@ -114,12 +111,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         using TestDirectory testDirectory = new();
         LauncherPaths launcherPaths = TestLauncherPaths.Create(testDirectory);
         PackageUpdatePathSet paths = CreatePackagePaths(launcherPaths);
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader(), new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
 
         Func<Task> act = async () => await updater.UpdateAsync(
             CreateRequest(
                 paths,
-                new RemoteFileManifestEntry("../escape.txt", StubFileHashService.MatchingHash, 1)),
+                new RemoteFileManifestEntry("../escape.txt", HashOf(CreatePayload(1)), 1)),
             null,
             CancellationToken.None);
 
@@ -143,12 +140,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(Path.Combine(paths.TemporaryPath.FullPath, "stale.txt"), "stale", TestContext.Current.CancellationToken);
         await File.WriteAllTextAsync(Path.Combine(paths.TemporaryPath.FullPath, "readme.txt"), "payload", TestContext.Current.CancellationToken);
 
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader(), new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
 
         await updater.UpdateAsync(
             CreateRequest(
                 paths,
-                new RemoteFileManifestEntry("readme.txt", StubFileHashService.MatchingHash, 7)),
+                new RemoteFileManifestEntry("readme.txt", HashOf("payload"), 7)),
             null,
             CancellationToken.None);
 
@@ -173,12 +170,12 @@ public sealed class S3PackageUpdaterBehaviorTests
             Path.Combine(paths.TemporaryPath.FullPath, "linked"),
             outsidePath);
 
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader(), new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
 
         await updater.UpdateAsync(
             CreateRequest(
                 paths,
-                new RemoteFileManifestEntry("readme.txt", StubFileHashService.MatchingHash, 7)),
+                new RemoteFileManifestEntry("readme.txt", HashOf("payload"), 7)),
             null,
             CancellationToken.None);
 
@@ -208,12 +205,12 @@ public sealed class S3PackageUpdaterBehaviorTests
                 await cancellation.CancelAsync();
             }
         };
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         Func<Task> update = () => updater.UpdateAsync(
             CreateRequest(
                 paths,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("Data/readme.txt", HashOf(CreatePayload(5)), 5)),
             null,
             cancellation.Token);
 
@@ -237,19 +234,13 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(keepFilePath, "keep", TestContext.Current.CancellationToken);
 
         RecordingFileDownloader downloader = new();
-        StubFileHashService hashService = new()
-        {
-            HashForPath = path => File.ReadAllBytes(path).All(value => value == (byte)'x')
-                ? StubFileHashService.MatchingHash
-                : StubFileHashService.MismatchedHash
-        };
-        S3PackageUpdater updater = CreateUpdater(downloader, hashService);
+        S3PackageUpdater updater = CreateUpdater(downloader);
         RecordingProgress<PackageUpdateProgress> progress = new();
 
         await updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry(manifestFileName, StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry(manifestFileName, HashOf(CreatePayload(5)), 5)),
             progress,
             CancellationToken.None);
 
@@ -274,12 +265,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         await File.WriteAllTextAsync(outsideFilePath, "outside", TestContext.Current.CancellationToken);
         ReparsePointTestSupport.CreateDirectoryJunction(paths.InstalledPath.FullPath, outsidePath);
         RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry("readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("readme.txt", HashOf(CreatePayload(5)), 5)),
             null,
             CancellationToken.None);
 
@@ -314,12 +305,12 @@ public sealed class S3PackageUpdaterBehaviorTests
                 await stream.WriteAsync(new byte[] { 3, 4, 5 }, cancellationToken);
             }
         };
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         await updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("Data/readme.txt", string.Empty, 5)),
             null,
             CancellationToken.None);
 
@@ -347,19 +338,12 @@ public sealed class S3PackageUpdaterBehaviorTests
                     cancellationToken);
             }
         };
-        S3PackageUpdater updater = CreateUpdater(
-            downloader,
-            new StubFileHashService
-            {
-                HashForPath = path => File.ReadAllBytes(path).All(value => value == (byte)'x')
-                    ? StubFileHashService.MatchingHash
-                    : StubFileHashService.MismatchedHash
-            });
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         await updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("Data/readme.txt", HashOf(CreatePayload(5)), 5)),
             null,
             CancellationToken.None);
 
@@ -385,12 +369,12 @@ public sealed class S3PackageUpdaterBehaviorTests
                 cancellationToken.ThrowIfCancellationRequested();
             }
         };
-        S3PackageUpdater updater = CreateUpdater(downloader, new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("Data/readme.txt", HashOf(CreatePayload(5)), 5)),
             null,
             cancellation.Token);
 
@@ -405,14 +389,12 @@ public sealed class S3PackageUpdaterBehaviorTests
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
         RecordingFileDownloader downloader = new();
-        S3PackageUpdater updater = CreateUpdater(
-            downloader,
-            new StubFileHashService { HashForPath = _ => StubFileHashService.MismatchedHash });
+        S3PackageUpdater updater = CreateUpdater(downloader);
 
         Func<Task> repair = () => updater.RepairFilesAsync(
             CreateRepairRequest(
                 paths.InstalledPath,
-                new RemoteFileManifestEntry("Data/readme.txt", StubFileHashService.MatchingHash, 5)),
+                new RemoteFileManifestEntry("Data/readme.txt", HashOf("other"), 5)),
             null,
             CancellationToken.None);
 
@@ -429,7 +411,7 @@ public sealed class S3PackageUpdaterBehaviorTests
     {
         using TestDirectory testDirectory = new();
         PackageUpdatePathSet paths = CreatePackagePaths(TestLauncherPaths.Create(testDirectory));
-        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader(), new StubFileHashService());
+        S3PackageUpdater updater = CreateUpdater(new RecordingFileDownloader());
         S3PackageUpdateRequest request = CreateRequest(
             paths,
             new RemoteFileManifestEntry(firstFile, string.Empty, 1),
@@ -444,13 +426,11 @@ public sealed class S3PackageUpdaterBehaviorTests
             .WithMessage("*duplicate local file destinations*");
     }
 
-    private static S3PackageUpdater CreateUpdater(
-        IResumableFileDownloader downloader,
-        IFileHashService hashService)
+    private static S3PackageUpdater CreateUpdater(IResumableFileDownloader downloader)
     {
         return new S3PackageUpdater(
             downloader,
-            hashService,
+            new Md5FileHashService(),
             NullLogger<S3PackageUpdater>.Instance);
     }
 
@@ -504,6 +484,16 @@ public sealed class S3PackageUpdaterBehaviorTests
             "folder",
             "access",
             "secret");
+    }
+
+    private static string HashOf(string contents)
+    {
+        return HashOf(Encoding.UTF8.GetBytes(contents));
+    }
+
+    private static string HashOf(byte[] contents)
+    {
+        return Convert.ToHexString(MD5.HashData(contents));
     }
 
     private static byte[] CreatePayload(int length)

@@ -164,6 +164,8 @@ public sealed class LauncherManualImportCoordinatorTests
 
     private static FileSystemLaunchContentIntegrityResolutionService CreateResolutionService()
     {
+        IResumableFileDownloader fileDownloader = Substitute.For<IResumableFileDownloader>();
+        Md5FileHashService fileHashService = new();
         return new FileSystemLaunchContentIntegrityResolutionService(
             new FileSystemContentIntegrityService(
                 new AtomicFileWriter(),
@@ -172,9 +174,12 @@ public sealed class LauncherManualImportCoordinatorTests
                 Substitute.For<IDownloadFileMetadataReader>(),
                 Substitute.For<IS3ObjectManifestReader>(),
                 NullLogger<ManagedPackageSourceResolver>.Instance),
-            Substitute.For<IS3PackageUpdater>(),
-            Substitute.For<ISingleFilePackageUpdater>(),
-            Substitute.For<IFileHashService>(),
+            new S3PackageUpdater(fileDownloader, fileHashService, NullLogger<S3PackageUpdater>.Instance),
+            new SingleFilePackageUpdater(
+                fileDownloader,
+                new ArchiveExtractor(),
+                NullLogger<SingleFilePackageUpdater>.Instance),
+            fileHashService,
             NullLogger<FileSystemLaunchContentIntegrityResolutionService>.Instance);
     }
 }

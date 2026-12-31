@@ -12,7 +12,7 @@ namespace GenLauncherGO.Features.Updating.Downloads;
 /// <summary>
 ///     Computes MD5 hashes for local files.
 /// </summary>
-internal sealed class Md5FileHashService : IFileHashService
+internal sealed class Md5FileHashService
 {
     private readonly ILogger<Md5FileHashService> _logger;
 
@@ -21,6 +21,9 @@ internal sealed class Md5FileHashService : IFileHashService
         _logger = logger ?? NullLogger<Md5FileHashService>.Instance;
     }
 
+    /// <summary>
+    ///     Computes an uppercase hexadecimal MD5 hash for a local file.
+    /// </summary>
     public async Task<string> ComputeMd5HashAsync(string filePath, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(filePath);

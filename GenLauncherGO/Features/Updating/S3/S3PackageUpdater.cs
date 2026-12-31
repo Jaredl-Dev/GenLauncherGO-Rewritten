@@ -10,20 +10,20 @@ using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating.S3;
 
-internal sealed class S3PackageUpdater : IS3PackageUpdater
+internal sealed class S3PackageUpdater
 {
     private const int MaxHashAttempts = 3;
     private const int MaxConcurrentFileDownloads = 6;
     private static readonly TimeSpan _presignedUrlLifetime = TimeSpan.FromHours(12);
 
     private readonly IResumableFileDownloader _fileDownloader;
-    private readonly IFileHashService _fileHashService;
+    private readonly Md5FileHashService _fileHashService;
     private readonly ILogger<S3PackageUpdater> _logger;
     private readonly S3ReusablePackageFileCopier _reusableFileCopier;
 
     public S3PackageUpdater(
         IResumableFileDownloader fileDownloader,
-        IFileHashService fileHashService,
+        Md5FileHashService fileHashService,
         ILogger<S3PackageUpdater> logger)
     {
         _fileDownloader = fileDownloader ?? throw new ArgumentNullException(nameof(fileDownloader));

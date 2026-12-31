@@ -21,13 +21,13 @@ internal sealed class PackageDownloadService : IPackageDownloadService
     private readonly ILogger<PackageDownloadService> _logger;
     private readonly ManagedPackageSourceResolver _packageSourceResolver;
     private readonly LauncherRuntimePathContext _runtimePathContext;
-    private readonly IS3PackageUpdater _s3PackageUpdater;
+    private readonly S3PackageUpdater _s3PackageUpdater;
 
-    private readonly ISingleFilePackageUpdater _singleFilePackageUpdater;
+    private readonly SingleFilePackageUpdater _singleFilePackageUpdater;
 
     public PackageDownloadService(
-        ISingleFilePackageUpdater singleFilePackageUpdater,
-        IS3PackageUpdater s3PackageUpdater,
+        SingleFilePackageUpdater singleFilePackageUpdater,
+        S3PackageUpdater s3PackageUpdater,
         ManagedPackageSourceResolver packageSourceResolver,
         LauncherRuntimePathContext runtimePathContext,
         ILogger<PackageDownloadService> logger)

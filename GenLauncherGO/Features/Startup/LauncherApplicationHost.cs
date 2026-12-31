@@ -313,11 +313,11 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<IDownloadFileMetadataReader, HttpDownloadFileMetadataReader>();
         services.AddSingleton<IS3ObjectManifestReader, S3ObjectManifestReader>();
         services.AddSingleton<ManagedPackageSourceResolver>();
-        services.AddSingleton<ISingleFilePackageUpdater, SingleFilePackageUpdater>();
-        services.AddSingleton<IS3PackageUpdater, S3PackageUpdater>();
+        services.AddSingleton<SingleFilePackageUpdater>();
+        services.AddSingleton<S3PackageUpdater>();
         services.AddSingleton<IPackageDownloadService, PackageDownloadService>();
         services.AddSingleton<IRemoteConnectionProbe, HttpRemoteConnectionProbe>();
-        services.AddSingleton<IFileHashService, Md5FileHashService>();
+        services.AddSingleton<Md5FileHashService>();
 
         services.AddSingleton<IContentIntegrityService, FileSystemContentIntegrityService>();
 

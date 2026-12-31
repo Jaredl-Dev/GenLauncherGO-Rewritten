@@ -19,23 +19,23 @@ namespace GenLauncherGO.Features.Integrity.Resolution;
 /// </summary>
 internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunchContentIntegrityResolutionService
 {
-    private readonly IFileHashService _fileHashService;
+    private readonly Md5FileHashService _fileHashService;
     private readonly IContentIntegrityService _integrityService;
 
     private readonly ILogger<FileSystemLaunchContentIntegrityResolutionService> _logger;
 
     private readonly ManagedPackageSourceResolver _packageSourceResolver;
 
-    private readonly IS3PackageUpdater _s3PackageUpdater;
+    private readonly S3PackageUpdater _s3PackageUpdater;
 
-    private readonly ISingleFilePackageUpdater _singleFilePackageUpdater;
+    private readonly SingleFilePackageUpdater _singleFilePackageUpdater;
 
     public FileSystemLaunchContentIntegrityResolutionService(
         IContentIntegrityService integrityService,
         ManagedPackageSourceResolver packageSourceResolver,
-        IS3PackageUpdater s3PackageUpdater,
-        ISingleFilePackageUpdater singleFilePackageUpdater,
-        IFileHashService fileHashService,
+        S3PackageUpdater s3PackageUpdater,
+        SingleFilePackageUpdater singleFilePackageUpdater,
+        Md5FileHashService fileHashService,
         ILogger<FileSystemLaunchContentIntegrityResolutionService> logger)
     {
         _integrityService = integrityService ?? throw new ArgumentNullException(nameof(integrityService));

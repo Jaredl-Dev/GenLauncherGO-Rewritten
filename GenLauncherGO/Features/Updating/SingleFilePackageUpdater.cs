@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating;
 
-internal sealed class SingleFilePackageUpdater : ISingleFilePackageUpdater
+internal sealed class SingleFilePackageUpdater
 {
     private readonly ArchiveExtractor _archiveExtractor;
     private readonly IResumableFileDownloader _fileDownloader;
