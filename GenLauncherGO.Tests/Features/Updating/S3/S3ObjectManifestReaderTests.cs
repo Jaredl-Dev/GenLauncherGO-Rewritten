@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
@@ -59,6 +60,25 @@ public sealed class S3ObjectManifestReaderTests
                 512));
         handler.Requests.Should().HaveCount(2);
         handler.Requests[1].RequestUri!.Query.Should().Contain("continuation-token=page-2%2Ftoken%3D");
+    }
+
+    /// <summary>
+    ///     S3 answers a missing folder with an empty listing, and installing that would replace a package with nothing.
+    /// </summary>
+    [Fact]
+    public async Task ReadManifestAsync_EmptyListing_ThrowsNotFoundAsync()
+    {
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => CreateListingResponse("<IsTruncated>false</IsTruncated>"));
+        using HttpClient httpClient = new(handler);
+        S3ObjectManifestReader reader = new(httpClient, NullLogger<S3ObjectManifestReader>.Instance);
+
+        Func<Task> read = () => reader.ReadManifestAsync(
+            new S3ObjectManifestRequest("gen.example.test:9000", "shockwave", "ShockWave", "access", "secret"),
+            CancellationToken.None);
+
+        (await read.Should().ThrowAsync<HttpRequestException>())
+            .Which.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
 
     private static HttpResponseMessage CreateListingResponse(string body)

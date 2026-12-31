@@ -73,6 +73,14 @@ internal sealed class S3ObjectManifestReader
             files.Count,
             request.BucketName,
             request.Prefix);
+
+        // S3 answers a missing folder with an empty listing rather than a 404, and installing that would replace the
+        // package with an empty folder.
+        if (files.Count == 0)
+        {
+            throw new HttpRequestException("The S3 host has no files for this package.", null, HttpStatusCode.NotFound);
+        }
+
         return files;
     }
 
