@@ -36,8 +36,6 @@ internal static class S3HashValidationPolicy
     public static IReadOnlySet<string> CreateRepairHashCheckedExtensions(
         IEnumerable<RemoteFileManifestEntry> files)
     {
-        ArgumentNullException.ThrowIfNull(files);
-
         var extensions = files
             .Select(file => Path.GetExtension(file.FileName))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);

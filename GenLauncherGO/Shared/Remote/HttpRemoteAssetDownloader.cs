@@ -18,9 +18,9 @@ internal sealed class HttpRemoteAssetDownloader
         AtomicFileWriter atomicFileWriter,
         ILogger<HttpRemoteAssetDownloader> logger)
     {
-        _fileDownloader = fileDownloader ?? throw new ArgumentNullException(nameof(fileDownloader));
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _fileDownloader = fileDownloader;
+        _atomicFileWriter = atomicFileWriter;
+        _logger = logger;
     }
 
     /// <summary>
@@ -31,7 +31,6 @@ internal sealed class HttpRemoteAssetDownloader
         string destinationFilePath,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(sourceUri);
         ArgumentException.ThrowIfNullOrWhiteSpace(destinationFilePath);
 
         if (File.Exists(destinationFilePath))

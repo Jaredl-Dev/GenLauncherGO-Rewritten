@@ -46,10 +46,6 @@ internal sealed class LauncherDragDropController
         PointerPressedEventArgs eventArgs,
         bool canReorder)
     {
-        ArgumentNullException.ThrowIfNull(contentList);
-        ArgumentNullException.ThrowIfNull(selectionCoordinateSpace);
-        ArgumentNullException.ThrowIfNull(eventArgs);
-
         CancelPointerGesture();
 
         PointerPoint point = eventArgs.GetCurrentPoint(contentList);
@@ -93,9 +89,6 @@ internal sealed class LauncherDragDropController
     /// </summary>
     public bool HandlePointerMove(ListBox modsList, PointerEventArgs eventArgs)
     {
-        ArgumentNullException.ThrowIfNull(modsList);
-        ArgumentNullException.ThrowIfNull(eventArgs);
-
         if (_draggedModification == null)
         {
             return false;
@@ -137,9 +130,6 @@ internal sealed class LauncherDragDropController
         out int sourceIndex,
         out int targetIndex)
     {
-        ArgumentNullException.ThrowIfNull(contentList);
-        ArgumentNullException.ThrowIfNull(eventArgs);
-
         selectionCleared = false;
         sourceIndex = -1;
         targetIndex = -1;
@@ -224,8 +214,6 @@ internal sealed class LauncherDragDropController
     /// </summary>
     public static bool ScrollDuringDrag(ListBox modsList, double verticalPosition)
     {
-        ArgumentNullException.ThrowIfNull(modsList);
-
         ScrollViewer? scrollViewer = GetScrollViewer(modsList);
         if (scrollViewer == null)
         {
@@ -265,8 +253,6 @@ internal sealed class LauncherDragDropController
     /// </summary>
     public static double GetVerticalScrollOffset(ListBox modsList)
     {
-        ArgumentNullException.ThrowIfNull(modsList);
-
         if (modsList.Items.Count == 0)
         {
             return 0;
@@ -280,8 +266,6 @@ internal sealed class LauncherDragDropController
     /// </summary>
     public static void RestoreVerticalScrollOffset(ListBox modsList, double verticalOffset)
     {
-        ArgumentNullException.ThrowIfNull(modsList);
-
         ScrollViewer? scrollViewer = GetScrollViewer(modsList);
         if (scrollViewer == null)
         {

@@ -34,10 +34,10 @@ internal sealed class FileSystemModificationThemeCache
         ILogger<YamlDocumentStore<LauncherContentTheme>> documentLogger,
         ILogger<FileSystemModificationThemeCache> logger)
     {
-        _runtimePathContext = runtimePathContext ?? throw new ArgumentNullException(nameof(runtimePathContext));
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _documentLogger = documentLogger ?? throw new ArgumentNullException(nameof(documentLogger));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _runtimePathContext = runtimePathContext;
+        _atomicFileWriter = atomicFileWriter;
+        _documentLogger = documentLogger;
+        _logger = logger;
     }
 
     /// <summary>
@@ -45,8 +45,6 @@ internal sealed class FileSystemModificationThemeCache
     /// </summary>
     public void Save(LauncherContentKey contentKey, LauncherContentTheme theme)
     {
-        ArgumentNullException.ThrowIfNull(theme);
-
         if (!TryResolveDocumentPath(contentKey, out string documentPath))
         {
             return;

@@ -58,12 +58,10 @@ internal sealed class ManualAddModificationViewModel : ObservableObject
         ILauncherStringLocalizer stringLocalizer,
         ILauncherDialogService dialogService)
     {
-        ArgumentNullException.ThrowIfNull(files);
-
-        _getNameRefusal = getNameRefusal ?? throw new ArgumentNullException(nameof(getNameRefusal));
-        _isVersionInstalled = isVersionInstalled ?? throw new ArgumentNullException(nameof(isVersionInstalled));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
+        _getNameRefusal = getNameRefusal;
+        _isVersionInstalled = isVersionInstalled;
+        _stringLocalizer = stringLocalizer;
+        _dialogService = dialogService;
         _modificationName = InferModificationName(files);
         RefreshValidation();
         AcceptCommand = new AsyncRelayCommand(

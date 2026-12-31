@@ -24,7 +24,6 @@ internal static class LoggingServiceCollectionExtensions
         string logDirectory,
         bool enableDiagnosticLogging = false)
     {
-        ArgumentNullException.ThrowIfNull(services);
         ArgumentException.ThrowIfNullOrWhiteSpace(logDirectory);
 
         Directory.CreateDirectory(logDirectory);

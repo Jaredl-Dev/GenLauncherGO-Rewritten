@@ -22,10 +22,9 @@ internal sealed class LauncherLocalContentReconciler
         Func<LauncherPaths, IEnumerable<LauncherContentKey>, int> deleteOrphanedSnapshots,
         ILogger<LauncherLocalContentReconciler> logger)
     {
-        _localContentService = localContentService ?? throw new ArgumentNullException(nameof(localContentService));
-        _deleteOrphanedSnapshots =
-            deleteOrphanedSnapshots ?? throw new ArgumentNullException(nameof(deleteOrphanedSnapshots));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _localContentService = localContentService;
+        _deleteOrphanedSnapshots = deleteOrphanedSnapshots;
+        _logger = logger;
     }
 
     public void Reconcile(
@@ -33,10 +32,6 @@ internal sealed class LauncherLocalContentReconciler
         IReadOnlyCollection<LauncherContentKey> downloadedReposContent,
         LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(launcherData);
-        ArgumentNullException.ThrowIfNull(downloadedReposContent);
-        ArgumentNullException.ThrowIfNull(paths);
-
         _localContentService.DeleteEmptyPackageBackupDirectories(paths);
         IReadOnlyList<LauncherContentVersion> installedVersions =
             _localContentService.FindInstalledVersions(paths);
@@ -75,8 +70,6 @@ internal sealed class LauncherLocalContentReconciler
         LauncherContentKey contentKey,
         LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         _localContentService.DeleteVersion(paths, contentKey);
     }
 
@@ -85,9 +78,6 @@ internal sealed class LauncherLocalContentReconciler
         LauncherContentKey contentKey,
         LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(launcherData);
-        ArgumentNullException.ThrowIfNull(paths);
-
         IReadOnlyList<LauncherContentKey> dependentKeys = launcherData.GetDependentContentKeys(contentKey);
         foreach (LauncherContentKey dependentKey in dependentKeys)
         {

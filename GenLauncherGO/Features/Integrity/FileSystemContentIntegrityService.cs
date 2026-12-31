@@ -26,8 +26,8 @@ internal sealed class FileSystemContentIntegrityService
         AtomicFileWriter atomicFileWriter,
         ILogger<FileSystemContentIntegrityService> logger)
     {
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _atomicFileWriter = atomicFileWriter;
+        _logger = logger;
     }
 
     /// <summary>
@@ -38,8 +38,6 @@ internal sealed class FileSystemContentIntegrityService
         IReadOnlyList<ContentIntegrityTarget> targets,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(targets);
         ContentIntegritySnapshotStore snapshotStore = CreateSnapshotStore(paths);
         long verificationStartedTimestamp = Stopwatch.GetTimestamp();
 
@@ -155,9 +153,6 @@ internal sealed class FileSystemContentIntegrityService
         IReadOnlySet<string> expectedRelativePaths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(target);
-        ArgumentNullException.ThrowIfNull(expectedRelativePaths);
         ContentIntegritySnapshotStore snapshotStore = CreateSnapshotStore(paths);
 
         ContentIntegrityScanResult scan =
@@ -182,8 +177,6 @@ internal sealed class FileSystemContentIntegrityService
         ContentIntegrityTarget target,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(target);
         ContentIntegritySnapshotStore snapshotStore = CreateSnapshotStore(paths);
 
         ContentIntegrityScanResult scan =
@@ -210,9 +203,6 @@ internal sealed class FileSystemContentIntegrityService
     /// </remarks>
     public int PruneSnapshots(LauncherPaths paths, IEnumerable<LauncherContentKey> installedContent)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(installedContent);
-
         return CreateSnapshotStore(paths).DeleteSnapshotsExcept(
             installedContent.Select(ContentIntegrityTargetId.ForPackage).ToHashSet(StringComparer.Ordinal));
     }
@@ -226,9 +216,6 @@ internal sealed class FileSystemContentIntegrityService
         IReadOnlyList<ContentIntegrityTarget> targets,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(report);
-        ArgumentNullException.ThrowIfNull(targets);
-
         var targetIndex =
             targets.ToDictionary(target => target.Id, StringComparer.Ordinal);
         var deleteIssues = report.Issues

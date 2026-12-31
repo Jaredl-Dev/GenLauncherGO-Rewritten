@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using GenLauncherGO.Features.Mods.Images;
@@ -23,8 +22,6 @@ internal static class LauncherContentStateMapper
         LauncherContentState state,
         FileSystemModificationThemeCache? themeCache = null)
     {
-        ArgumentNullException.ThrowIfNull(state);
-
         var launcherData = new LauncherData();
         AddStoredVersions(launcherData, state.Modifications, ModificationType.Mod, themeCache);
         AddStoredVersions(launcherData, state.Addons, ModificationType.Addon, themeCache);
@@ -34,8 +31,6 @@ internal static class LauncherContentStateMapper
 
     public static LauncherContentState ToLauncherContentState(LauncherData launcherData)
     {
-        ArgumentNullException.ThrowIfNull(launcherData);
-
         return new LauncherContentState
         {
             Modifications = ToEntryStates(launcherData.Modifications, ModificationType.Mod),
@@ -49,8 +44,6 @@ internal static class LauncherContentStateMapper
         ModificationType fallbackType,
         bool entryIsSelected)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         return new LauncherContentVersionState
         {
             ModificationType = ResolvePersistedContentType(version.ModificationType, fallbackType),

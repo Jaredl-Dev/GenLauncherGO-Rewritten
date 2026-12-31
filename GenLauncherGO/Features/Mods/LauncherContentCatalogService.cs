@@ -44,13 +44,12 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
         FileSystemModificationThemeCache themeCache,
         ILogger<LauncherContentCatalogService> logger)
     {
-        _contentStateStore = contentStateStore ?? throw new ArgumentNullException(nameof(contentStateStore));
-        _remoteCatalogClient = remoteCatalogClient ?? throw new ArgumentNullException(nameof(remoteCatalogClient));
-        _imageCache = imageCache ?? throw new ArgumentNullException(nameof(imageCache));
-        _localContentReconciler =
-            localContentReconciler ?? throw new ArgumentNullException(nameof(localContentReconciler));
-        _themeCache = themeCache ?? throw new ArgumentNullException(nameof(themeCache));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _contentStateStore = contentStateStore;
+        _remoteCatalogClient = remoteCatalogClient;
+        _imageCache = imageCache;
+        _localContentReconciler = localContentReconciler;
+        _themeCache = themeCache;
+        _logger = logger;
     }
 
     private LauncherPaths Paths =>
@@ -68,8 +67,6 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         await RunWithCatalogMutationGateAsync(
             async () =>
             {
@@ -142,8 +139,6 @@ internal sealed class LauncherContentCatalogService : ILauncherContentCatalog
         LauncherContent modification,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-
         if (modification.ModificationType != ModificationType.Mod ||
             modification.HasRepositoryVersion ||
             RepositoryModificationNames?.Any(name =>

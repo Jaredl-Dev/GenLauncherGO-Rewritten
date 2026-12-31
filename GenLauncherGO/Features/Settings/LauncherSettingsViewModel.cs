@@ -30,12 +30,11 @@ internal sealed class LauncherSettingsViewModel : ObservableObject
         LauncherInstallationsViewModel installations,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _shellService = shellService ?? throw new ArgumentNullException(nameof(shellService));
-        ArgumentNullException.ThrowIfNull(runtimeContext);
+        _preferencesService = preferencesService;
+        _shellService = shellService;
 
-        Installations = installations ?? throw new ArgumentNullException(nameof(installations));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        Installations = installations;
+        _stringLocalizer = stringLocalizer;
         _logsDirectory = runtimeContext.StoragePaths.LogsDirectory;
         _runtimeContext = runtimeContext;
         _preferences = _preferencesService.Current;

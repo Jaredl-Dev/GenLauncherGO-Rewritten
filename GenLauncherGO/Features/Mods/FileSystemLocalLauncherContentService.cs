@@ -24,7 +24,7 @@ internal sealed class FileSystemLocalLauncherContentService
 
     public FileSystemLocalLauncherContentService(ILogger<FileSystemLocalLauncherContentService> logger)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = logger;
     }
 
     /// <summary>
@@ -32,8 +32,6 @@ internal sealed class FileSystemLocalLauncherContentService
     /// </summary>
     public IReadOnlyList<LauncherContentVersion> FindInstalledVersions(LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         var versions = new List<LauncherContentVersion>();
         var modsDirectory = new DirectoryInfo(paths.ModsDirectory);
         if (!modsDirectory.Exists)
@@ -69,8 +67,6 @@ internal sealed class FileSystemLocalLauncherContentService
         LauncherPaths paths,
         LauncherContentKey contentKey)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         OwnedContentPath? versionPath = LauncherContentPathResolver.ResolveVersionPath(paths, contentKey);
         if (versionPath is null || !Directory.Exists(versionPath.FullPath))
         {
@@ -105,8 +101,6 @@ internal sealed class FileSystemLocalLauncherContentService
     /// </summary>
     public void DeleteEmptyPackageBackupDirectories(LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         if (OwnedDirectoryTree.DeleteEmptyDirectories(paths.PackageBackupsDirectory))
         {
             _logger.LogDebug("Deleted the empty launcher package recovery directory.");
@@ -150,8 +144,6 @@ internal sealed class FileSystemLocalLauncherContentService
         Func<LauncherPaths, LauncherContentKey, OwnedContentPath?> resolvePath,
         string deletionDescription)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         OwnedContentPath? resolvedPath;
         try
         {
@@ -198,9 +190,6 @@ internal sealed class FileSystemLocalLauncherContentService
         LauncherContentKey contentKey,
         LauncherData launcherData)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(launcherData);
-
         if (string.IsNullOrWhiteSpace(contentKey.Name) ||
             ModificationImageCachePath.GetFolderOwners(launcherData, contentKey.Name).Any())
         {

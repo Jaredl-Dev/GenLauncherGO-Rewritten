@@ -56,8 +56,8 @@ internal sealed class FileSystemManualModificationImporter
         ArchiveExtractor archiveExtractor,
         ILogger<FileSystemManualModificationImporter> logger)
     {
-        _archiveExtractor = archiveExtractor ?? throw new ArgumentNullException(nameof(archiveExtractor));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _archiveExtractor = archiveExtractor;
+        _logger = logger;
     }
 
     /// <summary>
@@ -74,9 +74,6 @@ internal sealed class FileSystemManualModificationImporter
         PackageUpdatePathSet paths,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(sourcePaths);
-        ArgumentNullException.ThrowIfNull(paths);
-
         if (sourcePaths.Count == 0)
         {
             throw new ArgumentException("At least one source file is required.", nameof(sourcePaths));

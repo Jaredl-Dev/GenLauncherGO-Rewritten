@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using GenLauncherGO.Features.Mods;
@@ -16,9 +15,6 @@ internal sealed record LaunchPreparationRequest
         IReadOnlyList<LauncherContentVersion> versions,
         bool disableBaseGameScriptFiles)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(versions);
-
         Paths = paths;
         Versions = versions.ToArray();
         DisableBaseGameScriptFiles = disableBaseGameScriptFiles;

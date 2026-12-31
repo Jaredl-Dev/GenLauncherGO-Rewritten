@@ -13,7 +13,7 @@ internal sealed class RemoteModificationManifest
         IReadOnlyList<string> patchManifestUrls,
         IReadOnlyList<string> addonManifestUrls)
     {
-        Content = content ?? throw new ArgumentNullException(nameof(content));
+        Content = content;
         PatchManifestUrls = patchManifestUrls ?? Array.Empty<string>();
         AddonManifestUrls = addonManifestUrls ?? Array.Empty<string>();
     }

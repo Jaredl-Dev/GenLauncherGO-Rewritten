@@ -19,7 +19,7 @@ internal sealed class LauncherContentVersion : IComparable<LauncherContentVersio
 
     public LauncherContentVersion(LauncherContentInstallation installation)
     {
-        Installation = installation ?? throw new ArgumentNullException(nameof(installation));
+        Installation = installation;
     }
 
     public ModificationType ModificationType { get; init; }

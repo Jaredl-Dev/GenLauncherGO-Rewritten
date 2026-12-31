@@ -33,13 +33,11 @@ internal sealed class PackageDownloadService : IPackageDownloadService
         LauncherRuntimePathContext runtimePathContext,
         ILogger<PackageDownloadService> logger)
     {
-        _singleFilePackageUpdater = singleFilePackageUpdater ??
-                                    throw new ArgumentNullException(nameof(singleFilePackageUpdater));
-        _s3PackageUpdater = s3PackageUpdater ?? throw new ArgumentNullException(nameof(s3PackageUpdater));
-        _packageSourceResolver = packageSourceResolver ??
-                                 throw new ArgumentNullException(nameof(packageSourceResolver));
-        _runtimePathContext = runtimePathContext ?? throw new ArgumentNullException(nameof(runtimePathContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _singleFilePackageUpdater = singleFilePackageUpdater;
+        _s3PackageUpdater = s3PackageUpdater;
+        _packageSourceResolver = packageSourceResolver;
+        _runtimePathContext = runtimePathContext;
+        _logger = logger;
     }
 
     public async Task<PackageDownloadResult> DownloadAsync(
@@ -49,8 +47,6 @@ internal sealed class PackageDownloadService : IPackageDownloadService
         CancellationToken cancellationToken,
         PackageDownloadPauseController? pauseController = null)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-        ArgumentNullException.ThrowIfNull(version);
         pauseController ??= new PackageDownloadPauseController();
 
         IProgress<PackageUpdateProgress>? monotonicProgress = progress is null

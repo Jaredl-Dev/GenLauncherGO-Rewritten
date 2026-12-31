@@ -16,7 +16,6 @@ internal sealed class ManualImportArchiveException : Exception
         : base($"The archive '{archiveFileName}' could not be extracted.", innerException)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(archiveFileName);
-        ArgumentNullException.ThrowIfNull(innerException);
 
         ArchiveFileName = archiveFileName;
     }

@@ -25,7 +25,6 @@ internal static class LauncherContentPathResolver
         LauncherPaths paths,
         LauncherContentKey contentKey)
     {
-        ArgumentNullException.ThrowIfNull(paths);
         if (string.IsNullOrWhiteSpace(contentKey.Version))
         {
             return null;
@@ -49,7 +48,6 @@ internal static class LauncherContentPathResolver
         LauncherPaths paths,
         LauncherContentKey contentKey)
     {
-        ArgumentNullException.ThrowIfNull(paths);
         string[]? pathSegments = ResolveContentPathSegments(contentKey);
         return pathSegments is null
             ? null
@@ -63,7 +61,6 @@ internal static class LauncherContentPathResolver
         LauncherPaths paths,
         LauncherContentKey contentKey)
     {
-        ArgumentNullException.ThrowIfNull(paths);
         string[]? pathSegments = ResolveContentPathSegments(contentKey);
         return pathSegments is null
             ? null

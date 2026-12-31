@@ -17,7 +17,6 @@ internal sealed class AtomicFileWriter
     /// </summary>
     public void WriteText(string destinationPath, string contents)
     {
-        ArgumentNullException.ThrowIfNull(contents);
         (string fullDestinationPath, string temporaryPath) = PrepareWrite(destinationPath);
         try
         {
@@ -48,7 +47,6 @@ internal sealed class AtomicFileWriter
         Func<Stream, CancellationToken, Task> writeTemporaryFileAsync,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(writeTemporaryFileAsync);
         cancellationToken.ThrowIfCancellationRequested();
         (string fullDestinationPath, string temporaryPath) = PrepareWrite(destinationPath);
         try
@@ -82,7 +80,6 @@ internal sealed class AtomicFileWriter
         Func<string, CancellationToken, Task> writeTemporaryFileAsync,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(writeTemporaryFileAsync);
         cancellationToken.ThrowIfCancellationRequested();
         (string fullDestinationPath, string temporaryPath) = PrepareWrite(destinationPath);
         if (File.Exists(fullDestinationPath))

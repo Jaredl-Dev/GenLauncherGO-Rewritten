@@ -26,8 +26,7 @@ internal sealed class FileSystemDeploymentService
         IHardLinkCreator hardLinkCreator,
         ILogger<FileSystemDeploymentService> logger)
     {
-        ArgumentNullException.ThrowIfNull(hardLinkCreator);
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = logger;
         _fileTransaction = new DeploymentFileTransaction(hardLinkCreator, logger);
         _stateStore = new DeploymentStateStore(_logger);
     }
@@ -41,10 +40,6 @@ internal sealed class FileSystemDeploymentService
         IReadOnlyList<string> disabledTargetRelativePaths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(packages);
-        ArgumentNullException.ThrowIfNull(disabledTargetRelativePaths);
-
         IReadOnlyList<string> normalizedDisabledTargetRelativePaths = disabledTargetRelativePaths
             .Where(path => !string.IsNullOrWhiteSpace(path))
             .Select(path => LexicalPath.NormalizeRelativePath(path.Trim()))
@@ -69,8 +64,6 @@ internal sealed class FileSystemDeploymentService
     /// </summary>
     public DeploymentResult Cleanup(LauncherPaths paths, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return ExecuteLocked(
             paths,
             () => RestoreCore(paths, RestoreOperationKind.Cleanup, cancellationToken),
@@ -83,8 +76,6 @@ internal sealed class FileSystemDeploymentService
     /// </summary>
     public DeploymentResult Recover(LauncherPaths paths, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return ExecuteLocked(
             paths,
             () => RestoreCore(paths, RestoreOperationKind.Recovery, cancellationToken),

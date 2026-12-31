@@ -30,8 +30,6 @@ internal sealed class HttpRemoteYamlDocumentReader : IRemoteYamlDocumentReader
 
     public async Task<T> ReadYamlAsync<T>(Uri documentUri, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(documentUri);
-
         try
         {
             using HttpRequestMessage request = new(HttpMethod.Get, documentUri);

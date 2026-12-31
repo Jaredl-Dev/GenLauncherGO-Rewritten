@@ -95,8 +95,6 @@ internal sealed class ResumableHttpFileDownloader : IResumableFileDownloader
         IProgress<DownloadProgress>? progress,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         if (!request.SourceUri.IsAbsoluteUri)
         {
             throw new ArgumentException("Download source URI must be absolute.", nameof(request));

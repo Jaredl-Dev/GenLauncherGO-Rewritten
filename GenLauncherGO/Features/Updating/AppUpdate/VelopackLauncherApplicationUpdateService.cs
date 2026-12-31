@@ -24,7 +24,6 @@ internal sealed class VelopackLauncherApplicationUpdateService : ILauncherApplic
         ILogger<VelopackLauncherApplicationUpdateService> logger)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(repositoryUrl);
-        ArgumentNullException.ThrowIfNull(logger);
 
         _logger = logger;
 
@@ -64,13 +63,10 @@ internal sealed class VelopackLauncherApplicationUpdateService : ILauncherApplic
         ILogger<VelopackLauncherApplicationUpdateService> logger,
         Func<string?>? getPendingUpdateVersion = null)
     {
-        ArgumentNullException.ThrowIfNull(logger);
         _logger = logger;
         _updatesEnabled = updatesEnabled;
-        _checkAndDownloadUpdateAsync = checkAndDownloadUpdateAsync ??
-                                       throw new ArgumentNullException(nameof(checkAndDownloadUpdateAsync));
-        _tryHandoffToUpdateAndRestart = tryHandoffToUpdateAndRestart ??
-                                        throw new ArgumentNullException(nameof(tryHandoffToUpdateAndRestart));
+        _checkAndDownloadUpdateAsync = checkAndDownloadUpdateAsync;
+        _tryHandoffToUpdateAndRestart = tryHandoffToUpdateAndRestart;
         _getPendingUpdateVersion = getPendingUpdateVersion ?? (static () => null);
     }
 

@@ -13,8 +13,6 @@ internal sealed class LauncherContent
 
     public LauncherContent(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         ContentKey = version.ContentKey.WithoutVersion();
         Versions = _versions.AsReadOnly();
         AddOrMergeVersion(version);
@@ -80,8 +78,6 @@ internal sealed class LauncherContent
     /// </summary>
     internal void AddOrMergeVersion(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         if (version.ContentKey.WithoutVersion() != ContentKey)
         {
             throw new ArgumentException(

@@ -16,8 +16,8 @@ internal sealed class LauncherSetupViewModel
         LauncherInstallationsViewModel installations,
         bool detectInstallationsOnOpen = true)
     {
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        Installations = installations ?? throw new ArgumentNullException(nameof(installations));
+        _preferencesService = preferencesService;
+        Installations = installations;
         ContinueCommand = new RelayCommand(Continue, () => Installations.CanContinue);
         CancelCommand = new RelayCommand(() => CancelRequested?.Invoke(this, EventArgs.Empty));
         Installations.PropertyChanged += (_, args) =>

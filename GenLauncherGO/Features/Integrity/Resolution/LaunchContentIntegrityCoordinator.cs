@@ -33,12 +33,11 @@ internal sealed class LaunchContentIntegrityCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LaunchContentIntegrityCoordinator> logger)
     {
-        _resolutionService = resolutionService ?? throw new ArgumentNullException(nameof(resolutionService));
-        _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
-        _packageActivityService =
-            packageActivityService ?? throw new ArgumentNullException(nameof(packageActivityService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _resolutionService = resolutionService;
+        _runtimePaths = runtimePaths;
+        _packageActivityService = packageActivityService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     /// <summary>
@@ -49,10 +48,6 @@ internal sealed class LaunchContentIntegrityCoordinator
         IReadOnlyList<ModificationViewModel> activeProgressTargets,
         Window owner)
     {
-        ArgumentNullException.ThrowIfNull(activeVersions);
-        ArgumentNullException.ThrowIfNull(activeProgressTargets);
-        ArgumentNullException.ThrowIfNull(owner);
-
         IntegrityResolutionProgress resolutionProgress = new(
             activeProgressTargets,
             _stringLocalizer,
@@ -225,8 +220,8 @@ internal sealed class LaunchContentIntegrityCoordinator
             ILauncherStringLocalizer stringLocalizer,
             Dispatcher dispatcher)
         {
-            _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-            _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
+            _stringLocalizer = stringLocalizer;
+            _dispatcher = dispatcher;
             _progressTargetsByVersion = activeProgressTargets
                 .GroupBy(target => target.ActiveVersion.ContentKey)
                 .ToDictionary(group => group.Key, group => group.First());

@@ -76,8 +76,6 @@ internal static class OwnedDirectoryTree
     /// </remarks>
     public static bool DeleteIfExists(OwnedContentPath ownedPath)
     {
-        ArgumentNullException.ThrowIfNull(ownedPath);
-
         return DeleteIfExists(ownedPath.OwnerRoot, ownedPath.FullPath);
     }
 
@@ -219,8 +217,6 @@ internal static class OwnedDirectoryTree
     /// </summary>
     public static bool DeleteEmptyDirectories(OwnedContentPath ownedPath)
     {
-        ArgumentNullException.ThrowIfNull(ownedPath);
-
         EnsureSafeAncestors(ownedPath.OwnerRoot, ownedPath.FullPath);
         return DeleteEmptyDirectoriesCore(ownedPath.FullPath);
     }
@@ -242,8 +238,6 @@ internal static class OwnedDirectoryTree
     /// </summary>
     public static IReadOnlyList<string> DeleteReparsePoints(OwnedContentPath ownedPath)
     {
-        ArgumentNullException.ThrowIfNull(ownedPath);
-
         EnsureSafeAncestors(ownedPath.OwnerRoot, ownedPath.FullPath);
         var deletedPaths = new List<string>();
         DeleteReparsePointsCore(ownedPath.FullPath, deletedPaths);

@@ -56,16 +56,14 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
         LauncherLaunchCoordinator launchCoordinator,
         ILogger<MainWindowViewModel> logger)
     {
-        _launcherPreferencesService = launcherPreferencesService ??
-                                      throw new ArgumentNullException(nameof(launcherPreferencesService));
-        _executableSelectionService = executableSelectionService ??
-                                      throw new ArgumentNullException(nameof(executableSelectionService));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _createTile = createTile ?? throw new ArgumentNullException(nameof(createTile));
-        _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _launcherPreferencesService = launcherPreferencesService;
+        _executableSelectionService = executableSelectionService;
+        _catalog = catalog;
+        _runtimeContext = runtimeContext;
+        _stringLocalizer = stringLocalizer;
+        _createTile = createTile;
+        _launchCoordinator = launchCoordinator;
+        _logger = logger;
         GameChoices =
         [
             new LauncherGameChoiceViewModel(SupportedGame.Generals, stringLocalizer, false),
@@ -549,8 +547,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     /// </summary>
     public void AddModToList(LauncherContent modification)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-
         ModificationViewModel tile = _createTile(modification);
         tile.NotifyInstallAvailable();
         AddModButtonBlinking = false;
@@ -701,8 +697,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     /// </summary>
     public void SelectContent(ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-
         ModificationType contentType = modification.ContainerModification.ModificationType;
         IReadOnlyList<ModificationViewModel> source = GetContentListSource(contentType) is { } contentList
             ? contentList
@@ -795,8 +789,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     public void AddImportedContentToList(LauncherContent importedContent)
     {
-        ArgumentNullException.ThrowIfNull(importedContent);
-
         ModificationViewModel tile = _createTile(importedContent);
         ModificationType contentType = importedContent.ModificationType;
         ObservableCollection<ModificationViewModel>? source = GetContentListSource(contentType);
@@ -825,8 +817,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     public void RemoveContentFromList(ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-
         modification.IsSelected = false;
         ModificationType contentType = modification.ContainerModification.ModificationType;
         if (contentType == ModificationType.Advertising || GetContentListSource(contentType) is not { } source)
@@ -865,16 +855,12 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     private void UpdateLauncherPreferences(Func<LauncherPreferences, LauncherPreferences> update)
     {
-        ArgumentNullException.ThrowIfNull(update);
-
         _launcherPreferencesService.Update(update(_launcherPreferencesService.Current));
     }
 
     private void UpdateActiveGamePreferences(
         Func<LauncherGamePreferences, LauncherGamePreferences> update)
     {
-        ArgumentNullException.ThrowIfNull(update);
-
         UpdateLauncherPreferences(preferences =>
         {
             SupportedGame game = _runtimeContext.CurrentlyManagedGame;
@@ -1028,8 +1014,6 @@ internal sealed class MainWindowViewModel : ObservableObject, IDisposable
     private ObservableCollection<ModificationViewModel> CreateChildActivityViewModels(
         IEnumerable<LauncherContent> modifications)
     {
-        ArgumentNullException.ThrowIfNull(modifications);
-
         var viewModels = new ObservableCollection<ModificationViewModel>();
         foreach (LauncherContent modification in modifications)
         {

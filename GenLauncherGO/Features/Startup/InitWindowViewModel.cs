@@ -34,14 +34,12 @@ internal sealed class InitWindowViewModel
         ILauncherStringLocalizer stringLocalizer,
         IStartupDialogService startupDialogService)
     {
-        _launchPreparationService = launchPreparationService ??
-                                    throw new ArgumentNullException(nameof(launchPreparationService));
-        _gameFolderWriteAccess = gameFolderWriteAccess ??
-                                 throw new ArgumentNullException(nameof(gameFolderWriteAccess));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _startupDialogService = startupDialogService ?? throw new ArgumentNullException(nameof(startupDialogService));
+        _launchPreparationService = launchPreparationService;
+        _gameFolderWriteAccess = gameFolderWriteAccess;
+        _catalog = catalog;
+        _runtimeContext = runtimeContext;
+        _stringLocalizer = stringLocalizer;
+        _startupDialogService = startupDialogService;
     }
 
     /// <summary>

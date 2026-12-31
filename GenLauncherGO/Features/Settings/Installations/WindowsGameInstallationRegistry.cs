@@ -57,7 +57,7 @@ internal sealed class WindowsGameInstallationRegistry : IGameInstallationRegistr
     internal WindowsGameInstallationRegistry(
         Func<RegistryView, string, string, string?> readValue)
     {
-        _readValue = readValue ?? throw new ArgumentNullException(nameof(readValue));
+        _readValue = readValue;
     }
 
     public IReadOnlyList<string> ReadCandidates(SupportedGame game)

@@ -52,13 +52,12 @@ internal sealed class LauncherApplicationUpdateCoordinator
         ILogger<LauncherApplicationUpdateCoordinator> logger,
         Func<Window, bool> isLauncherActive)
     {
-        _applicationUpdateService = applicationUpdateService ??
-                                    throw new ArgumentNullException(nameof(applicationUpdateService));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _isLauncherActive = isLauncherActive ?? throw new ArgumentNullException(nameof(isLauncherActive));
+        _applicationUpdateService = applicationUpdateService;
+        _dialogService = dialogService;
+        _closeCoordinator = closeCoordinator;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
+        _isLauncherActive = isLauncherActive;
         _closeCoordinator.ActiveOperationsChanged += CloseCoordinator_ActiveOperationsChanged;
     }
 
@@ -67,7 +66,6 @@ internal sealed class LauncherApplicationUpdateCoordinator
     /// </summary>
     public async Task StartAsync(Window owner, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         if (_started)
         {
             return;
@@ -88,7 +86,6 @@ internal sealed class LauncherApplicationUpdateCoordinator
     /// </summary>
     public Task HandleLauncherActivatedAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         return TryShowPromptIfReadyAsync(owner);
     }
 

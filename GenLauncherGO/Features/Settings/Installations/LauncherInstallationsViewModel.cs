@@ -31,11 +31,10 @@ internal sealed class LauncherInstallationsViewModel : ObservableObject
         ILauncherFilePicker filePicker,
         ILauncherStringLocalizer stringLocalizer)
     {
-        ArgumentNullException.ThrowIfNull(installations);
-        _storagePaths = storagePaths ?? throw new ArgumentNullException(nameof(storagePaths));
-        _installationService = installationService ?? throw new ArgumentNullException(nameof(installationService));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _storagePaths = storagePaths;
+        _installationService = installationService;
+        _filePicker = filePicker;
+        _stringLocalizer = stringLocalizer;
 
         _generalsPath = installations.Generals ?? string.Empty;
         _zeroHourPath = installations.ZeroHour ?? string.Empty;

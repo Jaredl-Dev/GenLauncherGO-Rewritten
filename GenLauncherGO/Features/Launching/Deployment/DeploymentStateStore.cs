@@ -31,7 +31,7 @@ internal sealed class DeploymentStateStore
 
     public DeploymentStateStore(ILogger logger)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = logger;
     }
 
     public static DeploymentStatePaths CreatePaths(LauncherPaths paths, string deploymentId)
@@ -130,9 +130,6 @@ internal sealed class DeploymentStateStore
     /// </summary>
     public static void AppendJournal(FileStream journal, DeploymentJournalRecord record)
     {
-        ArgumentNullException.ThrowIfNull(journal);
-        ArgumentNullException.ThrowIfNull(record);
-
         byte[] bytes = Encoding.UTF8.GetBytes(
             JsonSerializer.Serialize(record, DeploymentJournalJsonContext.Default.DeploymentJournalRecord) +
             Environment.NewLine);
@@ -153,7 +150,6 @@ internal sealed class DeploymentStateStore
     /// </summary>
     public static void FlushJournal(FileStream journal)
     {
-        ArgumentNullException.ThrowIfNull(journal);
         journal.Flush(true);
     }
 

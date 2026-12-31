@@ -25,11 +25,9 @@ internal sealed class ManagedPackageSourceResolver
         IS3ObjectManifestReader s3ObjectManifestReader,
         ILogger<ManagedPackageSourceResolver> logger)
     {
-        _downloadFileMetadataReader = downloadFileMetadataReader ??
-                                      throw new ArgumentNullException(nameof(downloadFileMetadataReader));
-        _s3ObjectManifestReader = s3ObjectManifestReader ??
-                                  throw new ArgumentNullException(nameof(s3ObjectManifestReader));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _downloadFileMetadataReader = downloadFileMetadataReader;
+        _s3ObjectManifestReader = s3ObjectManifestReader;
+        _logger = logger;
     }
 
     /// <summary>
@@ -40,8 +38,6 @@ internal sealed class ManagedPackageSourceResolver
         LauncherContentVersion version,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         try
         {
             PackageSource? source = await ResolveAsync(version, cancellationToken).ConfigureAwait(false);
@@ -69,7 +65,6 @@ internal sealed class ManagedPackageSourceResolver
         LauncherContentVersion version,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(version);
         cancellationToken.ThrowIfCancellationRequested();
 
         var cacheKey = CacheKey.Create(version);

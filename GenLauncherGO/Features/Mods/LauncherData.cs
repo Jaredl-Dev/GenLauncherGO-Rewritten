@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -98,8 +97,6 @@ internal sealed class LauncherData
     /// </summary>
     public void AddOrUpdate(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         if (version.ModificationType == ModificationType.Addon &&
             string.IsNullOrEmpty(version.ParentContentName))
         {

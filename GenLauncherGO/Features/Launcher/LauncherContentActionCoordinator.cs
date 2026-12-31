@@ -41,17 +41,15 @@ internal sealed class LauncherContentActionCoordinator
         ILauncherDialogService dialogService,
         ILogger<LauncherContentActionCoordinator> logger)
     {
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _manualImportCoordinator = manualImportCoordinator ??
-                                   throw new ArgumentNullException(nameof(manualImportCoordinator));
-        _downloadCoordinator = downloadCoordinator ?? throw new ArgumentNullException(nameof(downloadCoordinator));
-        _activityAdmissionService = activityAdmissionService ??
-                                    throw new ArgumentNullException(nameof(activityAdmissionService));
-        _launcherShellService = launcherShellService ?? throw new ArgumentNullException(nameof(launcherShellService));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _catalog = catalog;
+        _manualImportCoordinator = manualImportCoordinator;
+        _downloadCoordinator = downloadCoordinator;
+        _activityAdmissionService = activityAdmissionService;
+        _launcherShellService = launcherShellService;
+        _filePicker = filePicker;
+        _stringLocalizer = stringLocalizer;
+        _dialogService = dialogService;
+        _logger = logger;
     }
 
     /// <summary>
@@ -65,8 +63,6 @@ internal sealed class LauncherContentActionCoordinator
         LauncherWindowContext context,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(context);
-
         LauncherPackageActivityService.LauncherPackageActivityLease? activityLease =
             await _activityAdmissionService.TryReserveAsync(_stringLocalizer["AddMod"], context.Owner);
         if (activityLease == null)
@@ -116,7 +112,6 @@ internal sealed class LauncherContentActionCoordinator
     /// </summary>
     public void OpenTileLink(ModificationViewModel modification, LauncherTileLinkKind kind)
     {
-        ArgumentNullException.ThrowIfNull(modification);
         ApplyTileLinkAction(
             modification,
             GetLinkAction(modification.ContainerModification, kind));
@@ -127,8 +122,6 @@ internal sealed class LauncherContentActionCoordinator
     /// </summary>
     public void OpenModificationFolder(ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-
         if (!modification.CanOpenFolder)
         {
             _logger.LogWarning(
@@ -160,9 +153,6 @@ internal sealed class LauncherContentActionCoordinator
         LauncherWindowContext context,
         ModificationVersionSelection versionData)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(versionData);
-
         // A delete button lives inside the add-on ListBoxItem. Toggle selection can clear the outer item before the
         // nested click arrives, but invoking an action that was visible on a selected tile must preserve that selection.
         context.ViewModel.SelectContent(versionData.ModificationViewModel);
@@ -237,9 +227,6 @@ internal sealed class LauncherContentActionCoordinator
         LauncherWindowContext context,
         ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(modification);
-
         if (await _downloadCoordinator.TryCancelActiveDownloadAsync(context, modification))
         {
             return;
@@ -274,8 +261,6 @@ internal sealed class LauncherContentActionCoordinator
         ModificationType kind,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
-
         string activityDisplayName = kind switch
         {
             ModificationType.Mod => _stringLocalizer["AddModFromFiles"],
@@ -337,9 +322,6 @@ internal sealed class LauncherContentActionCoordinator
         LauncherWindowContext context,
         ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(modification);
-
         (string? Uri, bool ShowThankYouMessage) advertisingAction =
             GetAdvertisingDownloadAction(modification.ContainerModification);
         if (!string.IsNullOrEmpty(advertisingAction.Uri))
@@ -362,9 +344,6 @@ internal sealed class LauncherContentActionCoordinator
         ModificationViewModel container,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(container);
-
         MainWindowViewModel viewModel = context.ViewModel;
         Window owner = context.Owner;
         if (!container.CanSetImage)

@@ -30,11 +30,10 @@ internal sealed class ModificationTileImageProvider
         FileSystemModificationImageFileService modificationImageFileService,
         ILogger logger)
     {
-        _imageSourceFactory = imageSourceFactory ?? throw new ArgumentNullException(nameof(imageSourceFactory));
-        _launcherContext = launcherContext ?? throw new ArgumentNullException(nameof(launcherContext));
-        _modificationImageFileService = modificationImageFileService ??
-                                        throw new ArgumentNullException(nameof(modificationImageFileService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _imageSourceFactory = imageSourceFactory;
+        _launcherContext = launcherContext;
+        _modificationImageFileService = modificationImageFileService;
+        _logger = logger;
     }
 
     /// <summary>
@@ -46,9 +45,6 @@ internal sealed class ModificationTileImageProvider
     /// </remarks>
     public IImageBrush? LoadThemeBackground(LauncherContent modification, LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-        ArgumentNullException.ThrowIfNull(version);
-
         if (version.Theme?.HasBackgroundImage != true)
         {
             return null;

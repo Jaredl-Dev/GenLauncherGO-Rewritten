@@ -26,10 +26,9 @@ internal sealed class LauncherLaunchReadinessCoordinator
         ILauncherDialogService dialogService,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _gameExecutableDiscoveryService = gameExecutableDiscoveryService ??
-                                          throw new ArgumentNullException(nameof(gameExecutableDiscoveryService));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _gameExecutableDiscoveryService = gameExecutableDiscoveryService;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
     }
 
     /// <summary>
@@ -39,9 +38,6 @@ internal sealed class LauncherLaunchReadinessCoordinator
         IReadOnlyList<ModificationViewModel> selectedContent,
         Window owner)
     {
-        ArgumentNullException.ThrowIfNull(selectedContent);
-        ArgumentNullException.ThrowIfNull(owner);
-
         if (selectedContent.FirstOrDefault()?.ContainerModification.ModificationType == ModificationType.Advertising)
         {
             await ShowErrorAsync(
@@ -68,7 +64,6 @@ internal sealed class LauncherLaunchReadinessCoordinator
         Window owner)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(missingExecutableMessage);
-        ArgumentNullException.ThrowIfNull(owner);
 
         if (_gameExecutableDiscoveryService.IsExecutableAvailable(executablePath))
         {
@@ -86,9 +81,6 @@ internal sealed class LauncherLaunchReadinessCoordinator
         IReadOnlyList<ModificationViewModel> selectedContent,
         Window owner)
     {
-        ArgumentNullException.ThrowIfNull(selectedContent);
-        ArgumentNullException.ThrowIfNull(owner);
-
         return await ModificationsDontNeedUpdateAsync(selectedContent, owner) &&
                await ModificationsAreNotDeprecatedAsync(selectedContent, owner);
     }

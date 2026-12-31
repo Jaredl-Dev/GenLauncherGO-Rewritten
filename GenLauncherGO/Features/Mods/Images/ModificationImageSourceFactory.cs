@@ -27,7 +27,7 @@ internal sealed class ModificationImageSourceFactory
 
     public ModificationImageSourceFactory(ILogger<ModificationImageSourceFactory> logger)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = logger;
     }
 
     /// <summary>

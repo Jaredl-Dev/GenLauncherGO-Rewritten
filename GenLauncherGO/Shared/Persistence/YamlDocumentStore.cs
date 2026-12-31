@@ -21,8 +21,8 @@ internal sealed class YamlDocumentStore<TDocument>
         ArgumentException.ThrowIfNullOrWhiteSpace(documentFilePath);
 
         _documentFilePath = documentFilePath;
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _atomicFileWriter = atomicFileWriter;
+        _logger = logger;
     }
 
     public bool DocumentExists => File.Exists(_documentFilePath);
@@ -33,8 +33,6 @@ internal sealed class YamlDocumentStore<TDocument>
     /// <returns>The loaded document, or <paramref name="defaultDocument" />.</returns>
     public TDocument Load(TDocument defaultDocument)
     {
-        ArgumentNullException.ThrowIfNull(defaultDocument);
-
         if (!File.Exists(_documentFilePath))
         {
             return defaultDocument;
@@ -65,8 +63,6 @@ internal sealed class YamlDocumentStore<TDocument>
     /// <remarks>Persistence failures are logged and propagated to the caller.</remarks>
     public void Save(TDocument document)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         try
         {
             string yaml = LauncherYamlContext.Serializer.Serialize(document);

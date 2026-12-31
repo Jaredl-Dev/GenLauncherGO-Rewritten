@@ -17,8 +17,6 @@ internal static class AvaloniaDialog
     /// </summary>
     public static void CloseWithResult(Window dialog, bool? result)
     {
-        ArgumentNullException.ThrowIfNull(dialog);
-
         if (dialog.IsDialog && result.HasValue)
         {
             dialog.Close(result.Value);
@@ -36,9 +34,6 @@ internal static class AvaloniaDialog
         Window? owner,
         Func<TResult> readOwnerlessResult)
     {
-        ArgumentNullException.ThrowIfNull(dialog);
-        ArgumentNullException.ThrowIfNull(readOwnerlessResult);
-
         Window? resolvedOwner = ResolveOwner(dialog, owner);
 
         if (resolvedOwner != null)
@@ -71,8 +66,6 @@ internal static class AvaloniaDialog
     /// </summary>
     public static Window? ResolveOwner(Window dialog, Window? preferredOwner)
     {
-        ArgumentNullException.ThrowIfNull(dialog);
-
         Window? resolvedOwner = preferredOwner ?? ResolveApplicationOwner(dialog);
         dialog.WindowStartupLocation = resolvedOwner == null
             ? WindowStartupLocation.CenterScreen

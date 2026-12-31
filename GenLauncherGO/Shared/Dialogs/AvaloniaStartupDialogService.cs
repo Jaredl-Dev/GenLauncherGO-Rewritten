@@ -1,4 +1,3 @@
-using System;
 using System.Threading.Tasks;
 using GenLauncherGO.Shared.Dialogs.Views;
 using GenLauncherGO.Shared.Localization;
@@ -19,8 +18,8 @@ internal sealed class AvaloniaStartupDialogService : IStartupDialogService
         ILauncherStringLocalizer stringLocalizer,
         ILogger<AvaloniaStartupDialogService> logger)
     {
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     public Task ShowMessageAsync(string message)

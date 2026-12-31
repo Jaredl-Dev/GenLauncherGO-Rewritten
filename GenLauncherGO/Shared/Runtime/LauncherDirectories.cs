@@ -17,8 +17,6 @@ internal static class LauncherDirectories
     /// </returns>
     public static bool TryPrepareLauncherDirectories(LauncherStoragePaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         try
         {
             OwnedDirectoryTree.EnsureExists(paths.ExecutableDirectory, paths.DataDirectory);
@@ -37,8 +35,6 @@ internal static class LauncherDirectories
     /// </summary>
     public static void PrepareGameDirectories(LauncherPaths paths, bool cleanTemporaryDirectory)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         string dataDirectory = Path.GetDirectoryName(paths.OwnedGameDataDirectory)
                                ?? throw new InvalidDataException(
                                    "A per-game data directory must have an owning shared data directory.");

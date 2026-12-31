@@ -63,18 +63,15 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherCloseCoordinator closeCoordinator,
         ILogger<LauncherWindowWorkflowCoordinator>? logger = null)
     {
-        _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
-        _launchReadinessCoordinator = launchReadinessCoordinator ??
-                                      throw new ArgumentNullException(nameof(launchReadinessCoordinator));
-        _gameSessionCoordinator = gameSessionCoordinator ??
-                                  throw new ArgumentNullException(nameof(gameSessionCoordinator));
-        _launcherShellService = launcherShellService ?? throw new ArgumentNullException(nameof(launcherShellService));
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _launcherSettingsWindowFactory = launcherSettingsWindowFactory ??
-                                         throw new ArgumentNullException(nameof(launcherSettingsWindowFactory));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
+        _launchCoordinator = launchCoordinator;
+        _launchReadinessCoordinator = launchReadinessCoordinator;
+        _gameSessionCoordinator = gameSessionCoordinator;
+        _launcherShellService = launcherShellService;
+        _preferencesService = preferencesService;
+        _stringLocalizer = stringLocalizer;
+        _launcherSettingsWindowFactory = launcherSettingsWindowFactory;
+        _dialogService = dialogService;
+        _closeCoordinator = closeCoordinator;
         _logger = logger ?? NullLogger<LauncherWindowWorkflowCoordinator>.Instance;
     }
 
@@ -85,8 +82,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
         ExecutableOption? selectedClient,
         Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         if (selectedClient?.IsRetail != true ||
             _retailRecommendationInProgress ||
             _retailRecommendationShownThisSession ||
@@ -143,8 +138,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherWindowContext context,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
-
         string targetName = targetKind switch
         {
             GameLaunchTargetKind.GameClient => "game client",
@@ -316,8 +309,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherWindowContext context,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
-
         if (_launchCoordinator.HasActiveProcess)
         {
             _logger.LogInformation("Launcher settings window was blocked because a launched process is still running.");
@@ -378,7 +369,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
         LauncherWindowContext context,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(context);
         if (game == SupportedGame.Unknown)
         {
             return false;
@@ -428,8 +418,6 @@ internal sealed class LauncherWindowWorkflowCoordinator
     /// </summary>
     public async Task ForceCloseRunningProcessAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         string? targetName = _launchCoordinator.ActiveTargetDisplayName;
         if (targetName == null)
         {

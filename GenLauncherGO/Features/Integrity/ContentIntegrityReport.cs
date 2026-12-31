@@ -11,7 +11,6 @@ internal sealed record ContentIntegrityReport
 {
     public ContentIntegrityReport(IReadOnlyList<ContentIntegrityIssue> issues)
     {
-        ArgumentNullException.ThrowIfNull(issues);
         Issues = Array.AsReadOnly(issues.ToArray());
     }
 

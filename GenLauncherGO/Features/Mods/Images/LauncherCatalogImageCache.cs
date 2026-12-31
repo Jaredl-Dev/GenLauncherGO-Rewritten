@@ -34,9 +34,9 @@ internal sealed class LauncherCatalogImageCache
         FileSystemModificationThemeCache themeCache,
         ILogger<LauncherCatalogImageCache> logger)
     {
-        _assetDownloader = assetDownloader ?? throw new ArgumentNullException(nameof(assetDownloader));
-        _themeCache = themeCache ?? throw new ArgumentNullException(nameof(themeCache));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _assetDownloader = assetDownloader;
+        _themeCache = themeCache;
+        _logger = logger;
     }
 
     public async Task CacheModificationImagesAsync(
@@ -44,9 +44,6 @@ internal sealed class LauncherCatalogImageCache
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-        ArgumentNullException.ThrowIfNull(paths);
-
         if (!string.IsNullOrWhiteSpace(modification.UIImageSourceLink))
         {
             await DownloadImageIfMissingAsync(
@@ -84,9 +81,6 @@ internal sealed class LauncherCatalogImageCache
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(advertising);
-        ArgumentNullException.ThrowIfNull(paths);
-
         // Advertising images are cached by index, so a changed image count leaves no index safe to keep.
         DeleteStaleImages(
             paths,
@@ -126,10 +120,6 @@ internal sealed class LauncherCatalogImageCache
         LauncherData data,
         LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(listedVersion);
-        ArgumentNullException.ThrowIfNull(data);
-        ArgumentNullException.ThrowIfNull(paths);
-
         var ownedBaseNames = ModificationImageCachePath.GetFolderOwners(data, listedVersion.Name)
             .SelectMany(content => content.Versions
                 .Where(version => version.Installation.HasLocalState)

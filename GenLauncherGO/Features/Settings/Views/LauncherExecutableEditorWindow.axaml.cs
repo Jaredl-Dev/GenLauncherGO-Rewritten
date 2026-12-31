@@ -1,4 +1,3 @@
-using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using GenLauncherGO.Features.Settings.Executables;
@@ -31,10 +30,10 @@ internal partial class LauncherExecutableEditorWindow : Window
         ILauncherStringLocalizer stringLocalizer)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _viewModel = viewModel;
+        _filePicker = filePicker;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
 
         DataContext = _viewModel;
     }

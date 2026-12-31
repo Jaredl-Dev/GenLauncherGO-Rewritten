@@ -38,18 +38,16 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         ILogger<AvaloniaLauncherDialogService>? logger = null,
         ILogger<AddModificationViewModel>? addModificationLogger = null)
     {
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _packageSizeResolver = packageSizeResolver ?? throw new ArgumentNullException(nameof(packageSizeResolver));
-        _shellService = shellService ?? throw new ArgumentNullException(nameof(shellService));
+        _stringLocalizer = stringLocalizer;
+        _catalog = catalog;
+        _packageSizeResolver = packageSizeResolver;
+        _shellService = shellService;
         _logger = logger ?? NullLogger<AvaloniaLauncherDialogService>.Instance;
         _addModificationLogger = addModificationLogger ?? NullLogger<AddModificationViewModel>.Instance;
     }
 
     public Task ShowInfoAsync(LauncherInfoDialogRequest request, Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         _logger.LogDebug("Showing launcher info dialog {DialogTitle}.", request.MainMessage);
         return ShowInfoDialogAsync(request, InfoDialogKind.Info, owner);
     }
@@ -59,7 +57,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         string actionText,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrWhiteSpace(actionText);
 
         _logger.LogDebug("Showing launcher info action dialog {DialogTitle}.", request.MainMessage);
@@ -76,7 +73,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         string secondaryActionText,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrWhiteSpace(primaryActionText);
         ArgumentException.ThrowIfNullOrWhiteSpace(secondaryActionText);
 
@@ -96,8 +92,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
 
     public Task ShowErrorAsync(LauncherInfoDialogRequest request, Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         _logger.LogDebug("Showing launcher error dialog {DialogTitle}.", request.MainMessage);
         return ShowInfoDialogAsync(request, InfoDialogKind.Error, owner);
     }
@@ -107,8 +101,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         string? continueText = null,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         bool confirmed = await ShowInfoDialogAsync(
             request,
             InfoDialogKind.WarningConfirmation,
@@ -125,8 +117,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         IReadOnlyList<string> modificationNames,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(modificationNames);
-
         using AddModificationViewModel viewModel = new(
             modificationNames,
             _catalog,
@@ -170,8 +160,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
         Func<string, string, bool> isVersionInstalled,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(files);
-
         ManualAddModificationWindow dialog = new(
             new ManualAddModificationViewModel(
                 new List<string>(files),

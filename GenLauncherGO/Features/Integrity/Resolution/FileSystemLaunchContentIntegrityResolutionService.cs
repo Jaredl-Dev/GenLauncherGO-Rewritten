@@ -38,14 +38,12 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         Md5FileHashService fileHashService,
         ILogger<FileSystemLaunchContentIntegrityResolutionService> logger)
     {
-        _integrityService = integrityService ?? throw new ArgumentNullException(nameof(integrityService));
-        _packageSourceResolver = packageSourceResolver ??
-                                 throw new ArgumentNullException(nameof(packageSourceResolver));
-        _s3PackageUpdater = s3PackageUpdater ?? throw new ArgumentNullException(nameof(s3PackageUpdater));
-        _singleFilePackageUpdater = singleFilePackageUpdater ??
-                                    throw new ArgumentNullException(nameof(singleFilePackageUpdater));
-        _fileHashService = fileHashService ?? throw new ArgumentNullException(nameof(fileHashService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _integrityService = integrityService;
+        _packageSourceResolver = packageSourceResolver;
+        _s3PackageUpdater = s3PackageUpdater;
+        _singleFilePackageUpdater = singleFilePackageUpdater;
+        _fileHashService = fileHashService;
+        _logger = logger;
     }
 
     public async Task<LaunchContentIntegrityVerificationResult> VerifyAsync(
@@ -53,9 +51,6 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         IReadOnlyList<LauncherContentVersion> activeVersions,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(activeVersions);
-
         var contexts = activeVersions
             .Select(version => new LaunchContentIntegrityTargetContext(CreatePackageTarget(paths, version), version))
             .ToList();
@@ -70,8 +65,6 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         LaunchContentIntegrityVerificationResult verification,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(verification);
-
         IReadOnlySet<string> untrackedManagedTargetIds = GetUntrackedManagedTargetIds(verification.Report);
         var untrackedContexts = verification.TargetContexts
             .Where(context => untrackedManagedTargetIds.Contains(context.Target.Id))
@@ -100,8 +93,6 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         IProgress<LaunchContentIntegrityResolutionProgress>? progress,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(verification);
-
         var contextIndex =
             verification.TargetContexts.ToDictionary(context => context.Target.Id, StringComparer.Ordinal);
         (IReadOnlySet<string> RepairTargetIds, IReadOnlyList<string> ManagedTargetIdsInReportOrder) issueIndex =
@@ -138,9 +129,6 @@ internal sealed class FileSystemLaunchContentIntegrityResolutionService : ILaunc
         LauncherContentVersion version,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(version);
-
         if (!version.EffectiveContentSourceKind.IsManagedRemote())
         {
             return;

@@ -20,7 +20,7 @@ internal partial class IntegrityReviewDialog : Window
     internal IntegrityReviewDialog(IntegrityReviewViewModel viewModel)
         : this()
     {
-        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+        ViewModel = viewModel;
         DataContext = ViewModel;
         ViewModel.CloseRequested += ViewModel_CloseRequested;
     }

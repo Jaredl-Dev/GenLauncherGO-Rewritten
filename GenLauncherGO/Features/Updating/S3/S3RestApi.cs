@@ -36,8 +36,6 @@ internal static class S3RestApi
         string? continuationToken,
         DateTimeOffset signingTime)
     {
-        ArgumentNullException.ThrowIfNull(source);
-
         List<KeyValuePair<string, string>> query =
         [
             new("encoding-type", "url"),
@@ -67,7 +65,6 @@ internal static class S3RestApi
         DateTimeOffset signingTime,
         TimeSpan lifetime)
     {
-        ArgumentNullException.ThrowIfNull(source);
         ArgumentException.ThrowIfNullOrWhiteSpace(objectKey);
 
         Uri objectUri = new(
@@ -86,7 +83,6 @@ internal static class S3RestApi
         DateTimeOffset signingTime,
         TimeSpan lifetime)
     {
-        ArgumentNullException.ThrowIfNull(objectUri);
         ArgumentException.ThrowIfNullOrWhiteSpace(accessKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
 
@@ -126,8 +122,6 @@ internal static class S3RestApi
         string secretKey,
         DateTimeOffset signingTime)
     {
-        ArgumentNullException.ThrowIfNull(resourceUri);
-        ArgumentNullException.ThrowIfNull(query);
         ArgumentException.ThrowIfNullOrWhiteSpace(accessKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(secretKey);
 

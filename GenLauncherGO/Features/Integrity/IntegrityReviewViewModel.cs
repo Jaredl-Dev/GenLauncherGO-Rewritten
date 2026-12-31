@@ -15,9 +15,6 @@ internal sealed class IntegrityReviewViewModel
         ContentIntegrityReport report,
         ILauncherStringLocalizer stringLocalizer)
     {
-        ArgumentNullException.ThrowIfNull(report);
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-
         Title = stringLocalizer["IntegrityDialogTitle"];
         CancelActionText = stringLocalizer["CancelLaunch"];
 

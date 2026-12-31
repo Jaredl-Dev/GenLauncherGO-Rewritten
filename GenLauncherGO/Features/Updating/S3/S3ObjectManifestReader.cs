@@ -35,8 +35,8 @@ internal sealed class S3ObjectManifestReader : IS3ObjectManifestReader
 
     internal S3ObjectManifestReader(HttpClient httpClient, ILogger<S3ObjectManifestReader> logger)
     {
-        _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _httpClient = httpClient;
+        _logger = logger;
     }
 
     /// <summary>
@@ -50,7 +50,6 @@ internal sealed class S3ObjectManifestReader : IS3ObjectManifestReader
         S3ObjectManifestRequest request,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
         // S3RestApi validates the endpoint, bucket and keys before the first request. It accepts any prefix, and an
         // empty one would list the whole bucket as this package.
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Prefix);

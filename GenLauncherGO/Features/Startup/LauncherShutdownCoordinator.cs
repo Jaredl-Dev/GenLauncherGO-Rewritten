@@ -32,14 +32,11 @@ internal sealed class LauncherShutdownCoordinator
         ILauncherApplicationUpdateService applicationUpdateService,
         ILogger<LauncherShutdownCoordinator> logger)
     {
-        _launchPreparationService = launchPreparationService ??
-                                    throw new ArgumentNullException(nameof(launchPreparationService));
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _hostEnvironmentService = hostEnvironmentService ??
-                                  throw new ArgumentNullException(nameof(hostEnvironmentService));
-        _applicationUpdateService = applicationUpdateService ??
-                                    throw new ArgumentNullException(nameof(applicationUpdateService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _launchPreparationService = launchPreparationService;
+        _runtimeContext = runtimeContext;
+        _hostEnvironmentService = hostEnvironmentService;
+        _applicationUpdateService = applicationUpdateService;
+        _logger = logger;
     }
 
     /// <summary>
@@ -53,8 +50,6 @@ internal sealed class LauncherShutdownCoordinator
         {
             return;
         }
-
-        ArgumentNullException.ThrowIfNull(releaseSingleInstance);
 
         _shutdownCompleted = true;
         if (_runtimeContext.GameFolderRecovered)

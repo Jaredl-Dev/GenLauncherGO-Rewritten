@@ -18,11 +18,6 @@ internal static class HttpHeadFallbackRequest
         Func<TResult, bool> shouldFallback,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        ArgumentNullException.ThrowIfNull(endpointUri);
-        ArgumentNullException.ThrowIfNull(readResponse);
-        ArgumentNullException.ThrowIfNull(shouldFallback);
-
         (TResult HeadResult, bool HeadUnsupported) head = await SendAsync(
             httpClient,
             endpointUri,

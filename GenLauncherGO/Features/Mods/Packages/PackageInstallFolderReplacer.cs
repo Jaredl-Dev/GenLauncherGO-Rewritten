@@ -37,12 +37,6 @@ internal static class PackageInstallFolderReplacer
         ILogger logger,
         Action<OwnedContentPath> deleteBackup)
     {
-        ArgumentNullException.ThrowIfNull(temporaryPath);
-        ArgumentNullException.ThrowIfNull(installedPath);
-        ArgumentNullException.ThrowIfNull(backupPath);
-        ArgumentNullException.ThrowIfNull(logger);
-        ArgumentNullException.ThrowIfNull(deleteBackup);
-
         EnsureRecoveryPathDoesNotOverlapContent(temporaryPath, installedPath, backupPath);
 
         string temporaryFolderPath = temporaryPath.FullPath;

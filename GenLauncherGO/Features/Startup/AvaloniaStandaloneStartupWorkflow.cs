@@ -28,17 +28,15 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
         ILauncherStringLocalizer stringLocalizer,
         IStartupDialogService startupDialogService)
     {
-        _installationService = installationService ?? throw new ArgumentNullException(nameof(installationService));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _startupDialogService = startupDialogService ?? throw new ArgumentNullException(nameof(startupDialogService));
+        _installationService = installationService;
+        _filePicker = filePicker;
+        _stringLocalizer = stringLocalizer;
+        _startupDialogService = startupDialogService;
     }
 
     /// <inheritdoc />
     public async Task<bool> ShowBlockingLauncherLocationAsync(LauncherStoragePaths storagePaths)
     {
-        ArgumentNullException.ThrowIfNull(storagePaths);
-
         if (_installationService.FindContainingGame(storagePaths.ExecutableDirectory) is not { } containingGame)
         {
             return false;
@@ -58,9 +56,6 @@ internal sealed class AvaloniaStandaloneStartupWorkflow : IStandaloneStartupWork
         LauncherStoragePaths storagePaths,
         ILauncherPreferencesService preferencesService)
     {
-        ArgumentNullException.ThrowIfNull(storagePaths);
-        ArgumentNullException.ThrowIfNull(preferencesService);
-
         while (true)
         {
             if (!TryValidateCompleteConfiguration(

@@ -20,9 +20,6 @@ internal static class PackageStagingFolderCleaner
     /// </summary>
     public static void ClearDirectory(OwnedContentPath stagingPath, ILogger logger)
     {
-        ArgumentNullException.ThrowIfNull(stagingPath);
-        ArgumentNullException.ThrowIfNull(logger);
-
         string stagingRoot = OwnedDirectoryTree.PrepareEmpty(stagingPath.OwnerRoot, stagingPath.FullPath);
 
         logger.LogDebug(
@@ -35,9 +32,6 @@ internal static class PackageStagingFolderCleaner
     /// </summary>
     public static void DeleteEmptyPackageParents(OwnedContentPath stagingPath, ILogger logger)
     {
-        ArgumentNullException.ThrowIfNull(stagingPath);
-        ArgumentNullException.ThrowIfNull(logger);
-
         var packagesDirectory = new DirectoryInfo(stagingPath.OwnerRoot);
         if (!string.Equals(
                 packagesDirectory.Name,
@@ -76,9 +70,6 @@ internal static class PackageStagingFolderCleaner
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(stagingPath);
-        ArgumentNullException.ThrowIfNull(logger);
-
         bool replacedRootLink = Directory.Exists(stagingPath.FullPath) &&
                                 FileSystemPathSafety.IsReparsePoint(stagingPath.FullPath);
         string stagingRoot = OwnedDirectoryTree.EnsureRealDirectory(
@@ -110,10 +101,6 @@ internal static class PackageStagingFolderCleaner
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(stagingPath);
-        ArgumentNullException.ThrowIfNull(files);
-        ArgumentNullException.ThrowIfNull(logger);
-
         string stagingRoot = OwnedDirectoryTree.EnsureRealDirectory(
             stagingPath.OwnerRoot,
             stagingPath.FullPath);

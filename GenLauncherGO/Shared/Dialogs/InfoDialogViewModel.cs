@@ -14,8 +14,6 @@ internal sealed class InfoDialogViewModel
         string? secondaryActionText = null,
         Action<string>? openLink = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         MainMessage = request.MainMessage;
         DetailMessage = request.DetailMessage;
         DetailFontSize = request.DetailFontSize ?? 15D;

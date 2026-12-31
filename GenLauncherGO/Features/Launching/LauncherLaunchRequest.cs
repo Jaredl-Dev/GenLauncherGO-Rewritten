@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings.Executables;
@@ -13,8 +12,7 @@ internal sealed class LauncherLaunchRequest(
     bool useGeneralsOnline,
     IReadOnlyList<LauncherContentVersion> activeVersions)
 {
-    public IReadOnlyList<LauncherContentVersion> ActiveVersions { get; } =
-        activeVersions ?? throw new ArgumentNullException(nameof(activeVersions));
+    public IReadOnlyList<LauncherContentVersion> ActiveVersions { get; } = activeVersions;
 
     public string ExecutablePath { get; } = executablePath ?? string.Empty;
 

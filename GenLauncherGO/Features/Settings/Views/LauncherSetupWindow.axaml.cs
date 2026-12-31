@@ -37,10 +37,10 @@ internal partial class LauncherSetupWindow : Window
         bool useSettingsActions = false)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+        _viewModel = viewModel;
         _installations = _viewModel.Installations;
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _startupDialogService = startupDialogService ?? throw new ArgumentNullException(nameof(startupDialogService));
+        _stringLocalizer = stringLocalizer;
+        _startupDialogService = startupDialogService;
         CanMoveWindow = !useSettingsActions;
 
         DataContext = _viewModel;

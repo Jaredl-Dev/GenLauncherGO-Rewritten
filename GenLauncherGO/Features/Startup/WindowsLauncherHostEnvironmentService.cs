@@ -36,9 +36,8 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
         Func<string?>? processPathResolver = null,
         Func<string?>? packagedRootDirectoryResolver = null)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _waitBeforeSingleInstanceRetry = waitBeforeSingleInstanceRetry ??
-                                         throw new ArgumentNullException(nameof(waitBeforeSingleInstanceRetry));
+        _logger = logger;
+        _waitBeforeSingleInstanceRetry = waitBeforeSingleInstanceRetry;
         _processPathResolver = processPathResolver ?? ResolveProcessPath;
         _packagedRootDirectoryResolver = packagedRootDirectoryResolver ?? ResolvePackagedRootDirectory;
     }

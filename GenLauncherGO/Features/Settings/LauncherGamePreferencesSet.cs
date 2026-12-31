@@ -1,4 +1,3 @@
-using System;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Settings;
@@ -16,8 +15,6 @@ internal sealed record LauncherGamePreferencesSet
 
     public LauncherGamePreferencesSet With(SupportedGame game, LauncherGamePreferences preferences)
     {
-        ArgumentNullException.ThrowIfNull(preferences);
-
         return game switch
         {
             SupportedGame.Generals => this with { Generals = preferences },

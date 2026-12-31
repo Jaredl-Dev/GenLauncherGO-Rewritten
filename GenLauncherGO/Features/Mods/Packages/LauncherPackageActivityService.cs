@@ -170,13 +170,6 @@ internal sealed class LauncherPackageActivityService
         Action<PackageDownloadResult> terminalStateChanged,
         out Task<PackageDownloadResult>? operationTask)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-        ArgumentNullException.ThrowIfNull(operation);
-        ArgumentNullException.ThrowIfNull(started);
-        ArgumentNullException.ThrowIfNull(progressChanged);
-        ArgumentNullException.ThrowIfNull(canceledCleanup);
-        ArgumentNullException.ThrowIfNull(terminalStateChanged);
-
         long activityId;
         CancellationTokenSource cancellation;
         PackageDownloadPauseController pauseController;
@@ -220,8 +213,6 @@ internal sealed class LauncherPackageActivityService
     /// </summary>
     public Task<PackageDownloadResult>? GetActiveDownloadTask(object owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         lock (_syncRoot)
         {
             return ReferenceEquals(_activeDownloadOwner, owner)
@@ -236,8 +227,6 @@ internal sealed class LauncherPackageActivityService
     /// </summary>
     public bool RequestDownloadCancellation(object owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         CancellationTokenSource? cancellation;
         lock (_syncRoot)
         {
@@ -261,8 +250,6 @@ internal sealed class LauncherPackageActivityService
     /// </summary>
     public bool TryToggleDownloadPause(object owner, out bool isPaused)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         bool changed;
         lock (_syncRoot)
         {
@@ -560,7 +547,7 @@ internal sealed class LauncherPackageActivityService
             long activityId,
             bool holdsPausedDownload = false)
         {
-            _owner = owner ?? throw new ArgumentNullException(nameof(owner));
+            _owner = owner;
             _activityId = activityId;
             _holdsPausedDownload = holdsPausedDownload;
         }

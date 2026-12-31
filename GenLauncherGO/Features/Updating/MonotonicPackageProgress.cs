@@ -18,13 +18,11 @@ internal sealed class MonotonicPackageProgress : IProgress<PackageUpdateProgress
 
     public MonotonicPackageProgress(IProgress<PackageUpdateProgress> inner)
     {
-        _inner = inner ?? throw new ArgumentNullException(nameof(inner));
+        _inner = inner;
     }
 
     public void Report(PackageUpdateProgress value)
     {
-        ArgumentNullException.ThrowIfNull(value);
-
         lock (_syncRoot)
         {
             _bytesRead = Math.Max(_bytesRead, Math.Max(0, value.BytesRead));

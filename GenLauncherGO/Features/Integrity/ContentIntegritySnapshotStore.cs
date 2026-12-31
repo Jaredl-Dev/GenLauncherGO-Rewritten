@@ -35,8 +35,8 @@ internal sealed class ContentIntegritySnapshotStore
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(snapshotDirectory);
         _snapshotDirectory = LexicalPath.NormalizeFullPath(snapshotDirectory);
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _atomicFileWriter = atomicFileWriter;
+        _logger = logger;
     }
 
     /// <summary>
@@ -133,8 +133,6 @@ internal sealed class ContentIntegritySnapshotStore
     /// </remarks>
     public int DeleteSnapshotsExcept(IReadOnlySet<string> retainedTargetIds)
     {
-        ArgumentNullException.ThrowIfNull(retainedTargetIds);
-
         if (!Directory.Exists(_snapshotDirectory))
         {
             return 0;

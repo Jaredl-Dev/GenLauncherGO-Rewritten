@@ -25,8 +25,6 @@ internal sealed class HttpDownloadFileMetadataReader : IDownloadFileMetadataRead
         Uri downloadUri,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(downloadUri);
-
         DownloadFileMetadata? metadata = await HttpHeadFallbackRequest.SendAsync(
             _httpClient,
             downloadUri,

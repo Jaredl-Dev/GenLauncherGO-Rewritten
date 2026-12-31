@@ -27,8 +27,8 @@ internal sealed class RemoteLauncherCatalogClient
         IRemoteYamlDocumentReader yamlDocumentReader,
         ILogger<RemoteLauncherCatalogClient> logger)
     {
-        _yamlDocumentReader = yamlDocumentReader ?? throw new ArgumentNullException(nameof(yamlDocumentReader));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _yamlDocumentReader = yamlDocumentReader;
+        _logger = logger;
     }
 
     /// <summary>
@@ -37,8 +37,6 @@ internal sealed class RemoteLauncherCatalogClient
     /// <returns>The catalog, or <see langword="null" /> when it timed out or could not be read.</returns>
     public async Task<RemoteLauncherCatalog?> ReadCatalogAsync(Uri manifestUri, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(manifestUri);
-
         return await ReadIfAvailableAsync(
             async token => RemoteLauncherCatalogMapper.ToRemoteCatalog(
                 await _yamlDocumentReader.ReadYamlAsync<LegacyLauncherCatalogDocument>(manifestUri, token)
@@ -55,9 +53,6 @@ internal sealed class RemoteLauncherCatalogClient
         IReadOnlyCollection<string> installedModNames,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(catalog);
-        ArgumentNullException.ThrowIfNull(installedModNames);
-
         var downloadedModNames = installedModNames
             .Select(LauncherContentKey.ForModificationName)
             .ToHashSet();
@@ -94,7 +89,6 @@ internal sealed class RemoteLauncherCatalogClient
         string name,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(catalog);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
         RemoteCatalogModificationReference reference = catalog.Modifications
@@ -132,8 +126,6 @@ internal sealed class RemoteLauncherCatalogClient
         SemaphoreSlim semaphore,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(reference);
-
         return await ReadWithConcurrencyLimitIfAvailableAsync(
             semaphore,
             token => DownloadModDataAsync(reference, token),
@@ -220,8 +212,6 @@ internal sealed class RemoteLauncherCatalogClient
         RemoteCatalogModificationReference reference,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(reference);
-
         LauncherContentVersion modification = await ReadModificationYamlAsync(
             reference.ManifestUrl,
             null,

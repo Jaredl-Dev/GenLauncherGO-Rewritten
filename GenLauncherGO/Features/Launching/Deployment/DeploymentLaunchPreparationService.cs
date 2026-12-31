@@ -26,15 +26,13 @@ internal sealed class DeploymentLaunchPreparationService : ILaunchPreparationSer
 
     public DeploymentLaunchPreparationService(FileSystemDeploymentService deploymentEngine)
     {
-        _deploymentEngine = deploymentEngine ?? throw new ArgumentNullException(nameof(deploymentEngine));
+        _deploymentEngine = deploymentEngine;
     }
 
     public bool Prepare(
         LaunchPreparationRequest request,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         IReadOnlyList<DeploymentPackage> packages = CreateDeploymentPackages(request);
         IReadOnlyList<string> disabledTargetRelativePaths = request.DisableBaseGameScriptFiles
             ? _baseGameScriptRelativePaths
@@ -51,8 +49,6 @@ internal sealed class DeploymentLaunchPreparationService : ILaunchPreparationSer
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         DeploymentResult result = _deploymentEngine.Cleanup(paths, cancellationToken);
         return result.Succeeded;
     }
@@ -61,8 +57,6 @@ internal sealed class DeploymentLaunchPreparationService : ILaunchPreparationSer
         LauncherPaths paths,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         DeploymentResult result = _deploymentEngine.Recover(paths, cancellationToken);
         return result.Succeeded;
     }
@@ -79,8 +73,6 @@ internal sealed class DeploymentLaunchPreparationService : ILaunchPreparationSer
         LauncherContentVersion version,
         int index)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         string packageRoot = LauncherContentPathResolver.ResolveVersionPath(
                                  request.Paths,
                                  version.ContentKey)?.FullPath

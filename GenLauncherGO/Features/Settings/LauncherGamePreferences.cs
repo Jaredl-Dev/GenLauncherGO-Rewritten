@@ -61,8 +61,6 @@ internal sealed record LauncherGamePreferences
         GameLaunchTargetKind targetKind,
         IReadOnlyList<LauncherCustomExecutable> executables)
     {
-        ArgumentNullException.ThrowIfNull(executables);
-
         return targetKind switch
         {
             GameLaunchTargetKind.GameClient => this with { CustomGameClients = executables },
@@ -78,8 +76,6 @@ internal sealed record LauncherGamePreferences
         GameLaunchTargetKind targetKind,
         string executablePath)
     {
-        ArgumentNullException.ThrowIfNull(executablePath);
-
         return targetKind switch
         {
             GameLaunchTargetKind.GameClient => this with { SelectedGameClient = executablePath },

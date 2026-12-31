@@ -31,9 +31,9 @@ internal partial class InitWindow : Window
         IUiExceptionBoundary exceptionBoundary)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _mainWindowFactory = mainWindowFactory ?? throw new ArgumentNullException(nameof(mainWindowFactory));
-        _exceptionBoundary = exceptionBoundary ?? throw new ArgumentNullException(nameof(exceptionBoundary));
+        _viewModel = viewModel;
+        _mainWindowFactory = mainWindowFactory;
+        _exceptionBoundary = exceptionBoundary;
 
         DataContext = _viewModel;
         Loaded += Window_LoadedAsync;

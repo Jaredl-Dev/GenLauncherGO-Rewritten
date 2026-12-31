@@ -25,9 +25,6 @@ internal static class LauncherThemeResourceApplier
         ColorsInfo colors,
         bool includeBackgroundImage = true)
     {
-        ArgumentNullException.ThrowIfNull(resources);
-        ArgumentNullException.ThrowIfNull(colors);
-
         resources["GenLauncherBorderColor"] = colors.GenLauncherBorderColor;
         resources["GenLauncherBorderHighlightColor"] = CreateHighlight(colors.GenLauncherBorderColor.Color);
         resources["GenLauncherActionTextColor"] = colors.GenLauncherActionTextColor;

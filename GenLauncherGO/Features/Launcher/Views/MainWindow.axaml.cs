@@ -55,17 +55,13 @@ internal partial class MainWindow : Window
         IUiExceptionBoundary exceptionBoundary)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        ArgumentNullException.ThrowIfNull(runtimeContext);
-        _workflowCoordinator = workflowCoordinator ?? throw new ArgumentNullException(nameof(workflowCoordinator));
-        _contentActionCoordinator = contentActionCoordinator ??
-                                    throw new ArgumentNullException(nameof(contentActionCoordinator));
-        _applicationUpdateCoordinator = applicationUpdateCoordinator ??
-                                        throw new ArgumentNullException(nameof(applicationUpdateCoordinator));
-        _modsFolderChangeCoordinator = modsFolderChangeCoordinator ??
-                                       throw new ArgumentNullException(nameof(modsFolderChangeCoordinator));
-        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
-        _exceptionBoundary = exceptionBoundary ?? throw new ArgumentNullException(nameof(exceptionBoundary));
+        _viewModel = viewModel;
+        _workflowCoordinator = workflowCoordinator;
+        _contentActionCoordinator = contentActionCoordinator;
+        _applicationUpdateCoordinator = applicationUpdateCoordinator;
+        _modsFolderChangeCoordinator = modsFolderChangeCoordinator;
+        _closeCoordinator = closeCoordinator;
+        _exceptionBoundary = exceptionBoundary;
 
         DataContext = _viewModel;
         _contentController = new LauncherWindowListController(

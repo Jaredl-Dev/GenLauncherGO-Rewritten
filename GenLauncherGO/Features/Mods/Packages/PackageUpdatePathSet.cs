@@ -1,4 +1,3 @@
-using System;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 
@@ -15,9 +14,9 @@ internal sealed record PackageUpdatePathSet
         OwnedContentPath backupPath,
         OwnedContentPath? latestInstalledPath = null)
     {
-        TemporaryPath = temporaryPath ?? throw new ArgumentNullException(nameof(temporaryPath));
-        InstalledPath = installedPath ?? throw new ArgumentNullException(nameof(installedPath));
-        BackupPath = backupPath ?? throw new ArgumentNullException(nameof(backupPath));
+        TemporaryPath = temporaryPath;
+        InstalledPath = installedPath;
+        BackupPath = backupPath;
         LatestInstalledPath = latestInstalledPath;
     }
 
@@ -37,9 +36,6 @@ internal sealed record PackageUpdatePathSet
         OwnedContentPath installedPath,
         OwnedContentPath? latestInstalledPath = null)
     {
-        ArgumentNullException.ThrowIfNull(launcherPaths);
-        ArgumentNullException.ThrowIfNull(installedPath);
-
         return new PackageUpdatePathSet(
             launcherPaths.GetPackageTemporaryPath(installedPath),
             installedPath,
@@ -54,9 +50,6 @@ internal sealed record PackageUpdatePathSet
         LauncherPaths launcherPaths,
         OwnedContentPath installedPath)
     {
-        ArgumentNullException.ThrowIfNull(launcherPaths);
-        ArgumentNullException.ThrowIfNull(installedPath);
-
         return new PackageUpdatePathSet(
             new OwnedContentPath(launcherPaths.TempDirectory, launcherPaths.ManualImportStagingDirectory),
             installedPath,

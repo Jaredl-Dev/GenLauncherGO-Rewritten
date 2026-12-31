@@ -50,8 +50,6 @@ internal static class LauncherWindowScaling
     /// </summary>
     public static void Attach(Window window)
     {
-        ArgumentNullException.ThrowIfNull(window);
-
         InstallTransformHost(window);
 
         // Captured before anything is scaled so re-applying a new factor never compounds the previous one.

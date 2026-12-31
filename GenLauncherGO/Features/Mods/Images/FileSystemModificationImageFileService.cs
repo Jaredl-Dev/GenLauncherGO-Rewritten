@@ -27,8 +27,8 @@ internal sealed class FileSystemModificationImageFileService
         LauncherRuntimePathContext runtimePathContext,
         ILogger<FileSystemModificationImageFileService> logger)
     {
-        _runtimePathContext = runtimePathContext ?? throw new ArgumentNullException(nameof(runtimePathContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _runtimePathContext = runtimePathContext;
+        _logger = logger;
     }
 
     /// <summary>

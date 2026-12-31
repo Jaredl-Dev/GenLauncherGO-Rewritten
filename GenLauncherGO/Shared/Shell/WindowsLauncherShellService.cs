@@ -30,7 +30,7 @@ internal sealed class WindowsLauncherShellService : ILauncherShellService
         Action<string> openShellTarget)
     {
         _logger = logger ?? NullLogger<WindowsLauncherShellService>.Instance;
-        _openShellTarget = openShellTarget ?? throw new ArgumentNullException(nameof(openShellTarget));
+        _openShellTarget = openShellTarget;
     }
 
     public void OpenUri(string uri)

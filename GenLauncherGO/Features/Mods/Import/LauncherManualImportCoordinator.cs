@@ -44,14 +44,13 @@ internal sealed class LauncherManualImportCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherManualImportCoordinator> logger)
     {
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
-        _manualModificationImporter = manualModificationImporter ??
-                                      throw new ArgumentNullException(nameof(manualModificationImporter));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _filePicker = filePicker;
+        _dialogService = dialogService;
+        _catalog = catalog;
+        _runtimePaths = runtimePaths;
+        _manualModificationImporter = manualModificationImporter;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     /// <summary>
@@ -68,7 +67,6 @@ internal sealed class LauncherManualImportCoordinator
         string? parentContentName,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         LauncherPaths launcherPaths = _runtimePaths.ActivePaths;
 
         IReadOnlyList<string> selectedFiles = await PickImportSourcesAsync(launcherPaths, owner);

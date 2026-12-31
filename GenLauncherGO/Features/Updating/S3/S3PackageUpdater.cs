@@ -27,9 +27,9 @@ internal sealed class S3PackageUpdater
         Md5FileHashService fileHashService,
         ILogger<S3PackageUpdater> logger)
     {
-        _fileDownloader = fileDownloader ?? throw new ArgumentNullException(nameof(fileDownloader));
-        _fileHashService = fileHashService ?? throw new ArgumentNullException(nameof(fileHashService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _fileDownloader = fileDownloader;
+        _fileHashService = fileHashService;
+        _logger = logger;
         _reusableFileCopier = new S3ReusablePackageFileCopier(_fileHashService, _logger);
     }
 
@@ -44,11 +44,8 @@ internal sealed class S3PackageUpdater
         CancellationToken cancellationToken,
         PackageDownloadPauseController? pauseController = null)
     {
-        ArgumentNullException.ThrowIfNull(request);
-        ArgumentNullException.ThrowIfNull(request.Source);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Source.AccessKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Source.SecretKey);
-        ArgumentNullException.ThrowIfNull(request.PathSet);
 
         await PackageDownloadPauseController.WaitWhilePausedAsync(pauseController, cancellationToken)
             .ConfigureAwait(false);
@@ -119,9 +116,6 @@ internal sealed class S3PackageUpdater
         IProgress<PackageUpdateProgress>? progress,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
-        ArgumentNullException.ThrowIfNull(request.Source);
-        ArgumentNullException.ThrowIfNull(request.InstalledPath);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Source.AccessKey);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Source.SecretKey);
         string installedFolderPath = request.InstalledPath.FullPath;

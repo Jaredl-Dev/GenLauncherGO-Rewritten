@@ -10,7 +10,7 @@ internal sealed class LauncherRuntimeContext
 {
     public LauncherRuntimeContext(LauncherRuntimePathContext runtimePaths, string currentLauncherVersion)
     {
-        RuntimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
+        RuntimePaths = runtimePaths;
         CurrentLauncherVersion = string.IsNullOrWhiteSpace(currentLauncherVersion)
             ? LauncherApplicationDefaults.UnavailableLauncherVersion
             : currentLauncherVersion;
@@ -40,7 +40,7 @@ internal sealed class LauncherRuntimeContext
                throw new InvalidOperationException("Launcher theme has not been initialized.");
         set
         {
-            field = value ?? throw new ArgumentNullException(nameof(value));
+            field = value;
             LauncherThemeResourceApplier.ApplyToApplication(value);
         }
     }

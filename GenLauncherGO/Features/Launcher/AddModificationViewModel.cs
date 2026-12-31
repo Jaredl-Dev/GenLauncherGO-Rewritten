@@ -47,10 +47,8 @@ internal sealed class AddModificationViewModel : ObservableObject, IDisposable
         ILauncherStringLocalizer stringLocalizer,
         ILogger<AddModificationViewModel>? logger = null)
     {
-        ArgumentNullException.ThrowIfNull(modificationNames);
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _packageSizeResolver = packageSizeResolver ?? throw new ArgumentNullException(nameof(packageSizeResolver));
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
+        _catalog = catalog;
+        _packageSizeResolver = packageSizeResolver;
         _logger = logger ?? NullLogger<AddModificationViewModel>.Instance;
         _packageSizeUnavailableText = stringLocalizer["PackageSizeUnavailable"];
 

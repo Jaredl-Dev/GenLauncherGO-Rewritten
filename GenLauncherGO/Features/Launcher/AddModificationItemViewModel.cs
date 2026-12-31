@@ -1,4 +1,3 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace GenLauncherGO.Features.Launcher;
@@ -12,9 +11,8 @@ internal sealed class AddModificationItemViewModel : ObservableObject
 
     public AddModificationItemViewModel(string name, string calculatingPackageSizeText)
     {
-        Name = name ?? throw new ArgumentNullException(nameof(name));
-        _packageSizeText = calculatingPackageSizeText ??
-                           throw new ArgumentNullException(nameof(calculatingPackageSizeText));
+        Name = name;
+        _packageSizeText = calculatingPackageSizeText;
     }
 
     public string Name { get; }

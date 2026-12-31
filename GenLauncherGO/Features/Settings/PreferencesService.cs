@@ -20,9 +20,9 @@ internal sealed class PreferencesService : ILauncherPreferencesService
         YamlDocumentStore<LauncherPreferencesDocument> documentStore,
         YamlDocumentStore<LegacyLauncherPreferencesDocument> legacyDocumentStore)
     {
-        _schemaDocumentStore = schemaDocumentStore ?? throw new ArgumentNullException(nameof(schemaDocumentStore));
-        _documentStore = documentStore ?? throw new ArgumentNullException(nameof(documentStore));
-        _legacyDocumentStore = legacyDocumentStore ?? throw new ArgumentNullException(nameof(legacyDocumentStore));
+        _schemaDocumentStore = schemaDocumentStore;
+        _documentStore = documentStore;
+        _legacyDocumentStore = legacyDocumentStore;
         Current = LoadPreferences();
     }
 
@@ -32,8 +32,6 @@ internal sealed class PreferencesService : ILauncherPreferencesService
 
     public void Update(LauncherPreferences preferences)
     {
-        ArgumentNullException.ThrowIfNull(preferences);
-
         LauncherPreferences normalizedPreferences = LauncherPreferencesDocumentMapper.Normalize(preferences);
         if (normalizedPreferences == Current)
         {

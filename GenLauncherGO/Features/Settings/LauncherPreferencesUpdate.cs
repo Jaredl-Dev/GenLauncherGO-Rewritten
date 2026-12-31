@@ -1,4 +1,3 @@
-using System;
 
 namespace GenLauncherGO.Features.Settings;
 
@@ -11,9 +10,6 @@ internal static class LauncherPreferencesUpdate
         ILauncherPreferencesService preferencesService,
         LauncherPreferences preferences)
     {
-        ArgumentNullException.ThrowIfNull(preferencesService);
-        ArgumentNullException.ThrowIfNull(preferences);
-
         try
         {
             preferencesService.Update(preferences);

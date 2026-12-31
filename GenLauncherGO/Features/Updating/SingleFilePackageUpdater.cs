@@ -23,9 +23,9 @@ internal sealed class SingleFilePackageUpdater
         ArchiveExtractor archiveExtractor,
         ILogger<SingleFilePackageUpdater> logger)
     {
-        _fileDownloader = fileDownloader ?? throw new ArgumentNullException(nameof(fileDownloader));
-        _archiveExtractor = archiveExtractor ?? throw new ArgumentNullException(nameof(archiveExtractor));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _fileDownloader = fileDownloader;
+        _archiveExtractor = archiveExtractor;
+        _logger = logger;
     }
 
     /// <summary>
@@ -39,9 +39,6 @@ internal sealed class SingleFilePackageUpdater
         CancellationToken cancellationToken,
         PackageDownloadPauseController? pauseController = null)
     {
-        ArgumentNullException.ThrowIfNull(metadata);
-        ArgumentNullException.ThrowIfNull(paths);
-
         await PackageDownloadPauseController.WaitWhilePausedAsync(pauseController, cancellationToken)
             .ConfigureAwait(false);
         string temporaryFolderPath = paths.TemporaryPath.FullPath;

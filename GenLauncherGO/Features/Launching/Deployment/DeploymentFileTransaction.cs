@@ -20,8 +20,8 @@ internal sealed class DeploymentFileTransaction
 
     public DeploymentFileTransaction(IHardLinkCreator hardLinkCreator, ILogger logger)
     {
-        _hardLinkCreator = hardLinkCreator ?? throw new ArgumentNullException(nameof(hardLinkCreator));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _hardLinkCreator = hardLinkCreator;
+        _logger = logger;
     }
 
     /// <summary>

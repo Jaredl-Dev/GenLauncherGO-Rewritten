@@ -25,7 +25,6 @@ internal sealed record DeploymentResult
 
     public static DeploymentResult Failure(IReadOnlyList<DeploymentFailure> failures)
     {
-        ArgumentNullException.ThrowIfNull(failures);
         if (failures.Count == 0)
         {
             throw new ArgumentException("At least one deployment failure is required.", nameof(failures));

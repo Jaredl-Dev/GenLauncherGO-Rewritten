@@ -20,7 +20,7 @@ internal partial class AddModificationWindow : Window
     internal AddModificationWindow(AddModificationViewModel viewModel)
         : this()
     {
-        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+        ViewModel = viewModel;
         DataContext = ViewModel;
         ViewModel.CloseRequested += ViewModel_CloseRequested;
     }

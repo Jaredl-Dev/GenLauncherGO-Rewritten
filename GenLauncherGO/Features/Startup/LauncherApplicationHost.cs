@@ -77,11 +77,9 @@ internal sealed class LauncherApplicationHost : IDisposable
         IStartupDialogService bootstrapStartupDialogService,
         IStandaloneStartupWorkflow? standaloneStartupWorkflow = null)
     {
-        _hostEnvironmentService = hostEnvironmentService ??
-                                  throw new ArgumentNullException(nameof(hostEnvironmentService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _bootstrapStartupDialogService = bootstrapStartupDialogService ??
-                                         throw new ArgumentNullException(nameof(bootstrapStartupDialogService));
+        _hostEnvironmentService = hostEnvironmentService;
+        _stringLocalizer = stringLocalizer;
+        _bootstrapStartupDialogService = bootstrapStartupDialogService;
         _standaloneStartupWorkflow = standaloneStartupWorkflow;
     }
 
@@ -105,7 +103,6 @@ internal sealed class LauncherApplicationHost : IDisposable
     /// </summary>
     public Task<bool> StartAsync(IClassicDesktopStyleApplicationLifetime desktop)
     {
-        ArgumentNullException.ThrowIfNull(desktop);
         AttachDispatcherExceptionBoundary(desktop);
 
         ServiceProvider? bootstrapProvider = null;
@@ -291,10 +288,6 @@ internal sealed class LauncherApplicationHost : IDisposable
         ILauncherStringLocalizer stringLocalizer,
         bool enableDiagnosticLogging = false)
     {
-        ArgumentNullException.ThrowIfNull(runtimeContext);
-        ArgumentNullException.ThrowIfNull(hostEnvironmentService);
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-
         ServiceCollection services = [];
         services.AddGenLauncherGoLogging(
             runtimeContext.StoragePaths.LogsDirectory,

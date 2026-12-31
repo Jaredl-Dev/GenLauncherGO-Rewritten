@@ -19,7 +19,7 @@ internal sealed class LauncherRuntimePathContext
         LauncherStoragePaths storagePaths,
         LauncherPaths initialPaths)
     {
-        StoragePaths = storagePaths ?? throw new ArgumentNullException(nameof(storagePaths));
+        StoragePaths = storagePaths;
         _activePaths = ValidateOwnedGamePaths(initialPaths);
     }
 
@@ -37,8 +37,6 @@ internal sealed class LauncherRuntimePathContext
 
     private LauncherPaths ValidateOwnedGamePaths(LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         string expectedDataDirectory = StoragePaths.GetGameDataDirectory(paths.Game);
         if (!LexicalPath.AreEquivalent(paths.OwnedGameDataDirectory, expectedDataDirectory))
         {

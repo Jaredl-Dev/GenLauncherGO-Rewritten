@@ -39,10 +39,9 @@ internal sealed class WindowsGameExecutableDiscoveryService
         ILogger<WindowsGameExecutableDiscoveryService> logger,
         Func<string?> readGeneralsOnlineInstallLocation)
     {
-        _runtimePathContext = runtimePathContext ?? throw new ArgumentNullException(nameof(runtimePathContext));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _readGeneralsOnlineInstallLocation = readGeneralsOnlineInstallLocation ??
-                                             throw new ArgumentNullException(nameof(readGeneralsOnlineInstallLocation));
+        _runtimePathContext = runtimePathContext;
+        _logger = logger;
+        _readGeneralsOnlineInstallLocation = readGeneralsOnlineInstallLocation;
     }
 
     /// <summary>

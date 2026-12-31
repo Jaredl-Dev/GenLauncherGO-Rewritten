@@ -14,8 +14,6 @@ internal static class LauncherPreferencesDocumentMapper
 {
     public static LauncherPreferences ToPreferences(LauncherPreferencesDocument document)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         if (document.SchemaVersion != LauncherPreferencesDocument.CurrentSchemaVersion)
         {
             throw new NotSupportedException(
@@ -47,8 +45,6 @@ internal static class LauncherPreferencesDocumentMapper
     /// </summary>
     public static LauncherPreferences MigrateLegacyPreferences(LegacyLauncherPreferencesDocument document)
     {
-        ArgumentNullException.ThrowIfNull(document);
-
         return Normalize(new LauncherPreferences
         {
             Shared = new LauncherSharedPreferences
@@ -97,8 +93,6 @@ internal static class LauncherPreferencesDocumentMapper
 
     public static LauncherPreferences Normalize(LauncherPreferences preferences)
     {
-        ArgumentNullException.ThrowIfNull(preferences);
-
         LauncherInstallations installations = preferences.Installations ?? new LauncherInstallations();
         LauncherSharedPreferences shared = preferences.Shared ?? new LauncherSharedPreferences();
         LauncherGamePreferencesSet games = preferences.Games ?? new LauncherGamePreferencesSet();

@@ -36,10 +36,6 @@ internal static class S3PackageFileMatch
         IReadOnlySet<string> hashCheckedExtensions,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(fileHashService);
-        ArgumentNullException.ThrowIfNull(file);
-        ArgumentNullException.ThrowIfNull(hashCheckedExtensions);
-
         string existingFilePath = BigFileVariantPath.GetExistingDownloadedPath(destinationFilePath);
         if (string.IsNullOrWhiteSpace(existingFilePath) ||
             new FileInfo(existingFilePath).Length != (long)file.Size)

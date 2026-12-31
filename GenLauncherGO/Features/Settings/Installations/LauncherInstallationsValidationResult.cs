@@ -1,4 +1,3 @@
-using System;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Features.Settings.Installations;
@@ -15,10 +14,9 @@ internal sealed record LauncherInstallationsValidationResult
         bool hasOverlappingPaths,
         bool isValid)
     {
-        GeneralsValidation = generalsValidation ?? throw new ArgumentNullException(nameof(generalsValidation));
-        ZeroHourValidation = zeroHourValidation ?? throw new ArgumentNullException(nameof(zeroHourValidation));
-        CanonicalInstallations = canonicalInstallations ??
-                                 throw new ArgumentNullException(nameof(canonicalInstallations));
+        GeneralsValidation = generalsValidation;
+        ZeroHourValidation = zeroHourValidation;
+        CanonicalInstallations = canonicalInstallations;
         HasOverlappingPaths = hasOverlappingPaths;
         IsValid = isValid;
     }

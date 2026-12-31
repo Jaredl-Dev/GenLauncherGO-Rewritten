@@ -62,14 +62,13 @@ internal sealed class LauncherModsFolderChangeCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherModsFolderChangeCoordinator> logger)
     {
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _localContentService = localContentService ?? throw new ArgumentNullException(nameof(localContentService));
-        _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
-        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _catalog = catalog;
+        _localContentService = localContentService;
+        _runtimePaths = runtimePaths;
+        _closeCoordinator = closeCoordinator;
+        _packageActivityService = packageActivityService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
         _closeCoordinator.ActiveOperationsChanged += CloseCoordinator_ActiveOperationsChanged;
     }
 
@@ -78,7 +77,6 @@ internal sealed class LauncherModsFolderChangeCoordinator
     /// </summary>
     public void HandleLauncherDeactivated(LauncherWindowContext context)
     {
-        ArgumentNullException.ThrowIfNull(context);
         _checkCancellation?.Cancel();
 
         // A launcher dialog joins its owner's windows before it takes focus, so focus that leaves while none is open
@@ -95,7 +93,6 @@ internal sealed class LauncherModsFolderChangeCoordinator
     /// </summary>
     public Task HandleLauncherActivatedAsync(LauncherWindowContext context, CancellationToken windowLifetime)
     {
-        ArgumentNullException.ThrowIfNull(context);
         _context = context;
         _windowLifetime = windowLifetime;
         return CheckIfPendingAsync(context);

@@ -19,8 +19,6 @@ internal static class LauncherTextBoxFeedback
 
     public static void Flash(TextBox textBox, IBrush? accentBrush)
     {
-        ArgumentNullException.ThrowIfNull(textBox);
-
         FeedbackState state = _feedbackStates.GetOrCreateValue(textBox);
         long generation = ++state.Generation;
         Color accentColor = accentBrush is ISolidColorBrush solidColorBrush

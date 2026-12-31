@@ -20,8 +20,7 @@ internal sealed class LauncherGameSelectionViewModel : ObservableObject
         ILauncherPreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
+        _preferencesService = preferencesService;
 
         Games =
         [

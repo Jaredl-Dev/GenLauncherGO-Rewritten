@@ -11,9 +11,9 @@ internal sealed class LauncherInfoDialogRequest(
     string? linkText = null,
     string? linkUri = null)
 {
-    public string MainMessage { get; } = mainMessage ?? throw new ArgumentNullException(nameof(mainMessage));
+    public string MainMessage { get; } = mainMessage;
 
-    public string DetailMessage { get; } = detailMessage ?? throw new ArgumentNullException(nameof(detailMessage));
+    public string DetailMessage { get; } = detailMessage;
 
     public double? DetailFontSize { get; } = detailFontSize;
 
@@ -34,7 +34,6 @@ internal sealed class LauncherInfoDialogRequest(
     public static LauncherInfoDialogRequest CreateSettingsSaveFailure(
         ILauncherStringLocalizer stringLocalizer)
     {
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
         return new LauncherInfoDialogRequest(
             stringLocalizer["SettingsSaveFailedTitle"],
             stringLocalizer["SettingsSaveFailedDetails"]);

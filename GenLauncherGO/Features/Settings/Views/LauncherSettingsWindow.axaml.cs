@@ -56,14 +56,13 @@ internal partial class LauncherSettingsWindow : Window
         ILauncherDialogService dialogService)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _startupDialogService = startupDialogService ?? throw new ArgumentNullException(nameof(startupDialogService));
-        _executableManagementViewModel = executableManagementViewModel ??
-                                         throw new ArgumentNullException(nameof(executableManagementViewModel));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
+        _viewModel = viewModel;
+        _stringLocalizer = stringLocalizer;
+        _preferencesService = preferencesService;
+        _startupDialogService = startupDialogService;
+        _executableManagementViewModel = executableManagementViewModel;
+        _filePicker = filePicker;
+        _dialogService = dialogService;
 
         DataContext = _viewModel;
         _viewModel.CloseRequested += ViewModel_CloseRequested;
@@ -83,8 +82,7 @@ internal partial class LauncherSettingsWindow : Window
     public void ConfigureGameManagement(
         Func<LauncherInstallations, SupportedGame?, Task<bool>> applyInstallationChangesAsync)
     {
-        _applyInstallationChangesAsync = applyInstallationChangesAsync ??
-                                         throw new ArgumentNullException(nameof(applyInstallationChangesAsync));
+        _applyInstallationChangesAsync = applyInstallationChangesAsync;
         GameManagementSection.IsEnabled = true;
     }
 

@@ -162,8 +162,6 @@ internal static class LexicalPath
     /// </summary>
     public static bool RelativePathLeavesRoot(string relativePath)
     {
-        ArgumentNullException.ThrowIfNull(relativePath);
-
         string normalizedPath = NormalizeRelativePath(relativePath);
         return string.Equals(normalizedPath, "..", StringComparison.Ordinal) ||
                normalizedPath.StartsWith("../", StringComparison.Ordinal) ||

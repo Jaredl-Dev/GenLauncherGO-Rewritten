@@ -18,8 +18,6 @@ internal static class DeploymentFilePlanner
     public static IReadOnlyList<ResolvedDeploymentFile> ResolveDeploymentFiles(
         IReadOnlyList<DeploymentPackage> packages)
     {
-        ArgumentNullException.ThrowIfNull(packages);
-
         var filesByTarget = new Dictionary<string, ResolvedDeploymentFile>(StringComparer.OrdinalIgnoreCase);
         foreach (DeploymentPackage package in packages.OrderBy(package => package.Precedence))
         {

@@ -48,8 +48,6 @@ internal static class GameInstallationServiceExtensions
         LauncherInstallations installations,
         string executableDirectory)
     {
-        ArgumentNullException.ThrowIfNull(installationService);
-        ArgumentNullException.ThrowIfNull(installations);
         ArgumentException.ThrowIfNullOrWhiteSpace(executableDirectory);
 
         GameInstallationValidationResult generals = installationService.Validate(

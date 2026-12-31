@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -25,8 +24,6 @@ internal sealed class LauncherGameChoiceViewModel : ObservableObject
         ILauncherStringLocalizer stringLocalizer,
         bool isSelected)
     {
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-
         Game = game;
         DisplayName = stringLocalizer[PerGame.FullNameKey(game)];
         ShortName = stringLocalizer[PerGame.ShortNameKey(game)];

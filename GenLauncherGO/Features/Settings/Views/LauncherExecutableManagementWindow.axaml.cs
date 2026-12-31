@@ -31,10 +31,10 @@ internal partial class LauncherExecutableManagementWindow : Window
         ILauncherStringLocalizer stringLocalizer)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _filePicker = filePicker ?? throw new ArgumentNullException(nameof(filePicker));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _viewModel = viewModel;
+        _filePicker = filePicker;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
 
         _viewModel.Initialize(kind);
         DataContext = _viewModel;

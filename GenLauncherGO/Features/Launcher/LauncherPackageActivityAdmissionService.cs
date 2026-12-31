@@ -21,10 +21,9 @@ internal sealed class LauncherPackageActivityAdmissionService
         ILauncherDialogService dialogService,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _packageActivityService =
-            packageActivityService ?? throw new ArgumentNullException(nameof(packageActivityService));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _packageActivityService = packageActivityService;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
     }
 
     /// <summary>
@@ -32,8 +31,6 @@ internal sealed class LauncherPackageActivityAdmissionService
     /// </summary>
     public async Task<bool> EnsureCanStartAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         await _packageActivityService.ReleasePausedDownloadAsync();
         if (!_packageActivityService.IsActive)
         {
@@ -51,8 +48,6 @@ internal sealed class LauncherPackageActivityAdmissionService
         string displayName,
         Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         await _packageActivityService.ReleasePausedDownloadAsync();
         if (_packageActivityService.TryBegin(
                 displayName,
@@ -71,8 +66,6 @@ internal sealed class LauncherPackageActivityAdmissionService
     /// </summary>
     public async Task ShowInProgressAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         await _dialogService.ShowInfoAsync(
             new LauncherInfoDialogRequest(
                 _stringLocalizer["PackageActivityInProgress"],

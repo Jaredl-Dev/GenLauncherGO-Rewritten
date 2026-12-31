@@ -123,8 +123,6 @@ internal sealed record LauncherPaths
     /// </summary>
     public OwnedContentPath GetPackageTemporaryPath(OwnedContentPath installedPath)
     {
-        ArgumentNullException.ThrowIfNull(installedPath);
-
         string temporaryFolderPath = GetPackageTemporaryFolderPath(installedPath.FullPath);
         return new OwnedContentPath(PackagesDirectory, temporaryFolderPath);
     }
@@ -140,8 +138,6 @@ internal sealed record LauncherPaths
     /// </exception>
     public OwnedContentPath GetPackageBackupPath(OwnedContentPath installedPath)
     {
-        ArgumentNullException.ThrowIfNull(installedPath);
-
         if (!LexicalPath.IsPathBelowDirectory(installedPath.FullPath, ModsDirectory))
         {
             throw new ArgumentException(

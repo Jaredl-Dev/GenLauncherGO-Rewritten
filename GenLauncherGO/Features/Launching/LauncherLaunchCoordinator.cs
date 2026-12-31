@@ -72,21 +72,15 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         ILauncherDialogService launcherDialogService,
         ILogger<LauncherLaunchCoordinator> logger)
     {
-        _launcherPreferencesService = launcherPreferencesService ??
-                                      throw new ArgumentNullException(nameof(launcherPreferencesService));
-        _launchPreparationService = launchPreparationService ??
-                                    throw new ArgumentNullException(nameof(launchPreparationService));
-        _gameProcessLauncher = gameProcessLauncher ?? throw new ArgumentNullException(nameof(gameProcessLauncher));
-        _launchContentIntegrityCoordinator = launchContentIntegrityCoordinator ??
-                                             throw new ArgumentNullException(
-                                                 nameof(launchContentIntegrityCoordinator));
-        _packageActivityService =
-            packageActivityService ?? throw new ArgumentNullException(nameof(packageActivityService));
-        _runtimePaths = runtimePaths ?? throw new ArgumentNullException(nameof(runtimePaths));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _launcherDialogService =
-            launcherDialogService ?? throw new ArgumentNullException(nameof(launcherDialogService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _launcherPreferencesService = launcherPreferencesService;
+        _launchPreparationService = launchPreparationService;
+        _gameProcessLauncher = gameProcessLauncher;
+        _launchContentIntegrityCoordinator = launchContentIntegrityCoordinator;
+        _packageActivityService = packageActivityService;
+        _runtimePaths = runtimePaths;
+        _stringLocalizer = stringLocalizer;
+        _launcherDialogService = launcherDialogService;
+        _logger = logger;
     }
 
     public bool HasActiveProcess => _activeProcessLaunch != null;
@@ -123,10 +117,6 @@ internal sealed class LauncherLaunchCoordinator : ObservableObject
         Window owner,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
-        ArgumentNullException.ThrowIfNull(activeProgressTargets);
-        ArgumentNullException.ThrowIfNull(owner);
-
         if (!await TryBeginLaunchAsync(request))
         {
             return false;

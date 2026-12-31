@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -39,9 +38,6 @@ internal sealed partial class SensitiveDataRedactingTextFormatter : ITextFormatt
 
     public void Format(LogEvent logEvent, TextWriter output)
     {
-        ArgumentNullException.ThrowIfNull(logEvent);
-        ArgumentNullException.ThrowIfNull(output);
-
         output.Write(logEvent.Timestamp.ToString("yyyy-MM-dd HH:mm:ss.fff zzz", CultureInfo.InvariantCulture));
         output.Write(" [");
         output.Write(GetLevelAbbreviation(logEvent.Level));

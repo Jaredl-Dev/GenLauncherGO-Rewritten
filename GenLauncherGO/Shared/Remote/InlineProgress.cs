@@ -11,7 +11,7 @@ internal sealed class InlineProgress<T> : IProgress<T>
 
     public InlineProgress(Action<T> report)
     {
-        _report = report ?? throw new ArgumentNullException(nameof(report));
+        _report = report;
     }
 
     public void Report(T value)

@@ -46,8 +46,8 @@ internal sealed class GameFolderWriteAccess
         ILogger<GameFolderWriteAccess> logger,
         Func<ProcessStartInfo, CancellationToken, Task<int>> runElevated)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _runElevated = runElevated ?? throw new ArgumentNullException(nameof(runElevated));
+        _logger = logger;
+        _runElevated = runElevated;
     }
 
     /// <summary>
@@ -55,9 +55,6 @@ internal sealed class GameFolderWriteAccess
     /// </summary>
     public static string DescribeAccessDenied(ILauncherStringLocalizer stringLocalizer, LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-        ArgumentNullException.ThrowIfNull(paths);
-
         return string.Format(
             CultureInfo.CurrentCulture,
             stringLocalizer["GameFolderAccessDeniedDescription"],
@@ -74,8 +71,6 @@ internal sealed class GameFolderWriteAccess
     /// <exception cref="InvalidDataException">The folder is reached through a reparse point.</exception>
     public async Task<bool> EnsureWritableAsync(LauncherPaths paths, CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         try
         {
             // The checks wait on the drive, which can stall while a slow or sleeping one responds.

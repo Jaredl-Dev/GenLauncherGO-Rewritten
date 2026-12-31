@@ -31,11 +31,11 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
         LauncherRuntimeContext runtimeContext,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _discoveryService = discoveryService ?? throw new ArgumentNullException(nameof(discoveryService));
-        _selectionService = selectionService ?? throw new ArgumentNullException(nameof(selectionService));
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _preferencesService = preferencesService;
+        _discoveryService = discoveryService;
+        _selectionService = selectionService;
+        _runtimeContext = runtimeContext;
+        _stringLocalizer = stringLocalizer;
 
         RequestRemoveCommand = new RelayCommand<object?>(
             option => RequestRemove(option as ExecutableOption),
@@ -137,7 +137,6 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
 
     public void BeginEdit(ExecutableOption option)
     {
-        ArgumentNullException.ThrowIfNull(option);
         if (!option.CanRemove)
         {
             throw new ArgumentException("Built-in executable registrations cannot be edited.", nameof(option));
@@ -259,7 +258,6 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
     /// </summary>
     public bool Remove(ExecutableOption option)
     {
-        ArgumentNullException.ThrowIfNull(option);
         LastPersistenceSaveFailed = false;
         if (!option.CanRemove)
         {

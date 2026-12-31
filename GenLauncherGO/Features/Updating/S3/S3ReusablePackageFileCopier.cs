@@ -22,8 +22,8 @@ internal sealed class S3ReusablePackageFileCopier
         Md5FileHashService fileHashService,
         ILogger logger)
     {
-        _fileHashService = fileHashService ?? throw new ArgumentNullException(nameof(fileHashService));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _fileHashService = fileHashService;
+        _logger = logger;
     }
 
     public async Task CopyUnchangedFilesAsync(
@@ -32,10 +32,6 @@ internal sealed class S3ReusablePackageFileCopier
         IReadOnlyList<RemoteFileManifestEntry> repositoryFiles,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(sourcePath);
-        ArgumentNullException.ThrowIfNull(destinationPath);
-        ArgumentNullException.ThrowIfNull(repositoryFiles);
-
         FileSystemPathSafety.ResolveOwnedSubpath(
             sourcePath.OwnerRoot,
             sourcePath.FullPath,

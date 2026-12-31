@@ -42,16 +42,15 @@ internal sealed class ModificationViewModel : ObservableObject
         LauncherPackageActivityService packageActivityService,
         ILogger<ModificationViewModel> logger)
     {
-        _launcherContext = launcherContext ?? throw new ArgumentNullException(nameof(launcherContext));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
+        _launcherContext = launcherContext;
+        _stringLocalizer = stringLocalizer;
+        _packageActivityService = packageActivityService;
         _imageProvider = new ModificationTileImageProvider(
             imageSourceFactory,
             launcherContext,
             modificationImageFileService,
             logger);
-        ContainerModification = modification ?? throw new ArgumentNullException(nameof(modification));
+        ContainerModification = modification;
         ProgressBackground = ProgressBackgroundBrush;
         ProgressForeground = ActiveProgressBrush;
         ProgressBorderBrush = InactiveBrush;
@@ -569,8 +568,6 @@ internal sealed class ModificationViewModel : ObservableObject
     /// </summary>
     public void CompletePackageActivityPresentation(PackageDownloadResult result)
     {
-        ArgumentNullException.ThrowIfNull(result);
-
         // Captured before the reset below clears it, because a suspended download restores this exact position.
         double progressAtCompletion = ProgressValue;
         try
@@ -855,7 +852,6 @@ internal sealed class ModificationViewModel : ObservableObject
 
     public void SelectVersion(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
         if (SelectedVersion?.ContentKey == version.ContentKey && ReadyToRun)
         {
             return;

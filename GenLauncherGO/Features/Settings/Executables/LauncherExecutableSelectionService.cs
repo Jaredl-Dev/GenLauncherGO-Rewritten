@@ -25,11 +25,10 @@ internal sealed class LauncherExecutableSelectionService
         ILauncherPreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _gameExecutableDiscoveryService = gameExecutableDiscoveryService ??
-                                          throw new ArgumentNullException(nameof(gameExecutableDiscoveryService));
-        _launcherContext = launcherContext ?? throw new ArgumentNullException(nameof(launcherContext));
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _gameExecutableDiscoveryService = gameExecutableDiscoveryService;
+        _launcherContext = launcherContext;
+        _preferencesService = preferencesService;
+        _stringLocalizer = stringLocalizer;
     }
 
     /// <summary>
@@ -73,8 +72,6 @@ internal sealed class LauncherExecutableSelectionService
         IReadOnlyList<ExecutableOption> options,
         string? selectedExecutablePath)
     {
-        ArgumentNullException.ThrowIfNull(options);
-
         return options.FirstOrDefault(option => string.Equals(
                    option.ExecutablePath,
                    selectedExecutablePath,

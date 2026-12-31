@@ -44,8 +44,8 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
         ILogger<AvaloniaLauncherFilePicker> logger,
         ILauncherStringLocalizer stringLocalizer)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
+        _logger = logger;
+        _stringLocalizer = stringLocalizer;
     }
 
     /// <inheritdoc />
@@ -53,8 +53,6 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
         Window owner,
         string? initialDirectory)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         IStorageFolder? startLocation = null;
         if (!string.IsNullOrWhiteSpace(initialDirectory) &&
             Directory.Exists(initialDirectory))
@@ -83,8 +81,6 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
     /// <inheritdoc />
     public async Task<IReadOnlyList<string>> PickManualPackageFilesAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         IReadOnlyList<IStorageFile> files = await owner.StorageProvider.OpenFilePickerAsync(
             new FilePickerOpenOptions
             {
@@ -123,8 +119,6 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
     /// <inheritdoc />
     public async Task<string?> PickManualContentFolderAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         IReadOnlyList<IStorageFolder> folders = await owner.StorageProvider.OpenFolderPickerAsync(
             new FolderPickerOpenOptions
             {
@@ -147,8 +141,6 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
         Window owner,
         string imageFilterLabel)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         IReadOnlyList<IStorageFile> files = await owner.StorageProvider.OpenFilePickerAsync(
             new FilePickerOpenOptions
             {
@@ -175,7 +167,6 @@ internal sealed class AvaloniaLauncherFilePicker : ILauncherFilePicker
     /// <inheritdoc />
     public async Task<string?> PickGameExecutableFileAsync(Window owner, string gameDirectory)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         ArgumentException.ThrowIfNullOrWhiteSpace(gameDirectory);
 
         IStorageFolder? startLocation = Directory.Exists(gameDirectory)

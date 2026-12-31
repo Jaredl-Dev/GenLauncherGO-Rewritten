@@ -33,12 +33,11 @@ internal sealed class LauncherCloseCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherCloseCoordinator> logger)
     {
-        _launchCoordinator = launchCoordinator ?? throw new ArgumentNullException(nameof(launchCoordinator));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _launchCoordinator = launchCoordinator;
+        _packageActivityService = packageActivityService;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
         _launchCoordinator.PropertyChanged += LaunchCoordinator_PropertyChanged;
         _packageActivityService.ActivityChanged += PackageActivityService_ActivityChanged;
     }
@@ -58,8 +57,6 @@ internal sealed class LauncherCloseCoordinator
     /// </summary>
     public async Task<bool> CanCloseAsync(Window owner, LauncherCloseReason reason)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         return await CanCloseDuringActiveLaunchAsync(owner) &&
                await CanCloseDuringActivePackageActivityAsync(owner, reason);
     }
@@ -91,7 +88,6 @@ internal sealed class LauncherCloseCoordinator
         Window owner,
         LauncherRestartKind restartKind = LauncherRestartKind.Normal)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         if (restartKind == LauncherRestartKind.None)
         {
             throw new ArgumentOutOfRangeException(nameof(restartKind));
@@ -164,8 +160,6 @@ internal sealed class LauncherCloseCoordinator
     /// </summary>
     private async Task<bool> CanCloseDuringActiveLaunchAsync(Window owner)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         if (!_launchCoordinator.IsLaunchInProgress &&
             !_launchCoordinator.HasActiveProcess)
         {
@@ -200,8 +194,6 @@ internal sealed class LauncherCloseCoordinator
         Window owner,
         LauncherCloseReason reason)
     {
-        ArgumentNullException.ThrowIfNull(owner);
-
         if (!_packageActivityService.IsActive)
         {
             return true;

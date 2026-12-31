@@ -24,9 +24,9 @@ internal sealed class AvaloniaUiExceptionBoundary : IUiExceptionBoundary
         ILauncherStringLocalizer stringLocalizer,
         ILogger<AvaloniaUiExceptionBoundary> logger)
     {
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     /// <inheritdoc />
@@ -36,7 +36,6 @@ internal sealed class AvaloniaUiExceptionBoundary : IUiExceptionBoundary
         Window? owner = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(operationContext);
-        ArgumentNullException.ThrowIfNull(operation);
 
         try
         {
@@ -62,7 +61,6 @@ internal sealed class AvaloniaUiExceptionBoundary : IUiExceptionBoundary
         string operationContext,
         Window? owner = null)
     {
-        ArgumentNullException.ThrowIfNull(exception);
         ArgumentException.ThrowIfNullOrWhiteSpace(operationContext);
 
         _logger.LogError(

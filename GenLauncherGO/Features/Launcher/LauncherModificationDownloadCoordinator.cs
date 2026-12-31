@@ -46,21 +46,15 @@ internal sealed class LauncherModificationDownloadCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherModificationDownloadCoordinator> logger)
     {
-        _launcherPreferencesService = launcherPreferencesService ??
-                                      throw new ArgumentNullException(nameof(launcherPreferencesService));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _packageDownloadService = packageDownloadService ??
-                                  throw new ArgumentNullException(nameof(packageDownloadService));
-        _launchContentIntegrityCoordinator = launchContentIntegrityCoordinator ??
-                                             throw new ArgumentNullException(
-                                                 nameof(launchContentIntegrityCoordinator));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
-        _activityAdmissionService = activityAdmissionService ??
-                                    throw new ArgumentNullException(nameof(activityAdmissionService));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _launcherPreferencesService = launcherPreferencesService;
+        _catalog = catalog;
+        _packageDownloadService = packageDownloadService;
+        _launchContentIntegrityCoordinator = launchContentIntegrityCoordinator;
+        _packageActivityService = packageActivityService;
+        _activityAdmissionService = activityAdmissionService;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     /// <summary>
@@ -70,9 +64,6 @@ internal sealed class LauncherModificationDownloadCoordinator
         LauncherWindowContext context,
         ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(modification);
-
         if (_packageActivityService.GetActiveDownloadTask(modification) is { IsCompleted: false })
         {
             if (_packageActivityService.TryToggleDownloadPause(modification, out bool isPaused))
@@ -128,9 +119,6 @@ internal sealed class LauncherModificationDownloadCoordinator
         LauncherWindowContext context,
         ModificationViewModel modification)
     {
-        ArgumentNullException.ThrowIfNull(context);
-        ArgumentNullException.ThrowIfNull(modification);
-
         Task<PackageDownloadResult>? downloadTask = _packageActivityService.GetActiveDownloadTask(modification);
         if (downloadTask is not { IsCompleted: false } && !modification.HasSuspendedDownload)
         {
@@ -219,10 +207,6 @@ internal sealed class LauncherModificationDownloadCoordinator
         Window owner,
         Action canceledCleanup)
     {
-        ArgumentNullException.ThrowIfNull(modification);
-        ArgumentNullException.ThrowIfNull(owner);
-        ArgumentNullException.ThrowIfNull(canceledCleanup);
-
         if (!_packageActivityService.TryStartDownload(
                 modification,
                 modification.ContainerModification.Name,

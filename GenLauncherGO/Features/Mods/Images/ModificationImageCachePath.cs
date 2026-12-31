@@ -52,8 +52,6 @@ internal static class ModificationImageCachePath
         ModificationType modificationType,
         string modificationName)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         string directory = OwnedDirectoryTree.EnsureExists(
             paths.ImagesDirectory,
             ResolveDirectory(paths, modificationType, modificationName));
@@ -69,15 +67,11 @@ internal static class ModificationImageCachePath
         ModificationType modificationType,
         string modificationName)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return paths.GetModificationImagesDirectory(GetDirectoryName(modificationType, modificationName));
     }
 
     public static string ResolvePath(LauncherPaths paths, string imagePath)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return FileSystemPathSafety.ResolveOwnedSubpath(
             paths.ImagesDirectory,
             imagePath,
@@ -91,8 +85,6 @@ internal static class ModificationImageCachePath
         string modificationName,
         string imageFileName)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return ResolvePath(
             paths,
             paths.GetModificationImageFilePath(
@@ -107,8 +99,6 @@ internal static class ModificationImageCachePath
         string imageBaseName,
         Uri sourceUri)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return ResolveImagePath(
             paths,
             modificationType,
@@ -126,8 +116,6 @@ internal static class ModificationImageCachePath
     /// </remarks>
     public static IEnumerable<LauncherContent> GetFolderOwners(LauncherData data, string contentName)
     {
-        ArgumentNullException.ThrowIfNull(data);
-
         return data.AllContent.Where(content => content.ContentKey.HasName(contentName));
     }
 
@@ -172,8 +160,6 @@ internal static class ModificationImageCachePath
     /// </remarks>
     public static IReadOnlyList<string> GetOwnedBaseNames(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         return
         [
             ResolveTileImageBaseName(version.Version),
@@ -192,8 +178,6 @@ internal static class ModificationImageCachePath
 
     private static string GetRemoteImageFileName(string imageBaseName, Uri sourceUri)
     {
-        ArgumentNullException.ThrowIfNull(sourceUri);
-
         string extension = Path.GetExtension(sourceUri.LocalPath);
         if (!LauncherContentFileTypes.IsImage(extension))
         {

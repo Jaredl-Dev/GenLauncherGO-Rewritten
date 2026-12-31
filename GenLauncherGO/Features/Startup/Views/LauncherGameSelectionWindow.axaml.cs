@@ -29,9 +29,9 @@ internal partial class LauncherGameSelectionWindow : Window
         IStartupDialogService startupDialogService)
         : this()
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _startupDialogService = startupDialogService ?? throw new ArgumentNullException(nameof(startupDialogService));
+        _viewModel = viewModel;
+        _stringLocalizer = stringLocalizer;
+        _startupDialogService = startupDialogService;
 
         DataContext = _viewModel;
         ApplyTheme(_viewModel.SelectedGame);

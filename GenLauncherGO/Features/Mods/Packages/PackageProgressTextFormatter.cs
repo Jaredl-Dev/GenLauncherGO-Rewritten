@@ -13,9 +13,6 @@ internal static class PackageProgressTextFormatter
         out string message,
         out int percentage)
     {
-        ArgumentNullException.ThrowIfNull(progress);
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-
         if (!progress.ProgressPercentage.HasValue)
         {
             message = string.Empty;

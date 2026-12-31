@@ -1,4 +1,3 @@
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GenLauncherGO.Shared.Localization;
@@ -23,10 +22,8 @@ internal sealed class LauncherGameInstallationViewModel : ObservableObject
         LauncherInstallationsViewModel installations,
         ILauncherStringLocalizer stringLocalizer)
     {
-        ArgumentNullException.ThrowIfNull(stringLocalizer);
-
         Game = game;
-        _installations = installations ?? throw new ArgumentNullException(nameof(installations));
+        _installations = installations;
         DisplayName = stringLocalizer[PerGame.FullNameKey(game)];
         ShortName = stringLocalizer[PerGame.ShortNameKey(game)];
         BrowseCommand = installations.GetBrowseCommand(game);

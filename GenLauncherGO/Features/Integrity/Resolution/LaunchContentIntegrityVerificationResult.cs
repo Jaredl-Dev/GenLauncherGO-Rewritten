@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using GenLauncherGO.Shared.Runtime;
@@ -12,10 +11,6 @@ internal sealed record LaunchContentIntegrityVerificationResult
         ContentIntegrityReport report,
         IReadOnlyList<LaunchContentIntegrityTargetContext> targetContexts)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(report);
-        ArgumentNullException.ThrowIfNull(targetContexts);
-
         Paths = paths;
         Report = report;
         TargetContexts = targetContexts.ToArray();

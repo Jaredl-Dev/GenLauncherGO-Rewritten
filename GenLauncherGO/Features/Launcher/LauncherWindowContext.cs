@@ -20,17 +20,17 @@ internal sealed class LauncherWindowContext(
     /// <summary>
     ///     Gets the bindable state for the window.
     /// </summary>
-    public MainWindowViewModel ViewModel { get; } = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+    public MainWindowViewModel ViewModel { get; } = viewModel;
 
     /// <summary>
     ///     Gets the controller for the window's content lists and tabs.
     /// </summary>
-    public LauncherWindowListController Content { get; } = content ?? throw new ArgumentNullException(nameof(content));
+    public LauncherWindowListController Content { get; } = content;
 
     /// <summary>
     ///     Gets the window that owns dialogs raised by a workflow.
     /// </summary>
-    public Window Owner { get; } = owner ?? throw new ArgumentNullException(nameof(owner));
+    public Window Owner { get; } = owner;
 
     /// <summary>
     ///     Applies a change to the active catalog, then rebuilds the lists from it.
@@ -44,8 +44,6 @@ internal sealed class LauncherWindowContext(
     /// </remarks>
     public async Task<bool> ReloadListsAsync(Func<Task<bool>> change)
     {
-        ArgumentNullException.ThrowIfNull(change);
-
         ViewModel.SetMainControlsEnabled(false);
         try
         {

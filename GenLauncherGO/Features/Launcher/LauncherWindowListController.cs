@@ -38,11 +38,11 @@ internal sealed class LauncherWindowListController
         ListBox patchesList,
         ListBox addonsList)
     {
-        _viewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _modsList = modsList ?? throw new ArgumentNullException(nameof(modsList));
-        _patchesList = patchesList ?? throw new ArgumentNullException(nameof(patchesList));
-        _addonsList = addonsList ?? throw new ArgumentNullException(nameof(addonsList));
+        _viewModel = viewModel;
+        _runtimeContext = runtimeContext;
+        _modsList = modsList;
+        _patchesList = patchesList;
+        _addonsList = addonsList;
     }
 
     /// <summary>
@@ -161,8 +161,6 @@ internal sealed class LauncherWindowListController
 
     public async Task HandleModsListSelectionChangedAsync(SelectionChangedEventArgs e)
     {
-        ArgumentNullException.ThrowIfNull(e);
-
         if (!_initialized || e.Source is not ListBox)
         {
             return;
@@ -221,8 +219,6 @@ internal sealed class LauncherWindowListController
 
     public void HandleChildContentListSelectionChanged(SelectionChangedEventArgs e)
     {
-        ArgumentNullException.ThrowIfNull(e);
-
         if (!_initialized || e.Source is not ListBox listBox)
         {
             return;

@@ -47,20 +47,17 @@ internal sealed class LauncherGameSessionCoordinator
         ILauncherStringLocalizer stringLocalizer,
         ILogger<LauncherGameSessionCoordinator> logger)
     {
-        _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
-        _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
-        _installationService = installationService ?? throw new ArgumentNullException(nameof(installationService));
-        _launchPreparationService = launchPreparationService ??
-                                    throw new ArgumentNullException(nameof(launchPreparationService));
-        _gameFolderWriteAccess = gameFolderWriteAccess ??
-                                 throw new ArgumentNullException(nameof(gameFolderWriteAccess));
-        _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
-        _packageActivityService = packageActivityService ??
-                                  throw new ArgumentNullException(nameof(packageActivityService));
-        _closeCoordinator = closeCoordinator ?? throw new ArgumentNullException(nameof(closeCoordinator));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
-        _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _runtimeContext = runtimeContext;
+        _preferencesService = preferencesService;
+        _installationService = installationService;
+        _launchPreparationService = launchPreparationService;
+        _gameFolderWriteAccess = gameFolderWriteAccess;
+        _catalog = catalog;
+        _packageActivityService = packageActivityService;
+        _closeCoordinator = closeCoordinator;
+        _dialogService = dialogService;
+        _stringLocalizer = stringLocalizer;
+        _logger = logger;
     }
 
     /// <summary>
@@ -75,7 +72,6 @@ internal sealed class LauncherGameSessionCoordinator
         Window owner,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(owner);
         if (!await CanChangeSessionAsync(owner))
         {
             return false;
@@ -97,8 +93,6 @@ internal sealed class LauncherGameSessionCoordinator
         Window owner,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(previousInstallations);
-        ArgumentNullException.ThrowIfNull(owner);
         if (!await CanChangeSessionAsync(owner))
         {
             RollBackPreferences(previousInstallations, previousSelectedGame);

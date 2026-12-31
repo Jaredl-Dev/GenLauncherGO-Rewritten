@@ -9,8 +9,6 @@ internal sealed class ModificationVersionSelection
         LauncherContentVersion selectedVersion,
         ModificationViewModel modificationViewModel)
     {
-        ArgumentNullException.ThrowIfNull(selectedVersion);
-        ArgumentNullException.ThrowIfNull(modificationViewModel);
         if (!modificationViewModel.ContainerModification.Versions.Any(version =>
                 version.ContentKey == selectedVersion.ContentKey))
         {

@@ -1,4 +1,3 @@
-using System;
 using GenLauncherGO.Features.Mods;
 
 namespace GenLauncherGO.Features.Updating.S3;
@@ -33,8 +32,6 @@ internal static class S3CatalogDefaults
     /// </summary>
     public static S3ObjectManifestRequest CreateManifestRequest(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         return new S3ObjectManifestRequest(
             version.S3HostLink,
             version.S3BucketName,
@@ -48,8 +45,6 @@ internal static class S3CatalogDefaults
     /// </summary>
     public static string ResolveAccessKey(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         return string.IsNullOrEmpty(version.S3HostPublicKey)
             ? PublicAccessKey
             : version.S3HostPublicKey;
@@ -60,8 +55,6 @@ internal static class S3CatalogDefaults
     /// </summary>
     public static string ResolveSecretKey(LauncherContentVersion version)
     {
-        ArgumentNullException.ThrowIfNull(version);
-
         return string.IsNullOrEmpty(version.S3HostSecretKey)
             ? PublicSecretKey
             : version.S3HostSecretKey;

@@ -1,4 +1,3 @@
-using System;
 using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
@@ -18,8 +17,8 @@ internal sealed class YamlLauncherContentStateStore
         AtomicFileWriter atomicFileWriter,
         ILogger<YamlDocumentStore<LauncherContentState>> logger)
     {
-        _atomicFileWriter = atomicFileWriter ?? throw new ArgumentNullException(nameof(atomicFileWriter));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _atomicFileWriter = atomicFileWriter;
+        _logger = logger;
     }
 
     /// <summary>
@@ -27,16 +26,11 @@ internal sealed class YamlLauncherContentStateStore
     /// </summary>
     public LauncherContentState Load(LauncherPaths paths)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-
         return CreateDocumentStore(paths).Load(new LauncherContentState());
     }
 
     public void Save(LauncherPaths paths, LauncherContentState state)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(state);
-
         CreateDocumentStore(paths).Save(state);
     }
 

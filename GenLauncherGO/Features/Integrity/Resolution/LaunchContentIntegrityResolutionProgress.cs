@@ -13,7 +13,6 @@ internal sealed record LaunchContentIntegrityResolutionProgress
         PackageUpdateProgress packageProgress)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(targetId);
-        ArgumentNullException.ThrowIfNull(packageProgress);
 
         TargetId = targetId;
         PackageProgress = packageProgress;

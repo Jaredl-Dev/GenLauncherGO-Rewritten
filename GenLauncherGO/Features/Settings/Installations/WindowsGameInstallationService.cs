@@ -43,8 +43,8 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
         IGameInstallationRegistry registry,
         ILogger<WindowsGameInstallationService> logger)
     {
-        _registry = registry ?? throw new ArgumentNullException(nameof(registry));
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _registry = registry;
+        _logger = logger;
     }
 
     public SupportedGame? FindContainingGame(string executableDirectory)
@@ -171,7 +171,6 @@ internal sealed class WindowsGameInstallationService : IGameInstallationService
         LauncherInstallations current,
         string executableDirectory)
     {
-        ArgumentNullException.ThrowIfNull(current);
         ArgumentException.ThrowIfNullOrWhiteSpace(executableDirectory);
 
         LauncherInstallations discovered = current;

@@ -37,15 +37,13 @@ internal sealed class WindowsGameProcessLauncher : IGameProcessLauncher
 
     public WindowsGameProcessLauncher(ILogger<WindowsGameProcessLauncher> logger)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _logger = logger;
     }
 
     public async Task<IGameProcessLaunchOperation> StartAsync(
         GameLaunchRequest request,
         CancellationToken cancellationToken)
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         EnsureExecutableCanLaunch(request.ExecutablePath);
         SafeJobHandle job = await Task.Run(() => StartInJob(request), cancellationToken).ConfigureAwait(false);
         return new WindowsGameProcessLaunchOperation(request, job, _logger);

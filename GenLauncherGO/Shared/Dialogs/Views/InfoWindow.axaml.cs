@@ -26,8 +26,6 @@ internal partial class InfoWindow : Window
         Action<string>? openLink = null)
         : this()
     {
-        ArgumentNullException.ThrowIfNull(request);
-
         ViewModel = new InfoDialogViewModel(
             request,
             kind,
