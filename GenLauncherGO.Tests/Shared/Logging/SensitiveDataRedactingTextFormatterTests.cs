@@ -120,6 +120,49 @@ public sealed class SensitiveDataRedactingTextFormatterTests
         lines[1].Should().NotContain("Alice Example");
     }
 
+    /// <summary>
+    ///     Windows names both the program and its working directory when a start fails, then gives the reason. Every
+    ///     path has to go, including ones with an apostrophe in a folder name, and the reason has to stay.
+    /// </summary>
+    [Theory]
+    [InlineData(@"Could not start 'C:\Users\Alice Example\a.exe' with working directory 'C:\Users\Alice Example'.")]
+    [InlineData(@"Could not start 'C:\Users\Alice' Example\a.exe' with working directory 'D:\O'Hara\Alice' Example'.")]
+    [InlineData(@"Could not start '\\fileserver\Alice Example\a.exe' with working directory 'C:\Users\Alice Example'.")]
+    public void Format_SeveralQuotedPaths_ReplacesEachAndKeepsTheReason(string failure)
+    {
+        var formatter = new SensitiveDataRedactingTextFormatter();
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+        LogEvent logEvent = CreateLogEvent(
+            "Restart failed.",
+            new InvalidOperationException(failure + " The operation was canceled by the user."));
+
+        formatter.Format(logEvent, output);
+
+        ReadLines(output)[1].Should().EndWith(
+            "Could not start '[local path]' with working directory '[local path]'. " +
+            "The operation was canceled by the user.");
+    }
+
+    /// <summary>
+    ///     Without quotes there is no telling where a path ends, so the text up to the next path goes with it.
+    /// </summary>
+    [Theory]
+    [InlineData(@"Could not move C:\Games\a.big to D:\Alice Example\a.big")]
+    [InlineData(@"Could not move \\fileserver\Games\a.big to D:\Alice Example\a.big")]
+    public void Format_SeveralUnquotedPaths_ReplacesEach(string message)
+    {
+        var formatter = new SensitiveDataRedactingTextFormatter();
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+        LogEvent logEvent = CreateLogEvent(message);
+
+        formatter.Format(logEvent, output);
+
+        string text = output.ToString();
+        text.Should().Contain("Could not move [local path]");
+        text.Should().NotContain("Alice Example");
+        text.Should().NotContain("fileserver");
+    }
+
     private static string[] ReadLines(StringWriter output)
     {
         return output.ToString().Split(

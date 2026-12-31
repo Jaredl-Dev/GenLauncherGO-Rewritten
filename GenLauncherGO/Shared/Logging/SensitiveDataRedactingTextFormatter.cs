@@ -17,7 +17,14 @@ internal sealed partial class SensitiveDataRedactingTextFormatter : ITextFormatt
     private static readonly Regex _stackTraceSourcePathPattern = StackTraceSourcePathPattern();
 
     /// <summary>
-    ///     Replaces UNC paths before drive-letter paths so adjacent path values cannot consume the UNC introducer.
+    ///     Replaces whole single-quoted paths, so the text after them survives. When the next quote also looks like a
+    ///     closing one, this quote is an apostrophe in a folder name rather than the end of the path.
+    /// </summary>
+    private static readonly Regex _quotedWindowsPathPattern = QuotedWindowsPathPattern();
+
+    /// <summary>
+    ///     Replaces UNC paths after drive-letter paths, so a drive-letter path later in the text is already gone when
+    ///     this pattern stops at a colon.
     /// </summary>
     private static readonly Regex _uncWindowsPathPattern = UncWindowsPathPattern();
 
@@ -69,18 +76,23 @@ internal sealed partial class SensitiveDataRedactingTextFormatter : ITextFormatt
         string redacted = _stackTraceSourcePathPattern.Replace(value, " in [local source]:line ${line}");
         redacted = _uriUserInfoPattern.Replace(redacted, "${scheme}[redacted]@");
         redacted = _sensitiveQueryValuePattern.Replace(redacted, "${key}[redacted]");
-        redacted = _uncWindowsPathPattern.Replace(redacted, "[local path]");
-        return _absoluteDriveWindowsPathPattern.Replace(redacted, "[local path]");
+        redacted = _quotedWindowsPathPattern.Replace(redacted, "'[local path]'");
+        redacted = _absoluteDriveWindowsPathPattern.Replace(redacted, "[local path]");
+        return _uncWindowsPathPattern.Replace(redacted, "[local path]");
     }
 
     [GeneratedRegex(@"\sin\s[A-Za-z]:\\[^\r\n]*:line\s(?<line>\d+)", RegexOptions.Compiled)]
     private static partial Regex StackTraceSourcePathPattern();
 
+    [GeneratedRegex(@"'(?:[A-Za-z]:[\\/]|\\\\)[^\r\n]*?'(?![^\s.,;:)])(?![^'\r\n]*'(?![^\s.,;:)]))",
+        RegexOptions.Compiled)]
+    private static partial Regex QuotedWindowsPathPattern();
+
     [GeneratedRegex(@"\\\\[^\\/\r\n:*?""<>|]+[\\/][^\\/\r\n:*?""<>|]+(?:[\\/][^\\/\r\n:*?""<>|]*)*",
         RegexOptions.Compiled)]
     private static partial Regex UncWindowsPathPattern();
 
-    [GeneratedRegex(@"(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:[^\\/\r\n:*?""<>|]+[\\/])*[^\\/\r\n:*?""<>|]*",
+    [GeneratedRegex(@"(?<![A-Za-z0-9])[A-Za-z]:[\\/](?:(?!(?<![A-Za-z0-9])[A-Za-z]:[\\/])[^\r\n:*?""<>|])*",
         RegexOptions.Compiled)]
     private static partial Regex AbsoluteDriveWindowsPathPattern();
 
