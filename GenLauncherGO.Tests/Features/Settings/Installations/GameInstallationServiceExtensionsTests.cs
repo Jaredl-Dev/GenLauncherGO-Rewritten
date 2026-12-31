@@ -1,9 +1,9 @@
 using System;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Tests.Features.Startup.Installations;
+namespace GenLauncherGO.Tests.Features.Settings.Installations;
 
 public sealed class GameInstallationServiceExtensionsTests
 {

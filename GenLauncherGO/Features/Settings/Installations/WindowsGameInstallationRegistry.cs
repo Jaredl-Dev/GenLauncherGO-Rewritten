@@ -6,7 +6,7 @@ using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Win32;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Reads the GeneralsGameCode installation registry contract in storefront priority order.

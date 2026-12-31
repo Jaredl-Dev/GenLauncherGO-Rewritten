@@ -1,9 +1,8 @@
 using System;
 using CommunityToolkit.Mvvm.Input;
-using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Persists a valid first-run or repair installation selection.

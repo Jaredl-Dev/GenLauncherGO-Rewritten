@@ -6,13 +6,13 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Views;
+namespace GenLauncherGO.Features.Settings.Views;
 
 /// <summary>
 ///     Collects at least one valid game installation before normal launcher startup.

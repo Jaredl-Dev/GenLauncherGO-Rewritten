@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Validates selected game directories and discovers candidates from the Windows registry.

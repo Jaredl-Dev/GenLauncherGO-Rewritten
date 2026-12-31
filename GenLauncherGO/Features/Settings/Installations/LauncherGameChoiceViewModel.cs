@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Presents one selectable game on the initial game-choice screen and in the main window's game switcher.

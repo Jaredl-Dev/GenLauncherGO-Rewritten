@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Startup.Installations;
+
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Identifies why a selected game installation cannot be used.

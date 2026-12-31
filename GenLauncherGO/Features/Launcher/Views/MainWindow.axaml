@@ -6,7 +6,7 @@
     xmlns:launcherModels2="using:GenLauncherGO.Features.Launching"
         xmlns:launcherViews="using:GenLauncherGO.Features.Launcher.Views"
         xmlns:mods="using:GenLauncherGO.Features.Mods"
-        xmlns:startup="using:GenLauncherGO.Features.Startup.Installations"
+        xmlns:installations="using:GenLauncherGO.Features.Settings.Installations"
         xmlns:viewModels="using:GenLauncherGO.Features.Launcher"
         x:Class="GenLauncherGO.Features.Launcher.Views.MainWindow"
         x:ClassModifier="internal"
@@ -962,7 +962,7 @@
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="startup:LauncherGameChoiceViewModel">
+                            <DataTemplate x:DataType="installations:LauncherGameChoiceViewModel">
                                 <Button Classes="game-option"
                                         Classes.active="{Binding IsSelected}"
                                         AutomationProperties.Name="{Binding ShortName}"

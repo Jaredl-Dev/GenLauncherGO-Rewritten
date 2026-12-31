@@ -7,6 +7,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 

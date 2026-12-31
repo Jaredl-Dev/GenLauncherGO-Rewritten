@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;

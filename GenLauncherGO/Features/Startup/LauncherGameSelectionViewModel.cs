@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GenLauncherGO.Features.Settings;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Startup;
 
 /// <summary>
 ///     Owns the explicit initial game choice when both installations are available.

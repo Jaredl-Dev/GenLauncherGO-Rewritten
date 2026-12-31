@@ -1,5 +1,5 @@
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;

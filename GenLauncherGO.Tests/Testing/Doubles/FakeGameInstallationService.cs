@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Runtime;
 
 namespace GenLauncherGO.Tests.Testing.Doubles;

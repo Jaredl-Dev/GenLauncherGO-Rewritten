@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup.Installations;
+using GenLauncherGO.Features.Settings.Installations;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Shell;
 

@@ -1,9 +1,8 @@
 using System;
-using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Validates user-selected game directories and discovers valid Windows installations.

@@ -1,11 +1,10 @@
 using System;
 using System.Threading.Tasks;
-using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Dialogs.Views;
 using GenLauncherGO.Shared.Localization;
 using Microsoft.Extensions.Logging;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Dialogs;
 
 /// <summary>
 ///     Shows startup messages with the themed Avalonia launcher dialog.

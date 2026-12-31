@@ -1,8 +1,7 @@
 using System;
-using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Describes validated per-game paths and the complete canonical installation-set outcome.

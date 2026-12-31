@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Startup;
+using GenLauncherGO.Shared.Dialogs;
 
 namespace GenLauncherGO.Tests.Testing.Doubles;
 

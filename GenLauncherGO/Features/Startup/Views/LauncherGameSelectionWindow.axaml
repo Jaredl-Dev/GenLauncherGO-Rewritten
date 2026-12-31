@@ -2,7 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:GenLauncherGO.Shared.Controls"
         xmlns:localization="using:GenLauncherGO.Shared.Localization"
-        xmlns:vm="using:GenLauncherGO.Features.Startup.Installations"
+        xmlns:installations="using:GenLauncherGO.Features.Settings.Installations"
+        xmlns:vm="using:GenLauncherGO.Features.Startup"
         x:Class="GenLauncherGO.Features.Startup.Views.LauncherGameSelectionWindow"
         x:ClassModifier="internal"
         x:DataType="vm:LauncherGameSelectionViewModel"
@@ -54,7 +55,7 @@
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:LauncherGameChoiceViewModel">
+                    <DataTemplate x:DataType="installations:LauncherGameChoiceViewModel">
                         <Button Classes="game-card"
                                 AutomationProperties.Name="{Binding DisplayName}"
                                 Classes.selected="{Binding IsSelected}"

@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Dialogs;
 
 /// <summary>
 ///     Shows startup messages before the main launcher dialog service is available.

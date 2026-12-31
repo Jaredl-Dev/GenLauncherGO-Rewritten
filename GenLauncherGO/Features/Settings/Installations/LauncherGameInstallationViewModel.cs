@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Presents one game's installation row on the setup screen.

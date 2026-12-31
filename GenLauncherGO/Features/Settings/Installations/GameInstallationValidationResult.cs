@@ -1,6 +1,6 @@
 using System;
 
-namespace GenLauncherGO.Features.Startup.Installations;
+namespace GenLauncherGO.Features.Settings.Installations;
 
 /// <summary>
 ///     Describes an actionable game-installation validation outcome.

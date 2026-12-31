@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:GenLauncherGO.Shared.Controls"
         xmlns:localization="using:GenLauncherGO.Shared.Localization"
-        xmlns:startup="using:GenLauncherGO.Features.Startup.Installations"
+        xmlns:installations="using:GenLauncherGO.Features.Settings.Installations"
         xmlns:views="using:GenLauncherGO.Features.Settings.Views"
         xmlns:vm="using:GenLauncherGO.Features.Settings"
         x:Class="GenLauncherGO.Features.Settings.Views.LauncherSettingsWindow"
@@ -84,7 +84,7 @@
                                     <Image Classes="game-cover"
                                            Width="32"
                                            Height="43"
-                                           Source="{Binding ActiveGame, Converter={x:Static startup:LauncherGameCovers.ForGame}}" />
+                                           Source="{Binding ActiveGame, Converter={x:Static installations:LauncherGameCovers.ForGame}}" />
                                 </Border>
                                 <StackPanel VerticalAlignment="Center"
                                             Spacing="2">
@@ -163,7 +163,7 @@
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="startup:LauncherGameInstallationViewModel">
+                                    <DataTemplate x:DataType="installations:LauncherGameInstallationViewModel">
                                         <Panel Height="32">
                                             <Border Classes="folder-row" />
                                             <!-- The managed game's row lights up and is labelled as the active game. -->
@@ -196,7 +196,7 @@
                                                        Classes="game-cover"
                                                        Width="18"
                                                        Height="24"
-                                                       Source="{Binding Game, Converter={x:Static startup:LauncherGameCovers.ForGame}}" />
+                                                       Source="{Binding Game, Converter={x:Static installations:LauncherGameCovers.ForGame}}" />
                                                 <TextBlock Grid.Column="2"
                                                            Classes="folder-name"
                                                            VerticalAlignment="Center"
