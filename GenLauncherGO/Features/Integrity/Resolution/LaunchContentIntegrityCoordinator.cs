@@ -59,8 +59,7 @@ internal sealed class LaunchContentIntegrityCoordinator
         IntegrityResolutionProgress resolutionProgress = new(
             activeProgressTargets,
             _stringLocalizer,
-            Dispatcher.UIThread,
-            _packageActivityService);
+            Dispatcher.UIThread);
         CancellationToken cancellationToken = CancellationToken.None;
         LauncherPaths launcherPaths = _runtimePaths.ActivePaths;
         for (int attempt = 0; attempt < 4; attempt++)
@@ -210,8 +209,6 @@ internal sealed class LaunchContentIntegrityCoordinator
 
         private readonly Dispatcher _dispatcher;
 
-        private readonly LauncherPackageActivityService _packageActivityService;
-
         private readonly Dictionary<LauncherContentKey, ILaunchContentIntegrityProgressTarget>
             _progressTargetsByVersion;
 
@@ -223,13 +220,10 @@ internal sealed class LaunchContentIntegrityCoordinator
         public IntegrityResolutionProgress(
             IReadOnlyList<ILaunchContentIntegrityProgressTarget> activeProgressTargets,
             ILauncherStringLocalizer stringLocalizer,
-            Dispatcher dispatcher,
-            LauncherPackageActivityService packageActivityService)
+            Dispatcher dispatcher)
         {
             _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
             _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
-            _packageActivityService = packageActivityService ??
-                                      throw new ArgumentNullException(nameof(packageActivityService));
             _progressTargetsByVersion = activeProgressTargets
                 .GroupBy(target => target.ActiveIntegrityVersion.ContentKey)
                 .ToDictionary(group => group.Key, group => group.First());
@@ -293,7 +287,6 @@ internal sealed class LaunchContentIntegrityCoordinator
                 return;
             }
 
-            _packageActivityService.ReportProgress(value.PackageProgress.ProgressPercentage);
             Report(progressTarget, value.PackageProgress);
         }
 

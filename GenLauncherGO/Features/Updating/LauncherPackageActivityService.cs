@@ -76,19 +76,6 @@ internal sealed class LauncherPackageActivityService
         private set;
     } = string.Empty;
 
-    public double? ProgressPercentage
-    {
-        get
-        {
-            lock (_syncRoot)
-            {
-                return field;
-            }
-        }
-
-        private set;
-    }
-
     /// <summary>
     ///     Gets whether the active package download is currently paused by the user.
     /// </summary>
@@ -350,24 +337,6 @@ internal sealed class LauncherPackageActivityService
         return Cancel(cancellation);
     }
 
-    /// <summary>
-    ///     Reports aggregate progress for an active non-download package activity.
-    /// </summary>
-    public void ReportProgress(double? progressPercentage)
-    {
-        lock (_syncRoot)
-        {
-            if (!_active)
-            {
-                return;
-            }
-
-            ProgressPercentage = ClampProgress(progressPercentage);
-        }
-
-        OnActivityChanged();
-    }
-
     private async Task RunDownloadAsync(
         long activityId,
         Func<
@@ -441,11 +410,8 @@ internal sealed class LauncherPackageActivityService
                 return;
             }
 
-            ProgressPercentage = ClampProgress(progress.ProgressPercentage);
             progressChanged(progress);
         }
-
-        OnActivityChanged();
     }
 
     /// <summary>
@@ -501,7 +467,6 @@ internal sealed class LauncherPackageActivityService
         _pausedDownloadHeld = false;
         _activeActivityId = ++_nextActivityId;
         ActiveDisplayName = displayName ?? string.Empty;
-        ProgressPercentage = null;
         _idleCompletion = new TaskCompletionSource<bool>(
             TaskCreationOptions.RunContinuationsAsynchronously);
         return _activeActivityId;
@@ -520,7 +485,6 @@ internal sealed class LauncherPackageActivityService
             _active = false;
             _pausedDownloadHeld = false;
             ActiveDisplayName = string.Empty;
-            ProgressPercentage = null;
             ClearActiveDownloadState();
             idleCompletion = _idleCompletion;
             _idleCompletion = null;
@@ -572,13 +536,6 @@ internal sealed class LauncherPackageActivityService
         {
             return false;
         }
-    }
-
-    private static double? ClampProgress(double? progressPercentage)
-    {
-        return progressPercentage.HasValue
-            ? Math.Clamp(progressPercentage.Value, 0D, 100D)
-            : null;
     }
 
     private void OnActivityChanged()
