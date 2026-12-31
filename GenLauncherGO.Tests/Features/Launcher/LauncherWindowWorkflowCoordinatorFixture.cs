@@ -170,7 +170,6 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         FakeStringLocalizer stringLocalizer = new();
         LaunchContentIntegrityCoordinator integrityCoordinator = TestLaunchContentIntegrityCoordinator.Create(
             packageActivityService: resolvedPackageActivityService,
-            dialogService: resolvedDialogService,
             stringLocalizer: stringLocalizer);
         LauncherPackageActivityAdmissionService activityAdmissionService = new(
             resolvedPackageActivityService,
@@ -240,8 +239,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
             catalog,
             packageDownloadService ?? Substitute.For<IPackageDownloadService>(),
             TestLaunchContentIntegrityCoordinator.Create(
-                packageActivityService: packageActivityService,
-                dialogService: dialogService),
+                packageActivityService: packageActivityService),
             packageActivityService,
             activityAdmissionService ?? new LauncherPackageActivityAdmissionService(
                 packageActivityService,

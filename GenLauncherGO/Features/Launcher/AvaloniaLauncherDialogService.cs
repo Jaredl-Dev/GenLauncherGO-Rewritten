@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity;
-using GenLauncherGO.Features.Integrity.Views;
 using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Import;
@@ -193,24 +191,6 @@ internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
 
         _logger.LogDebug("Manual modification import dialog produced an import request.");
         return dialog.ImportResult;
-    }
-
-    public async Task<bool> ShowIntegrityReviewAsync(
-        ContentIntegrityReport report,
-        Window? owner = null)
-    {
-        ArgumentNullException.ThrowIfNull(report);
-
-        IntegrityReviewDialog dialog = new(new IntegrityReviewViewModel(report, _stringLocalizer));
-        bool confirmed = await AvaloniaDialog.ShowAsync(
-            dialog,
-            owner,
-            () => dialog.ResolutionConfirmed);
-        _logger.LogDebug(
-            "Integrity review dialog completed with confirmed: {Confirmed}; issues: {IssueCount}.",
-            confirmed,
-            report.Issues.Count);
-        return confirmed;
     }
 
     private Task<bool> ShowInfoDialogAsync(

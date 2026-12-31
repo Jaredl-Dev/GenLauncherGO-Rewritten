@@ -550,7 +550,7 @@ public sealed class FileSystemContentIntegrityServiceTests
     ///     the identifiers that are still live rather than by reading each stored document back.
     /// </summary>
     [Fact]
-    public async Task PruneSnapshots_DeletesOnlySnapshotsOutsideTheRetainedSetAsync()
+    public async Task PruneSnapshots_DeletesOnlySnapshotsOfUninstalledContentAsync()
     {
         using TestDirectory directory = new();
         LauncherPaths paths = CreatePaths(directory);
@@ -559,16 +559,16 @@ public sealed class FileSystemContentIntegrityServiceTests
             Path.Combine(content, "file.txt"),
             "content",
             TestContext.Current.CancellationToken);
+        LauncherContentKey installed = TestLauncherContent.Version("Installed", "1.0").ContentKey;
+        string installedId = ContentIntegrityTargetId.ForPackage(installed);
         FileSystemContentIntegrityService service = CreateService();
-        await service.CaptureSnapshotAsync(paths, CreateTarget("retained", content), CancellationToken.None);
+        await service.CaptureSnapshotAsync(paths, CreateTarget(installedId, content), CancellationToken.None);
         await service.CaptureSnapshotAsync(paths, CreateTarget("orphaned", content), CancellationToken.None);
 
-        int deletedCount = service.PruneSnapshots(
-            paths,
-            new HashSet<string>(StringComparer.Ordinal) { "retained" });
+        int deletedCount = service.PruneSnapshots(paths, [installed]);
 
         deletedCount.Should().Be(1);
-        File.Exists(GetSnapshotPath(paths.IntegrityDirectory, "retained")).Should().BeTrue();
+        File.Exists(GetSnapshotPath(paths.IntegrityDirectory, installedId)).Should().BeTrue();
         File.Exists(GetSnapshotPath(paths.IntegrityDirectory, "orphaned")).Should().BeFalse();
     }
 

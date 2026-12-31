@@ -51,7 +51,6 @@ internal static class TestLauncherLaunchCoordinator
                 integrityResolutionService,
                 resolvedRuntimePaths,
                 resolvedPackageActivityService,
-                resolvedDialogService,
                 resolvedStringLocalizer),
             resolvedPackageActivityService,
             resolvedRuntimePaths,

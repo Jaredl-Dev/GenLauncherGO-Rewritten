@@ -340,7 +340,10 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<FileSystemModificationThemeCache>();
         services.AddSingleton<RemoteLauncherCatalogClient>();
         services.AddSingleton<LauncherCatalogImageCache>();
-        services.AddSingleton<LauncherLocalContentReconciler>();
+        services.AddSingleton(serviceProvider => new LauncherLocalContentReconciler(
+            serviceProvider.GetRequiredService<FileSystemLocalLauncherContentService>(),
+            serviceProvider.GetRequiredService<FileSystemContentIntegrityService>().PruneSnapshots,
+            serviceProvider.GetRequiredService<ILogger<LauncherLocalContentReconciler>>()));
         services.AddSingleton<ILauncherContentCatalog, LauncherContentCatalogService>();
         services.AddSingleton(hostEnvironmentService);
         services.AddSingleton<IGameInstallationService, WindowsGameInstallationService>();

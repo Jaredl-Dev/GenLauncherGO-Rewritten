@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;
 
@@ -12,7 +11,7 @@ namespace GenLauncherGO.Features.Mods;
 /// </summary>
 internal sealed class LauncherLocalContentReconciler
 {
-    private readonly FileSystemContentIntegrityService _integrityService;
+    private readonly Func<LauncherPaths, IEnumerable<LauncherContentKey>, int> _deleteOrphanedSnapshots;
 
     private readonly FileSystemLocalLauncherContentService _localContentService;
 
@@ -20,11 +19,12 @@ internal sealed class LauncherLocalContentReconciler
 
     public LauncherLocalContentReconciler(
         FileSystemLocalLauncherContentService localContentService,
-        FileSystemContentIntegrityService integrityService,
+        Func<LauncherPaths, IEnumerable<LauncherContentKey>, int> deleteOrphanedSnapshots,
         ILogger<LauncherLocalContentReconciler> logger)
     {
         _localContentService = localContentService ?? throw new ArgumentNullException(nameof(localContentService));
-        _integrityService = integrityService ?? throw new ArgumentNullException(nameof(integrityService));
+        _deleteOrphanedSnapshots =
+            deleteOrphanedSnapshots ?? throw new ArgumentNullException(nameof(deleteOrphanedSnapshots));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -54,7 +54,12 @@ internal sealed class LauncherLocalContentReconciler
             AddUnregisteredModifications(launcherData, installedVersions);
         }
 
-        int deletedSnapshotCount = DeleteOrphanedIntegritySnapshots(launcherData, paths);
+        // Deleting content removes its files but never its integrity snapshot, so every reconcile sweeps the snapshots
+        // against the reconciled catalog. Uninstalled content is safe to drop because integrity targets are only ever
+        // built for installed versions, and reinstalling captures a fresh snapshot.
+        int deletedSnapshotCount = _deleteOrphanedSnapshots(
+            paths,
+            launcherData.InstalledVersions.Select(version => version.ContentKey));
         _logger.LogInformation(
             "Reconciled launcher catalog with local content folders. Local versions: {LocalVersionCount}; " +
             "marked not installed: {MarkedNotInstalledCount}; " +
@@ -64,23 +69,6 @@ internal sealed class LauncherLocalContentReconciler
             changes.MarkedNotInstalledCount,
             changes.RemovedCount,
             deletedSnapshotCount);
-    }
-
-    /// <summary>
-    ///     Deletes integrity snapshots whose content is no longer installed.
-    /// </summary>
-    /// <remarks>
-    ///     Deleting content removes its files but never its snapshot, so the snapshot directory is swept here against
-    ///     the reconciled catalog instead. Uninstalled content is safe to drop because integrity targets are only ever
-    ///     built for installed versions, and reinstalling captures a fresh snapshot.
-    /// </remarks>
-    private int DeleteOrphanedIntegritySnapshots(LauncherData launcherData, LauncherPaths paths)
-    {
-        var retainedTargetIds = launcherData.InstalledVersions
-            .Select(version => ContentIntegrityTargetId.ForPackage(version.ContentKey))
-            .ToHashSet(StringComparer.Ordinal);
-
-        return _integrityService.PruneSnapshots(paths, retainedTargetIds);
     }
 
     public void DeleteVersion(

@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using GenLauncherGO.Features.Integrity.Views;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
@@ -19,7 +20,6 @@ namespace GenLauncherGO.Features.Integrity.Resolution;
 /// </summary>
 internal sealed class LaunchContentIntegrityCoordinator
 {
-    private readonly ILauncherDialogService _dialogService;
     private readonly ILogger<LaunchContentIntegrityCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
     private readonly ILaunchContentIntegrityResolutionService _resolutionService;
@@ -31,7 +31,6 @@ internal sealed class LaunchContentIntegrityCoordinator
         LauncherRuntimePathContext runtimePaths,
         LauncherPackageActivityService packageActivityService,
         ILauncherStringLocalizer stringLocalizer,
-        ILauncherDialogService dialogService,
         ILogger<LaunchContentIntegrityCoordinator> logger)
     {
         _resolutionService = resolutionService ?? throw new ArgumentNullException(nameof(resolutionService));
@@ -39,7 +38,6 @@ internal sealed class LaunchContentIntegrityCoordinator
         _packageActivityService =
             packageActivityService ?? throw new ArgumentNullException(nameof(packageActivityService));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
-        _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -101,9 +99,7 @@ internal sealed class LaunchContentIntegrityCoordinator
                 return false;
             }
 
-            bool resolutionConfirmed = await _dialogService.ShowIntegrityReviewAsync(
-                report,
-                owner);
+            bool resolutionConfirmed = await ShowReviewAsync(report, owner);
 
             if (!resolutionConfirmed || report.HasBlockingIssues)
             {
@@ -193,7 +189,21 @@ internal sealed class LaunchContentIntegrityCoordinator
                 ".",
                 message)
         });
-        return _dialogService.ShowIntegrityReviewAsync(report, owner);
+        return ShowReviewAsync(report, owner);
+    }
+
+    private async Task<bool> ShowReviewAsync(ContentIntegrityReport report, Window owner)
+    {
+        IntegrityReviewDialog dialog = new(new IntegrityReviewViewModel(report, _stringLocalizer));
+        bool confirmed = await AvaloniaDialog.ShowAsync(
+            dialog,
+            owner,
+            () => dialog.ResolutionConfirmed);
+        _logger.LogDebug(
+            "Integrity review dialog completed with confirmed: {Confirmed}; issues: {IssueCount}.",
+            confirmed,
+            report.Issues.Count);
+        return confirmed;
     }
 
     private static bool RequiresPackageActivity(ContentIntegrityReport report)

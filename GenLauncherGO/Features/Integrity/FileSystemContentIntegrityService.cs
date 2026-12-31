@@ -202,18 +202,19 @@ internal sealed class FileSystemContentIntegrityService
     }
 
     /// <summary>
-    ///     Deletes persisted snapshots outside the retained target set and reports how many were removed.
+    ///     Deletes the snapshots of content that is no longer installed and reports how many were removed.
     /// </summary>
     /// <remarks>
     ///     Content the user deletes would otherwise leave its snapshot behind forever, because nothing else revisits
     ///     the snapshot directory once a target stops being verified.
     /// </remarks>
-    public int PruneSnapshots(LauncherPaths paths, IReadOnlySet<string> retainedTargetIds)
+    public int PruneSnapshots(LauncherPaths paths, IEnumerable<LauncherContentKey> installedContent)
     {
         ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(retainedTargetIds);
+        ArgumentNullException.ThrowIfNull(installedContent);
 
-        return CreateSnapshotStore(paths).DeleteSnapshotsExcept(retainedTargetIds);
+        return CreateSnapshotStore(paths).DeleteSnapshotsExcept(
+            installedContent.Select(ContentIntegrityTargetId.ForPackage).ToHashSet(StringComparer.Ordinal));
     }
 
     /// <summary>

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using GenLauncherGO.Features.Integrity;
 
 namespace GenLauncherGO.Shared.Dialogs;
 
@@ -81,13 +80,5 @@ internal interface ILauncherDialogService
         IReadOnlyList<string> files,
         Func<string, string?> getNameRefusal,
         Func<string, string, bool> isVersionInstalled,
-        Window? owner = null);
-
-    /// <summary>
-    ///     Shows the integrity review dialog.
-    /// </summary>
-    /// <returns><see langword="true" /> when the user confirmed the offered resolution.</returns>
-    Task<bool> ShowIntegrityReviewAsync(
-        ContentIntegrityReport report,
         Window? owner = null);
 }

@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
-using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Shared.Persistence;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -46,9 +44,7 @@ public sealed class LauncherLocalContentReconcilerTests
 
         LauncherLocalContentReconciler reconciler = new(
             new FileSystemLocalLauncherContentService(NullLogger<FileSystemLocalLauncherContentService>.Instance),
-            new FileSystemContentIntegrityService(
-                new AtomicFileWriter(),
-                NullLogger<FileSystemContentIntegrityService>.Instance),
+            (_, _) => 0,
             NullLogger<LauncherLocalContentReconciler>.Instance);
 
         IReadOnlyList<LauncherContentKey> dependentKeys =
@@ -86,9 +82,7 @@ public sealed class LauncherLocalContentReconcilerTests
 
         LauncherLocalContentReconciler reconciler = new(
             new FileSystemLocalLauncherContentService(NullLogger<FileSystemLocalLauncherContentService>.Instance),
-            new FileSystemContentIntegrityService(
-                new AtomicFileWriter(),
-                NullLogger<FileSystemContentIntegrityService>.Instance),
+            (_, _) => 0,
             NullLogger<LauncherLocalContentReconciler>.Instance);
 
         reconciler.DiscardContent(launcherData, patchVersion.ContentKey, paths);

@@ -5,7 +5,6 @@ using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Packages;
-using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -22,7 +21,6 @@ internal static class TestLaunchContentIntegrityCoordinator
         ILaunchContentIntegrityResolutionService? resolutionService = null,
         LauncherRuntimePathContext? runtimePaths = null,
         LauncherPackageActivityService? packageActivityService = null,
-        ILauncherDialogService? dialogService = null,
         ILauncherStringLocalizer? stringLocalizer = null)
     {
         LauncherRuntimePathContext effectiveRuntimePaths =
@@ -32,7 +30,6 @@ internal static class TestLaunchContentIntegrityCoordinator
             effectiveRuntimePaths,
             packageActivityService ?? new LauncherPackageActivityService(),
             stringLocalizer ?? new FakeStringLocalizer(),
-            dialogService ?? Substitute.For<ILauncherDialogService>(),
             NullLogger<LaunchContentIntegrityCoordinator>.Instance);
     }
 
