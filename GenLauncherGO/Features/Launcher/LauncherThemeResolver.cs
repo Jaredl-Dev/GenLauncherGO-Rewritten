@@ -1,8 +1,9 @@
 using Avalonia.Media;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Shared.Runtime;
+using GenLauncherGO.Shared.Themes;
 
-namespace GenLauncherGO.Shared.Themes;
+namespace GenLauncherGO.Features.Launcher;
 
 /// <summary>
 ///     Builds the launcher palette for a selected modification, falling back to the active game's palette slot by slot.

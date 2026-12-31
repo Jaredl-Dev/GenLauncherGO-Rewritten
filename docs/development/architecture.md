@@ -36,7 +36,7 @@ runtime primitives (`Shared/Runtime`).
 | `Launching` | Arguments, launch coordination, process tracking, and deployment/recovery (`Deployment`) |
 | `Integrity` | Scanning, snapshots, targets, launch-time resolution (`Resolution`), and review |
 | `Updating` | Package updates, S3 sync/repair (`S3`), and the launcher's own update service (`AppUpdate`) |
-| `Launcher` | The main window, its lists, and coordination across user workflows, including self-update and restart |
+| `Launcher` | The main window, its lists, the launcher dialogs, and coordination across user workflows, including self-update and restart |
 
 ## Dependencies and state
 

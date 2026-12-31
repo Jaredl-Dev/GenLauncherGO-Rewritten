@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using GenLauncherGO.Shared.Controls;
 using GenLauncherGO.Shared.Dialogs;
 
-namespace GenLauncherGO.Features.Mods.Views;
+namespace GenLauncherGO.Features.Launcher.Views;
 
 /// <summary>
 ///     Allows the user to choose a repository modification to add to the launcher list.

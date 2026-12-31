@@ -4,17 +4,19 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Views;
+using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Mods.Views;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Dialogs.Views;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Shell;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Shared.Dialogs;
+namespace GenLauncherGO.Features.Launcher;
 
 internal sealed class AvaloniaLauncherDialogService : ILauncherDialogService
 {

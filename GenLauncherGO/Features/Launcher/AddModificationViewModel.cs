@@ -7,13 +7,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Formatting;
 using GenLauncherGO.Shared.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Features.Mods;
+namespace GenLauncherGO.Features.Launcher;
 
 /// <summary>
 ///     Provides searchable selection state and cancellable remote metadata loading for repository modifications.

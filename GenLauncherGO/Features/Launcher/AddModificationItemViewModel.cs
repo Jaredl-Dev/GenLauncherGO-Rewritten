@@ -1,7 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace GenLauncherGO.Features.Mods;
+namespace GenLauncherGO.Features.Launcher;
 
 /// <summary>
 ///     Presents one remotely available modification and its asynchronously resolved package metadata.
