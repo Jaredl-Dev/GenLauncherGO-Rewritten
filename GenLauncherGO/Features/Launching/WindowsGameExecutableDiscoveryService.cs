@@ -13,7 +13,7 @@ namespace GenLauncherGO.Features.Launching;
 ///     Discovers Windows game and World Builder executables through file-system probes, and the GeneralsOnline launcher
 ///     through the registry entry of its installation.
 /// </summary>
-internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDiscoveryService
+internal sealed class WindowsGameExecutableDiscoveryService
 {
     /// <summary>
     ///     The per-user uninstall entry that the GeneralsOnline installer writes for its launcher's folder.
@@ -45,6 +45,9 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
                                              throw new ArgumentNullException(nameof(readGeneralsOnlineInstallLocation));
     }
 
+    /// <summary>
+    ///     Gets the built-in game client executables for the active game installation, led by the GeneralsOnline launcher.
+    /// </summary>
     public IReadOnlyList<BuiltInExecutable> GetGameClients()
     {
         LauncherPaths paths = _runtimePathContext.ActivePaths;
@@ -55,6 +58,9 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
             paths);
     }
 
+    /// <summary>
+    ///     Gets the built-in World Builder executables for the active game installation.
+    /// </summary>
     public IReadOnlyList<BuiltInExecutable> GetWorldBuilders()
     {
         LauncherPaths paths = _runtimePathContext.ActivePaths;
@@ -63,6 +69,9 @@ internal sealed class WindowsGameExecutableDiscoveryService : IGameExecutableDis
             paths);
     }
 
+    /// <summary>
+    ///     Determines whether a root-level file name or absolute executable path is available and safe to launch.
+    /// </summary>
     public bool IsExecutableAvailable(string? executablePath)
     {
         if (string.IsNullOrWhiteSpace(executablePath))

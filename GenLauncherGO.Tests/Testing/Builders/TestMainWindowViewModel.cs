@@ -19,7 +19,6 @@ internal static class TestMainWindowViewModel
         ILauncherContentCatalog? catalog = null,
         ILauncherPreferencesService? preferencesService = null,
         LauncherRuntimeContext? runtimeContext = null,
-        IGameExecutableDiscoveryService? executableDiscovery = null,
         LauncherPackageActivityService? packageActivityService = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
         ILauncherStringLocalizer? stringLocalizer = null)
@@ -36,7 +35,7 @@ internal static class TestMainWindowViewModel
         return new MainWindowViewModel(
             resolvedPreferencesService,
             new LauncherExecutableSelectionService(
-                executableDiscovery ?? Substitute.For<IGameExecutableDiscoveryService>(),
+                TestGameExecutableDiscovery.Create(resolvedRuntimeContext.RuntimePaths),
                 resolvedRuntimeContext,
                 resolvedPreferencesService,
                 resolvedStringLocalizer),

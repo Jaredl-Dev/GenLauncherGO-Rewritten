@@ -17,7 +17,7 @@ namespace GenLauncherGO.Features.Settings;
 internal sealed class LauncherExecutableManagementViewModel : ObservableObject
 {
     private readonly List<ExecutableOption> _allEntries = [];
-    private readonly IGameExecutableDiscoveryService _discoveryService;
+    private readonly WindowsGameExecutableDiscoveryService _discoveryService;
     private readonly ILauncherPreferencesService _preferencesService;
     private readonly LauncherRuntimeContext _runtimeContext;
     private readonly LauncherExecutableSelectionService _selectionService;
@@ -27,7 +27,7 @@ internal sealed class LauncherExecutableManagementViewModel : ObservableObject
 
     public LauncherExecutableManagementViewModel(
         ILauncherPreferencesService preferencesService,
-        IGameExecutableDiscoveryService discoveryService,
+        WindowsGameExecutableDiscoveryService discoveryService,
         LauncherExecutableSelectionService selectionService,
         LauncherRuntimeContext runtimeContext,
         ILauncherStringLocalizer stringLocalizer)

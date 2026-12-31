@@ -1,3 +1,4 @@
+using System.IO;
 using System.Threading;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
@@ -13,13 +14,12 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
-            IGameExecutableDiscoveryService executableDiscovery = Substitute.For<IGameExecutableDiscoveryService>();
-            executableDiscovery.IsExecutableAvailable(Arg.Any<string?>()).Returns(false);
+            using TestDirectory directory = new();
             ILauncherDialogService dialogService = Substitute.For<ILauncherDialogService>();
             IGameProcessLauncher processLauncher = Substitute.For<IGameProcessLauncher>();
             LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
                 dialogService: dialogService,
-                executableDiscovery: executableDiscovery,
+                executablePaths: TestLauncherPaths.Create(directory),
                 gameProcessLauncher: processLauncher);
             WorkflowFixture fixture = new();
             fixture.ViewModel.SelectedGameClientOption = new ExecutableOption(
@@ -47,10 +47,14 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
     {
         StaTestRunner.Run(async () =>
         {
+            using TestDirectory directory = new();
+            directory.CreateFile(Path.Combine("Game", "generals.exe"));
             LauncherContentVersion selectedVersion = CreateVersion("Shockwave", ContentSourceKind.Manual);
             FakeLauncherContentCatalog catalog = CreateCatalog();
             catalog.Data.AddOrUpdate(selectedVersion);
-            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(catalog: catalog);
+            LauncherWindowWorkflowCoordinator coordinator = CreateCoordinator(
+                catalog: catalog,
+                executablePaths: TestLauncherPaths.Create(directory));
             WorkflowFixture fixture = new(catalog);
             ModificationViewModel selectedTile = CreateTile(catalog.Data.GetSelectedMod()!);
             fixture.AddTile(selectedTile);

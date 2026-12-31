@@ -12,7 +12,7 @@ namespace GenLauncherGO.Features.Launching;
 /// </summary>
 internal sealed class LauncherExecutableSelectionService
 {
-    private readonly IGameExecutableDiscoveryService _gameExecutableDiscoveryService;
+    private readonly WindowsGameExecutableDiscoveryService _gameExecutableDiscoveryService;
 
     private readonly LauncherRuntimeContext _launcherContext;
 
@@ -21,7 +21,7 @@ internal sealed class LauncherExecutableSelectionService
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LauncherExecutableSelectionService(
-        IGameExecutableDiscoveryService gameExecutableDiscoveryService,
+        WindowsGameExecutableDiscoveryService gameExecutableDiscoveryService,
         LauncherRuntimeContext launcherContext,
         ILauncherPreferencesService preferencesService,
         ILauncherStringLocalizer stringLocalizer)

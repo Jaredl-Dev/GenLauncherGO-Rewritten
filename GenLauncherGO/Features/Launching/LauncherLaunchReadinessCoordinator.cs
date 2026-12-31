@@ -16,12 +16,12 @@ namespace GenLauncherGO.Features.Launching;
 internal sealed class LauncherLaunchReadinessCoordinator
 {
     private readonly ILauncherDialogService _dialogService;
-    private readonly IGameExecutableDiscoveryService _gameExecutableDiscoveryService;
+    private readonly WindowsGameExecutableDiscoveryService _gameExecutableDiscoveryService;
 
     private readonly ILauncherStringLocalizer _stringLocalizer;
 
     public LauncherLaunchReadinessCoordinator(
-        IGameExecutableDiscoveryService gameExecutableDiscoveryService,
+        WindowsGameExecutableDiscoveryService gameExecutableDiscoveryService,
         ILauncherDialogService dialogService,
         ILauncherStringLocalizer stringLocalizer)
     {

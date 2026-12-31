@@ -95,7 +95,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
         LauncherPackageActivityService? packageActivityService = null,
         ILauncherDialogService? dialogService = null,
         FakeLauncherContentCatalog? catalog = null,
-        IGameExecutableDiscoveryService? executableDiscovery = null,
+        LauncherPaths? executablePaths = null,
         ILauncherPreferencesService? preferencesService = null,
         IGameProcessLauncher? gameProcessLauncher = null,
         LauncherLaunchCoordinator? launchCoordinator = null,
@@ -136,7 +136,7 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
 
         return new LauncherWindowWorkflowCoordinator(
             resolvedLaunchCoordinator,
-            CreateLaunchReadinessCoordinator(resolvedDialogService, executableDiscovery),
+            CreateLaunchReadinessCoordinator(resolvedDialogService, executablePaths),
             TestLauncherGameSessionCoordinator.Create(
                 runtimeContext,
                 resolvedPreferencesService,
@@ -199,17 +199,11 @@ public sealed partial class LauncherWindowWorkflowCoordinatorTests
 
     private static LauncherLaunchReadinessCoordinator CreateLaunchReadinessCoordinator(
         ILauncherDialogService dialogService,
-        IGameExecutableDiscoveryService? executableDiscovery = null)
+        LauncherPaths? executablePaths = null)
     {
-        IGameExecutableDiscoveryService resolvedExecutableDiscovery =
-            executableDiscovery ?? Substitute.For<IGameExecutableDiscoveryService>();
-        if (executableDiscovery == null)
-        {
-            resolvedExecutableDiscovery.IsExecutableAvailable(Arg.Any<string?>()).Returns(true);
-        }
-
         return new LauncherLaunchReadinessCoordinator(
-            resolvedExecutableDiscovery,
+            TestGameExecutableDiscovery.Create(
+                TestLauncherPaths.CreateRuntimePathContext(executablePaths ?? TestLauncherPaths.Create())),
             dialogService,
             new FakeStringLocalizer());
     }
