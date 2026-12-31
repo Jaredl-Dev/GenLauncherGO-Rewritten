@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes in versions up to and including 1.1.1 were not recorded.
 
+## [1.4.3] - 2026-12-31
+
+> **Note:** The portable ZIP now extracts into a `GenLauncherGO` folder. To update by hand, copy that folder's
+> contents into your existing launcher folder.
+
+### Changed
+
+- The launcher window no longer animates while a game runs.
+
+### Fixed
+
+- Dragging the selected mod to reorder the list no longer freezes GenLauncherGO.
+- GeneralsOnline is no longer missing from the game client list when it isn't installed. It now shows as unavailable.
+- Unavailable mod artwork no longer delays startup.
+- GenLauncherGO now starts offline when it can't load the mod catalog, instead of closing or getting stuck.
+- Closing the loading window early no longer leaves GenLauncherGO running in the background.
+- Updating a mod no longer replaces it with an empty folder when its files are missing from the server.
+- Downloads no longer get stuck when a server doesn't respond, and errors now say when the connection failed.
+- Paused downloads now say that they are paused.
+
 ## [1.4.2] - 2026-12-10
 
 ### Fixed
