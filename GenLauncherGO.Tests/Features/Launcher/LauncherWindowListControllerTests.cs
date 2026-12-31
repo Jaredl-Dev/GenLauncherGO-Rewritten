@@ -3,7 +3,10 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Styling;
+using Avalonia.Threading;
 using GenLauncherGO.Features.Launcher;
+using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Shared.Runtime;
@@ -154,6 +157,54 @@ public sealed class LauncherWindowListControllerTests
             fixture.RuntimeContext.Colors.GenLauncherActiveColor.Color.Should().Be(defaultActiveColor);
             Application.Current.Resources["GenLauncherActiveColor"].Should().BeSameAs(
                 fixture.RuntimeContext.Colors.GenLauncherActiveColor);
+        });
+    }
+
+    /// <summary>
+    ///     The list drops and restores the selection of a selected tile that moves. The window queues both changes, and
+    ///     applying one the list had already undone used to queue the next without end, which froze the launcher.
+    /// </summary>
+    [Fact]
+    public void MoveModInList_WhenTheModIsSelected_SettlesWithItStillSelected()
+    {
+        StaTestRunner.Run(() =>
+        {
+            const int EndlessLoopLimit = 20;
+            ControllerFixture fixture = CreateFixture();
+            ModificationViewModel selected = CreateTile("Selected", ModificationType.Mod);
+            fixture.ViewModel.ModsListSource.Add(selected);
+            fixture.ViewModel.ModsListSource.Add(CreateTile("Second", ModificationType.Mod));
+            fixture.ViewModel.ModsListSource.Add(CreateTile("Third", ModificationType.Mod));
+            MainWindow window = new();
+            fixture.ModsList.ItemContainerTheme = (ControlTheme)window.Resources["LauncherListBoxItemTheme"]!;
+            window.Content = fixture.ModsList;
+
+            try
+            {
+                window.Show();
+                fixture.ModsList.SelectedItem = selected;
+                Dispatcher.UIThread.RunJobs();
+                int selectionChanges = 0;
+                fixture.ModsList.SelectionChanged += (_, args) =>
+                {
+                    if (++selectionChanges < EndlessLoopLimit)
+                    {
+                        Dispatcher.UIThread.InvokeAsync(() =>
+                            fixture.Content.HandleModsListSelectionChangedAsync(args));
+                    }
+                };
+
+                fixture.ViewModel.MoveModInList(0, 2);
+                Dispatcher.UIThread.RunJobs();
+
+                selectionChanges.Should().BeLessThan(EndlessLoopLimit);
+                fixture.ModsList.SelectedItem.Should().BeSameAs(selected);
+                fixture.ViewModel.SelectedModifications.Should().Equal(selected);
+            }
+            finally
+            {
+                window.Close();
+            }
         });
     }
 

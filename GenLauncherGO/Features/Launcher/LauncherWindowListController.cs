@@ -168,11 +168,23 @@ internal sealed class LauncherWindowListController
 
         IReadOnlyList<ModificationViewModel> addedModifications = ResolveSelectionChange(e.AddedItems);
         IReadOnlyList<ModificationViewModel> removedModifications = ResolveSelectionChange(e.RemovedItems);
+        ModificationViewModel? addedModification = addedModifications.FirstOrDefault();
+
+        // The window queues these changes, so the list may have undone this one by now: moving the selected tile
+        // deselects and reselects it. Applying an undone change would change the selection back and queue the next
+        // one, without end.
+        var currentModification = _modsList.SelectedItem as ModificationViewModel;
+        bool isUndone = addedModification != null
+            ? !ReferenceEquals(addedModification, currentModification)
+            : removedModifications.Contains(currentModification);
+        if (isUndone)
+        {
+            return;
+        }
 
         ModificationViewModel? restoredSelection = _restoredSelection;
         _restoredSelection = null;
 
-        ModificationViewModel? addedModification = addedModifications.FirstOrDefault();
         if (addedModification != null && ReferenceEquals(addedModification, restoredSelection))
         {
             // The list reports the restored selection when it first shows that tile. Its theme is already applied and
