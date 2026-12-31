@@ -14,13 +14,11 @@ public sealed class LauncherApplicationCompositionTests
         LauncherRuntimeContext runtimeContext = new(
             TestLauncherPaths.CreateRuntimePathContext(paths),
             "1.0.0-test");
-        ILauncherPathResolver pathResolver = Substitute.For<ILauncherPathResolver>();
         ILauncherHostEnvironmentService hostEnvironmentService =
             Substitute.For<ILauncherHostEnvironmentService>();
 
         ServiceCollection services = LauncherApplicationHost.CreateServiceCollection(
             runtimeContext,
-            pathResolver,
             hostEnvironmentService,
             new FakeStringLocalizer());
 

@@ -1,23 +1,21 @@
 using System;
 using System.IO;
 using GenLauncherGO.Shared.IO;
-using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Startup;
+namespace GenLauncherGO.Shared.Runtime;
 
 /// <summary>
-///     Resolves and safely prepares standalone launcher-owned paths.
+///     Safely prepares the launcher-owned directories.
 /// </summary>
-internal sealed class FileSystemLauncherPathResolver : ILauncherPathResolver
+internal static class LauncherDirectories
 {
-    public LauncherStoragePaths Resolve(string executableDirectory)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(executableDirectory);
-
-        return new LauncherStoragePaths(executableDirectory);
-    }
-
-    public bool TryPrepareLauncherDirectories(LauncherStoragePaths paths)
+    /// <summary>
+    ///     Creates the shared launcher-owned directories and confirms the launcher can create files in its data folder.
+    /// </summary>
+    /// <returns>
+    ///     <see langword="false" /> when Windows denies creating the directories or files, so the launcher must move.
+    /// </returns>
+    public static bool TryPrepareLauncherDirectories(LauncherStoragePaths paths)
     {
         ArgumentNullException.ThrowIfNull(paths);
 
@@ -34,7 +32,10 @@ internal sealed class FileSystemLauncherPathResolver : ILauncherPathResolver
         return DirectoryWriteProbe.ProbeFileCreation(paths.DataDirectory) == DirectoryWriteAccess.Allowed;
     }
 
-    public void PrepareGameDirectories(LauncherPaths paths, bool cleanTemporaryDirectory)
+    /// <summary>
+    ///     Creates launcher-owned directories for one supported game and optionally clears its temporary files.
+    /// </summary>
+    public static void PrepareGameDirectories(LauncherPaths paths, bool cleanTemporaryDirectory)
     {
         ArgumentNullException.ThrowIfNull(paths);
 

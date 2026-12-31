@@ -29,20 +29,15 @@ public sealed class LauncherApplicationHostTests
     {
         using var directory = new TestDirectory();
         AvaloniaLauncherStringLocalizer localizer = new();
-        var hostEnvironment = new StubLauncherHostEnvironmentService();
+        var hostEnvironment = new StubLauncherHostEnvironmentService { ExecutableDirectory = directory.Path };
         var storagePaths = new LauncherStoragePaths(directory.Path);
         WriteUnversionedPreferences(storagePaths);
-        var pathResolver = new StubLauncherPathResolver
-        {
-            ResolvedPaths = storagePaths
-        };
         var startupDialogService = new RecordingStartupDialogService();
         var startupWorkflow = new StubStandaloneStartupWorkflow
         {
             LauncherLocationBlocked = true
         };
         StartUntilStopped(
-            pathResolver,
             hostEnvironment,
             localizer,
             startupDialogService,
@@ -50,7 +45,6 @@ public sealed class LauncherApplicationHostTests
 
         startupWorkflow.LocationChecks.Should().Be(1);
         startupWorkflow.RunCount.Should().Be(0);
-        pathResolver.TryPrepareLauncherDirectoriesCount.Should().Be(0);
         Directory.Exists(storagePaths.LogsDirectory).Should().BeFalse();
         File.ReadAllText(storagePaths.PreferencesFilePath).Should().Be(UnversionedPreferences);
         startupDialogService.Messages.Should().BeEmpty();
@@ -63,15 +57,11 @@ public sealed class LauncherApplicationHostTests
         AvaloniaLauncherStringLocalizer localizer = new();
         var storagePaths = new LauncherStoragePaths(directory.Path);
         WriteUnversionedPreferences(storagePaths);
+        using var denial = new DeniedFileCreationScope(storagePaths.DataDirectory);
         var startupDialogService = new RecordingStartupDialogService();
         var startupWorkflow = new StubStandaloneStartupWorkflow();
         StartUntilStopped(
-            new StubLauncherPathResolver
-            {
-                ResolvedPaths = storagePaths,
-                DataFolderWritable = false
-            },
-            new StubLauncherHostEnvironmentService(),
+            new StubLauncherHostEnvironmentService { ExecutableDirectory = directory.Path },
             localizer,
             startupDialogService,
             startupWorkflow);
@@ -93,8 +83,7 @@ public sealed class LauncherApplicationHostTests
         var storagePaths = new LauncherStoragePaths(directory.Path);
         WriteUnversionedPreferences(storagePaths);
         StartUntilStopped(
-            new StubLauncherPathResolver { ResolvedPaths = storagePaths },
-            new StubLauncherHostEnvironmentService(),
+            new StubLauncherHostEnvironmentService { ExecutableDirectory = directory.Path },
             new AvaloniaLauncherStringLocalizer(),
             new RecordingStartupDialogService(),
             new StubStandaloneStartupWorkflow());
@@ -109,13 +98,9 @@ public sealed class LauncherApplicationHostTests
         using var directory = new TestDirectory();
         var events = new List<string>();
         AvaloniaLauncherStringLocalizer localizer = new();
-        var pathResolver = new StubLauncherPathResolver
-        {
-            Events = events,
-            ResolvedPaths = new LauncherStoragePaths(directory.Path)
-        };
         var hostEnvironment = new StubLauncherHostEnvironmentService
         {
+            ExecutableDirectory = directory.Path,
             Events = events
         };
         var startupWorkflow = new StubStandaloneStartupWorkflow
@@ -123,16 +108,13 @@ public sealed class LauncherApplicationHostTests
             Events = events
         };
         StartUntilStopped(
-            pathResolver,
             hostEnvironment,
             localizer,
             new RecordingStartupDialogService(),
             startupWorkflow);
 
         events.Should().Equal(
-            "resolve-storage",
             "location",
-            "prepare-storage",
             "single-instance",
             "setup");
         startupWorkflow.LocationChecks.Should().Be(1);
@@ -145,23 +127,19 @@ public sealed class LauncherApplicationHostTests
         using var directory = new TestDirectory();
         var storagePaths = new LauncherStoragePaths(directory.Path);
         WriteUnversionedPreferences(storagePaths);
-        var pathResolver = new StubLauncherPathResolver
-        {
-            ResolvedPaths = storagePaths
-        };
         var hostEnvironment = new StubLauncherHostEnvironmentService
         {
+            ExecutableDirectory = directory.Path,
             SingleInstanceAcquired = false
         };
         var startupWorkflow = new StubStandaloneStartupWorkflow();
         StartUntilStopped(
-            pathResolver,
             hostEnvironment,
             new AvaloniaLauncherStringLocalizer(),
             new RecordingStartupDialogService(),
             startupWorkflow);
 
-        pathResolver.TryPrepareLauncherDirectoriesCount.Should().Be(1);
+        Directory.Exists(storagePaths.LogsDirectory).Should().BeTrue();
         hostEnvironment.ActivationCount.Should().Be(1);
         startupWorkflow.RunCount.Should().Be(0);
         File.ReadAllText(storagePaths.PreferencesFilePath).Should().Be(UnversionedPreferences);
@@ -175,18 +153,13 @@ public sealed class LauncherApplicationHostTests
             using var directory = new TestDirectory();
             var expectedException = new InvalidOperationException("Picker failed during setup.");
             AvaloniaLauncherStringLocalizer localizer = new();
-            var pathResolver = new StubLauncherPathResolver
-            {
-                ResolvedPaths = new LauncherStoragePaths(directory.Path)
-            };
             var startupDialogService = new RecordingStartupDialogService();
             var startupWorkflow = new StubStandaloneStartupWorkflow
             {
                 DispatcherException = expectedException
             };
             using LauncherApplicationHost host = new(
-                pathResolver,
-                new StubLauncherHostEnvironmentService(),
+                new StubLauncherHostEnvironmentService { ExecutableDirectory = directory.Path },
                 localizer,
                 startupDialogService,
                 startupWorkflow);
@@ -206,7 +179,6 @@ public sealed class LauncherApplicationHostTests
     ///     Starts the host as the app does, on the UI thread with a desktop lifetime, until a startup check stops it.
     /// </summary>
     private static void StartUntilStopped(
-        ILauncherPathResolver pathResolver,
         ILauncherHostEnvironmentService hostEnvironment,
         ILauncherStringLocalizer localizer,
         IStartupDialogService startupDialogService,
@@ -215,7 +187,6 @@ public sealed class LauncherApplicationHostTests
         StaTestRunner.Run(async () =>
         {
             using LauncherApplicationHost host = new(
-                pathResolver,
                 hostEnvironment,
                 localizer,
                 startupDialogService,
@@ -231,40 +202,11 @@ public sealed class LauncherApplicationHostTests
         File.WriteAllText(storagePaths.PreferencesFilePath, UnversionedPreferences);
     }
 
-    private sealed class StubLauncherPathResolver : ILauncherPathResolver
-    {
-        public List<string>? Events { get; init; }
-
-        public LauncherStoragePaths? ResolvedPaths { get; init; }
-
-        public bool DataFolderWritable { get; init; } = true;
-
-        public int TryPrepareLauncherDirectoriesCount { get; private set; }
-
-        public LauncherStoragePaths Resolve(string executableDirectory)
-        {
-            Events?.Add("resolve-storage");
-            return ResolvedPaths ??
-                   throw new InvalidOperationException("The standalone storage path could not be resolved.");
-        }
-
-        public bool TryPrepareLauncherDirectories(LauncherStoragePaths paths)
-        {
-            Events?.Add("prepare-storage");
-            TryPrepareLauncherDirectoriesCount++;
-            return DataFolderWritable;
-        }
-
-        public void PrepareGameDirectories(LauncherPaths paths, bool cleanTemporaryDirectory)
-        {
-        }
-    }
-
     private sealed class StubLauncherHostEnvironmentService : ILauncherHostEnvironmentService
     {
         public List<string>? Events { get; init; }
 
-        public string ExecutableDirectory { get; } = @"C:\Launcher";
+        public required string ExecutableDirectory { get; init; }
 
         public bool SingleInstanceAcquired { get; init; } = true;
 

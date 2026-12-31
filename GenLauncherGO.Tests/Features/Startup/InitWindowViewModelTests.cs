@@ -89,7 +89,6 @@ public sealed class InitWindowViewModelTests
             Substitute.For<IRemoteConnectionProbe>(),
             launchPreparation,
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, runElevated),
-            Substitute.For<ILauncherPathResolver>(),
             new FakeLauncherContentCatalog(),
             runtimeContext ?? TestLauncherRuntimeContext.Create(paths),
             new FakeStringLocalizer(),

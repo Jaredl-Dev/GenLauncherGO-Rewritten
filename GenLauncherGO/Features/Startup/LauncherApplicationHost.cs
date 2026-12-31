@@ -46,7 +46,6 @@ internal sealed class LauncherApplicationHost : IDisposable
 {
     private readonly IStartupDialogService _bootstrapStartupDialogService;
     private readonly ILauncherHostEnvironmentService _hostEnvironmentService;
-    private readonly ILauncherPathResolver _launcherPathResolver;
     private readonly IStandaloneStartupWorkflow? _standaloneStartupWorkflow;
     private readonly ILauncherStringLocalizer _stringLocalizer;
     private IClassicDesktopStyleApplicationLifetime? _desktopLifetime;
@@ -63,7 +62,6 @@ internal sealed class LauncherApplicationHost : IDisposable
 
     private LauncherApplicationHost(ILauncherStringLocalizer stringLocalizer)
         : this(
-            new FileSystemLauncherPathResolver(),
             new WindowsLauncherHostEnvironmentService(),
             stringLocalizer,
             new AvaloniaStartupDialogService(
@@ -73,13 +71,11 @@ internal sealed class LauncherApplicationHost : IDisposable
     }
 
     internal LauncherApplicationHost(
-        ILauncherPathResolver launcherPathResolver,
         ILauncherHostEnvironmentService hostEnvironmentService,
         ILauncherStringLocalizer stringLocalizer,
         IStartupDialogService bootstrapStartupDialogService,
         IStandaloneStartupWorkflow? standaloneStartupWorkflow = null)
     {
-        _launcherPathResolver = launcherPathResolver ?? throw new ArgumentNullException(nameof(launcherPathResolver));
         _hostEnvironmentService = hostEnvironmentService ??
                                   throw new ArgumentNullException(nameof(hostEnvironmentService));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
@@ -114,7 +110,7 @@ internal sealed class LauncherApplicationHost : IDisposable
         ServiceProvider? bootstrapProvider = null;
         try
         {
-            LauncherStoragePaths storagePaths = ResolveStandaloneStorage();
+            LauncherStoragePaths storagePaths = new(_hostEnvironmentService.GetLauncherRootDirectory());
             bootstrapProvider = CreateBootstrapServiceProvider(storagePaths);
             ILauncherPreferencesService preferencesService =
                 bootstrapProvider.GetRequiredService<ILauncherPreferencesService>();
@@ -174,7 +170,7 @@ internal sealed class LauncherApplicationHost : IDisposable
                     return false;
                 }
 
-                if (!_launcherPathResolver.TryPrepareLauncherDirectories(storagePaths))
+                if (!LauncherDirectories.TryPrepareLauncherDirectories(storagePaths))
                 {
                     await _bootstrapStartupDialogService.ShowMessageAsync(
                         _stringLocalizer["LauncherFolderNotWritable"],
@@ -226,12 +222,6 @@ internal sealed class LauncherApplicationHost : IDisposable
                ?? LauncherApplicationDefaults.UnavailableLauncherVersion;
     }
 
-    private LauncherStoragePaths ResolveStandaloneStorage()
-    {
-        string launcherRootDirectory = _hostEnvironmentService.GetLauncherRootDirectory();
-        return _launcherPathResolver.Resolve(launcherRootDirectory);
-    }
-
     private ServiceProvider CreateBootstrapServiceProvider(LauncherStoragePaths storagePaths)
     {
         ServiceCollection services = [];
@@ -279,7 +269,6 @@ internal sealed class LauncherApplicationHost : IDisposable
 
         ServiceCollection services = CreateServiceCollection(
             _runtimeContext,
-            _launcherPathResolver,
             _hostEnvironmentService,
             _stringLocalizer,
             enableDiagnosticLogging);
@@ -297,13 +286,11 @@ internal sealed class LauncherApplicationHost : IDisposable
     /// </summary>
     internal static ServiceCollection CreateServiceCollection(
         LauncherRuntimeContext runtimeContext,
-        ILauncherPathResolver launcherPathResolver,
         ILauncherHostEnvironmentService hostEnvironmentService,
         ILauncherStringLocalizer stringLocalizer,
         bool enableDiagnosticLogging = false)
     {
         ArgumentNullException.ThrowIfNull(runtimeContext);
-        ArgumentNullException.ThrowIfNull(launcherPathResolver);
         ArgumentNullException.ThrowIfNull(hostEnvironmentService);
         ArgumentNullException.ThrowIfNull(stringLocalizer);
 
@@ -354,7 +341,6 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<LauncherCatalogImageCache>();
         services.AddSingleton<LauncherLocalContentReconciler>();
         services.AddSingleton<ILauncherContentCatalog, LauncherContentCatalogService>();
-        services.AddSingleton(launcherPathResolver);
         services.AddSingleton(hostEnvironmentService);
         services.AddSingleton<IGameInstallationService, WindowsGameInstallationService>();
         services.AddSingleton(runtimeContext);

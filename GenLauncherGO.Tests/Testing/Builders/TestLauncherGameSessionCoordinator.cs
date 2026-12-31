@@ -7,7 +7,6 @@ using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
@@ -38,7 +37,6 @@ internal static class TestLauncherGameSessionCoordinator
             runtimeContext,
             preferencesService,
             new FakeGameInstallationService(),
-            Substitute.For<ILauncherPathResolver>(),
             launchPreparationService,
             new GameFolderWriteAccess(NullLogger<GameFolderWriteAccess>.Instance, resolvedRunElevated),
             Substitute.For<IRemoteConnectionProbe>(),

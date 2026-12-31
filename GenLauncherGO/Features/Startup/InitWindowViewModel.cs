@@ -20,8 +20,6 @@ internal sealed class InitWindowViewModel
 
     private readonly ILaunchPreparationService _launchPreparationService;
 
-    private readonly ILauncherPathResolver _launcherPathResolver;
-
     private readonly LauncherRuntimeContext _runtimeContext;
 
     private readonly IStartupDialogService _startupDialogService;
@@ -34,7 +32,6 @@ internal sealed class InitWindowViewModel
         IRemoteConnectionProbe connectionProbe,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,
-        ILauncherPathResolver launcherPathResolver,
         ILauncherContentCatalog catalog,
         LauncherRuntimeContext runtimeContext,
         ILauncherStringLocalizer stringLocalizer,
@@ -45,7 +42,6 @@ internal sealed class InitWindowViewModel
                                     throw new ArgumentNullException(nameof(launchPreparationService));
         _gameFolderWriteAccess = gameFolderWriteAccess ??
                                  throw new ArgumentNullException(nameof(gameFolderWriteAccess));
-        _launcherPathResolver = launcherPathResolver ?? throw new ArgumentNullException(nameof(launcherPathResolver));
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
         _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
         _stringLocalizer = stringLocalizer ?? throw new ArgumentNullException(nameof(stringLocalizer));
@@ -90,7 +86,7 @@ internal sealed class InitWindowViewModel
         // Nothing before the catalog needs the answer, so the check runs while the folders are prepared.
         Task<bool> connectionCheck = CheckConnectionAsync();
 
-        await Task.Run(() => _launcherPathResolver.PrepareGameDirectories(paths, true));
+        await Task.Run(() => LauncherDirectories.PrepareGameDirectories(paths, true));
 
         // Recovery writes to the game folder, so a folder the launcher cannot change must stop startup before it.
         if (!await RetryUntilSucceededAsync(

@@ -7,7 +7,6 @@ using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Launching.Deployment;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Startup;
 using GenLauncherGO.Features.Startup.Installations;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
@@ -34,7 +33,6 @@ internal sealed class LauncherGameSessionCoordinator
     private readonly ILaunchPreparationService _launchPreparationService;
     private readonly ILogger<LauncherGameSessionCoordinator> _logger;
     private readonly LauncherPackageActivityService _packageActivityService;
-    private readonly ILauncherPathResolver _pathResolver;
     private readonly ILauncherPreferencesService _preferencesService;
     private readonly LauncherRuntimeContext _runtimeContext;
     private readonly ILauncherStringLocalizer _stringLocalizer;
@@ -43,7 +41,6 @@ internal sealed class LauncherGameSessionCoordinator
         LauncherRuntimeContext runtimeContext,
         ILauncherPreferencesService preferencesService,
         IGameInstallationService installationService,
-        ILauncherPathResolver pathResolver,
         ILaunchPreparationService launchPreparationService,
         GameFolderWriteAccess gameFolderWriteAccess,
         IRemoteConnectionProbe connectionProbe,
@@ -57,7 +54,6 @@ internal sealed class LauncherGameSessionCoordinator
         _runtimeContext = runtimeContext ?? throw new ArgumentNullException(nameof(runtimeContext));
         _preferencesService = preferencesService ?? throw new ArgumentNullException(nameof(preferencesService));
         _installationService = installationService ?? throw new ArgumentNullException(nameof(installationService));
-        _pathResolver = pathResolver ?? throw new ArgumentNullException(nameof(pathResolver));
         _launchPreparationService = launchPreparationService ??
                                     throw new ArgumentNullException(nameof(launchPreparationService));
         _gameFolderWriteAccess = gameFolderWriteAccess ??
@@ -198,7 +194,7 @@ internal sealed class LauncherGameSessionCoordinator
                 throw new InvalidOperationException(_stringLocalizer["GameSwitchRecoveryFailed"]);
             }
 
-            _pathResolver.PrepareGameDirectories(newPaths, true);
+            LauncherDirectories.PrepareGameDirectories(newPaths, true);
             _runtimeContext.RuntimePaths.SwitchActive(newPaths);
             switched = true;
 

@@ -72,7 +72,6 @@ public sealed class LauncherContentCatalogServiceTests
         LauncherRuntimeContext runtime = new(TestLauncherPaths.CreateRuntimePathContext(paths), "1.0.0-test");
         ServiceCollection services = LauncherApplicationHost.CreateServiceCollection(
             runtime,
-            Substitute.For<ILauncherPathResolver>(),
             Substitute.For<ILauncherHostEnvironmentService>(),
             new FakeStringLocalizer());
         services.AddSingleton(reader);
