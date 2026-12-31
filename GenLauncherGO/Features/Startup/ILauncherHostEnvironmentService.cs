@@ -20,13 +20,12 @@ internal interface ILauncherHostEnvironmentService
     string GetLauncherRootDirectory();
 
     /// <summary>
-    ///     Attempts to start a replacement instance of the current launcher process.
+    ///     Starts a replacement instance of the current launcher process, or throws when Windows does not start one.
     /// </summary>
     /// <param name="asAdministrator">
-    ///     <see langword="true" /> to have Windows ask for elevation; declining the prompt is reported as a failure.
+    ///     <see langword="true" /> to have Windows ask for elevation; declining the prompt throws.
     /// </param>
-    /// <returns><see langword="true" /> when the replacement process started; failures are logged.</returns>
-    bool TryRestartCurrentProcess(bool asAdministrator);
+    void RestartCurrentProcess(bool asAdministrator);
 
     /// <summary>
     ///     Attempts to acquire the launcher single-instance guard; the returned guard reports whether startup may continue.

@@ -4,8 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 using Velopack.Locators;
 
 namespace GenLauncherGO.Features.Startup;
@@ -15,18 +13,6 @@ namespace GenLauncherGO.Features.Startup;
 /// </summary>
 internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvironmentService
 {
-    private readonly ILogger<WindowsLauncherHostEnvironmentService> _logger;
-
-    public WindowsLauncherHostEnvironmentService()
-        : this(NullLogger<WindowsLauncherHostEnvironmentService>.Instance)
-    {
-    }
-
-    public WindowsLauncherHostEnvironmentService(ILogger<WindowsLauncherHostEnvironmentService> logger)
-    {
-        _logger = logger;
-    }
-
     public void ActivateCurrentProcessWindow()
     {
         using var currentProcess = Process.GetCurrentProcess();
@@ -36,7 +22,6 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
 
         if (windowHandle == IntPtr.Zero)
         {
-            _logger.LogDebug("No existing launcher window was available to activate.");
             return;
         }
 
@@ -68,41 +53,21 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
         return Path.GetDirectoryName(executablePath) ?? AppContext.BaseDirectory;
     }
 
-    public bool TryRestartCurrentProcess(bool asAdministrator)
+    public void RestartCurrentProcess(bool asAdministrator)
     {
-        try
+        string? executablePath = ResolveProcessPath();
+        if (string.IsNullOrWhiteSpace(executablePath))
         {
-            string? executablePath = ResolveProcessPath();
-            if (string.IsNullOrWhiteSpace(executablePath))
-            {
-                _logger.LogError("The launcher executable path could not be resolved.");
-                return false;
-            }
-
-            var process = Process.Start(new ProcessStartInfo
-            {
-                FileName = executablePath,
-                WorkingDirectory = Path.GetDirectoryName(executablePath) ?? AppContext.BaseDirectory,
-                UseShellExecute = true,
-                Verb = asAdministrator ? "runas" : string.Empty
-            });
-            if (process == null)
-            {
-                _logger.LogError("Windows did not start the replacement launcher process.");
-                return false;
-            }
-
-            process.Dispose();
-            _logger.LogInformation(
-                "Started a replacement launcher process for restart. As administrator: {AsAdministrator}.",
-                asAdministrator);
-            return true;
+            throw new InvalidOperationException("The launcher executable path could not be resolved.");
         }
-        catch (Exception exception)
+
+        using Process process = Process.Start(new ProcessStartInfo
         {
-            _logger.LogError(exception, "Could not start a replacement launcher process.");
-            return false;
-        }
+            FileName = executablePath,
+            WorkingDirectory = Path.GetDirectoryName(executablePath) ?? AppContext.BaseDirectory,
+            UseShellExecute = true,
+            Verb = asAdministrator ? "runas" : string.Empty
+        }) ?? throw new InvalidOperationException("Windows did not start the replacement launcher process.");
     }
 
     public ILauncherSingleInstanceGuard TryAcquireSingleInstance(string instanceName, TimeSpan retryDelay)

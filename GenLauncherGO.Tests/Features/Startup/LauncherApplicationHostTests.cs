@@ -213,8 +213,6 @@ public sealed class LauncherApplicationHostTests
 
         public int ActivationCount { get; private set; }
 
-        public int RestartCount { get; private set; }
-
         /// <summary>
         ///     How often the acquired single-instance guard was disposed, which the launcher only does immediately
         ///     before starting its replacement process.
@@ -231,10 +229,8 @@ public sealed class LauncherApplicationHostTests
             return ExecutableDirectory;
         }
 
-        public bool TryRestartCurrentProcess(bool asAdministrator)
+        public void RestartCurrentProcess(bool asAdministrator)
         {
-            RestartCount++;
-            return true;
         }
 
         public ILauncherSingleInstanceGuard TryAcquireSingleInstance(string instanceName, TimeSpan retryDelay)

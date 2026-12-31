@@ -72,16 +72,10 @@ public sealed class LauncherShutdownCoordinatorTests
                 return updateHandoffSucceeded;
             });
         ILauncherHostEnvironmentService hostEnvironmentService = Substitute.For<ILauncherHostEnvironmentService>();
-        hostEnvironmentService.TryRestartCurrentProcess(false).Returns(_ =>
-        {
-            events.Add("normal-restart");
-            return true;
-        });
-        hostEnvironmentService.TryRestartCurrentProcess(true).Returns(_ =>
-        {
-            events.Add("administrator-restart");
-            return true;
-        });
+        hostEnvironmentService.When(service => service.RestartCurrentProcess(false))
+            .Do(_ => events.Add("normal-restart"));
+        hostEnvironmentService.When(service => service.RestartCurrentProcess(true))
+            .Do(_ => events.Add("administrator-restart"));
         LauncherRuntimeContext runtimeContext = TestLauncherRuntimeContext.Create();
         runtimeContext.GameFolderRecovered = true;
 
