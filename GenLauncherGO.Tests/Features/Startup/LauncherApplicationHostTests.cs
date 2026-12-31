@@ -25,7 +25,7 @@ public sealed class LauncherApplicationHostTests
         """;
 
     [Fact]
-    public async Task RunWhenLauncher_IsInsideGameStopsBeforeWritingStandaloneStorageAsync()
+    public void RunWhenLauncher_IsInsideGameStopsBeforeWritingStandaloneStorage()
     {
         using var directory = new TestDirectory();
         AvaloniaLauncherStringLocalizer localizer = new();
@@ -41,14 +41,12 @@ public sealed class LauncherApplicationHostTests
         {
             LauncherLocationBlocked = true
         };
-        using LauncherApplicationHost host = new(
+        StartUntilStopped(
             pathResolver,
             hostEnvironment,
             localizer,
             startupDialogService,
             startupWorkflow);
-
-        await host.RunAsync();
 
         startupWorkflow.LocationChecks.Should().Be(1);
         startupWorkflow.RunCount.Should().Be(0);
@@ -59,7 +57,7 @@ public sealed class LauncherApplicationHostTests
     }
 
     [Fact]
-    public async Task RunWhenLauncherFolder_IsNotWritable_ExplainsAndStopsBeforeSetupAsync()
+    public void RunWhenLauncherFolder_IsNotWritable_ExplainsAndStopsBeforeSetup()
     {
         using var directory = new TestDirectory();
         AvaloniaLauncherStringLocalizer localizer = new();
@@ -67,7 +65,7 @@ public sealed class LauncherApplicationHostTests
         WriteUnversionedPreferences(storagePaths);
         var startupDialogService = new RecordingStartupDialogService();
         var startupWorkflow = new StubStandaloneStartupWorkflow();
-        using LauncherApplicationHost host = new(
+        StartUntilStopped(
             new StubLauncherPathResolver
             {
                 ResolvedPaths = storagePaths,
@@ -77,8 +75,6 @@ public sealed class LauncherApplicationHostTests
             localizer,
             startupDialogService,
             startupWorkflow);
-
-        await host.RunAsync();
 
         startupDialogService.TitledMessages.Should().Equal(
             (localizer["LauncherFolderNotWritable"],
@@ -91,26 +87,24 @@ public sealed class LauncherApplicationHostTests
     }
 
     [Fact]
-    public async Task Run_SavesConvertedPreferencesOnceStartupChecksPassAsync()
+    public void Run_SavesConvertedPreferencesOnceStartupChecksPass()
     {
         using var directory = new TestDirectory();
         var storagePaths = new LauncherStoragePaths(directory.Path);
         WriteUnversionedPreferences(storagePaths);
-        using LauncherApplicationHost host = new(
+        StartUntilStopped(
             new StubLauncherPathResolver { ResolvedPaths = storagePaths },
             new StubLauncherHostEnvironmentService(),
             new AvaloniaLauncherStringLocalizer(),
             new RecordingStartupDialogService(),
             new StubStandaloneStartupWorkflow());
 
-        await host.RunAsync();
-
         File.ReadAllText(storagePaths.PreferencesFilePath).Should()
             .Contain($"SchemaVersion: {LauncherPreferencesDocument.CurrentSchemaVersion}");
     }
 
     [Fact]
-    public async Task Run_UsesInjectedWorkflowInStandaloneStartupOrderAsync()
+    public void Run_UsesInjectedWorkflowInStandaloneStartupOrder()
     {
         using var directory = new TestDirectory();
         var events = new List<string>();
@@ -128,14 +122,12 @@ public sealed class LauncherApplicationHostTests
         {
             Events = events
         };
-        using LauncherApplicationHost host = new(
+        StartUntilStopped(
             pathResolver,
             hostEnvironment,
             localizer,
             new RecordingStartupDialogService(),
             startupWorkflow);
-
-        await host.RunAsync();
 
         events.Should().Equal(
             "resolve-storage",
@@ -148,7 +140,7 @@ public sealed class LauncherApplicationHostTests
     }
 
     [Fact]
-    public async Task RunWhenAnotherInstanceOwnsGuard_ActivatesExistingWindowAndSkipsSetupAsync()
+    public void RunWhenAnotherInstanceOwnsGuard_ActivatesExistingWindowAndSkipsSetup()
     {
         using var directory = new TestDirectory();
         var storagePaths = new LauncherStoragePaths(directory.Path);
@@ -162,14 +154,12 @@ public sealed class LauncherApplicationHostTests
             SingleInstanceAcquired = false
         };
         var startupWorkflow = new StubStandaloneStartupWorkflow();
-        using LauncherApplicationHost host = new(
+        StartUntilStopped(
             pathResolver,
             hostEnvironment,
             new AvaloniaLauncherStringLocalizer(),
             new RecordingStartupDialogService(),
             startupWorkflow);
-
-        await host.RunAsync();
 
         pathResolver.TryPrepareLauncherDirectoriesCount.Should().Be(1);
         hostEnvironment.ActivationCount.Should().Be(1);
@@ -209,6 +199,29 @@ public sealed class LauncherApplicationHostTests
             started.Should().BeFalse();
             startupDialogService.Messages.Should()
                 .ContainSingle(message => message.Contains(expectedException.Message, StringComparison.Ordinal));
+        });
+    }
+
+    /// <summary>
+    ///     Starts the host as the app does, on the UI thread with a desktop lifetime, until a startup check stops it.
+    /// </summary>
+    private static void StartUntilStopped(
+        ILauncherPathResolver pathResolver,
+        ILauncherHostEnvironmentService hostEnvironment,
+        ILauncherStringLocalizer localizer,
+        IStartupDialogService startupDialogService,
+        IStandaloneStartupWorkflow startupWorkflow)
+    {
+        StaTestRunner.Run(async () =>
+        {
+            using LauncherApplicationHost host = new(
+                pathResolver,
+                hostEnvironment,
+                localizer,
+                startupDialogService,
+                startupWorkflow);
+
+            await host.StartAsync(Substitute.For<IClassicDesktopStyleApplicationLifetime>());
         });
     }
 

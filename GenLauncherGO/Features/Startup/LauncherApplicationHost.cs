@@ -109,44 +109,7 @@ internal sealed class LauncherApplicationHost : IDisposable
     public Task<bool> StartAsync(IClassicDesktopStyleApplicationLifetime desktop)
     {
         ArgumentNullException.ThrowIfNull(desktop);
-        return StartCoreAsync(desktop);
-    }
-
-    /// <summary>
-    ///     Runs startup without a desktop lifetime for focused host tests that stop before opening a window.
-    /// </summary>
-    internal Task RunAsync()
-    {
-        return StartCoreAsync(null);
-    }
-
-    /// <summary>
-    ///     Restores transient launch state and performs a requested restart before the desktop lifetime exits.
-    /// </summary>
-    public void Shutdown()
-    {
-        if (_shutdownRequested)
-        {
-            return;
-        }
-
-        _shutdownRequested = true;
-        if (_serviceProvider == null || _runtimeContext == null)
-        {
-            return;
-        }
-
-        GetRequiredService<LauncherShutdownCoordinator>().Shutdown(
-            GetRequiredService<LauncherRestartCoordinator>().RestartKind,
-            ReleaseSingleInstance);
-    }
-
-    private Task<bool> StartCoreAsync(IClassicDesktopStyleApplicationLifetime? desktop)
-    {
-        if (desktop != null)
-        {
-            AttachDispatcherExceptionBoundary(desktop);
-        }
+        AttachDispatcherExceptionBoundary(desktop);
 
         ServiceProvider? bootstrapProvider = null;
         try
@@ -174,8 +137,29 @@ internal sealed class LauncherApplicationHost : IDisposable
         }
     }
 
+    /// <summary>
+    ///     Restores transient launch state and performs a requested restart before the desktop lifetime exits.
+    /// </summary>
+    public void Shutdown()
+    {
+        if (_shutdownRequested)
+        {
+            return;
+        }
+
+        _shutdownRequested = true;
+        if (_serviceProvider == null || _runtimeContext == null)
+        {
+            return;
+        }
+
+        GetRequiredService<LauncherShutdownCoordinator>().Shutdown(
+            GetRequiredService<LauncherRestartCoordinator>().RestartKind,
+            ReleaseSingleInstance);
+    }
+
     private async Task<bool> ContinueStartupAsync(
-        IClassicDesktopStyleApplicationLifetime? desktop,
+        IClassicDesktopStyleApplicationLifetime desktop,
         LauncherStoragePaths storagePaths,
         ServiceProvider bootstrapProvider,
         ILauncherPreferencesService preferencesService,
@@ -219,12 +203,6 @@ internal sealed class LauncherApplicationHost : IDisposable
 
                 InitializeRuntimeContext(storagePaths, startup);
                 InitializeServices(preferencesService.Current.Shared.EnableDiagnosticLogging);
-
-                if (desktop == null)
-                {
-                    throw new InvalidOperationException(
-                        "The Avalonia desktop lifetime is required to show the launcher window.");
-                }
 
                 InitWindow initWindow = GetRequiredService<InitWindow>();
                 initWindow.WindowStartupLocation = WindowStartupLocation.CenterScreen;
