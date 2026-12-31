@@ -16,9 +16,6 @@ namespace GenLauncherGO.Features.Startup;
 internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvironmentService
 {
     private readonly ILogger<WindowsLauncherHostEnvironmentService> _logger;
-    private readonly Func<string?> _packagedRootDirectoryResolver;
-    private readonly Func<string?> _processPathResolver;
-    private readonly Action<TimeSpan> _waitBeforeSingleInstanceRetry;
 
     public WindowsLauncherHostEnvironmentService()
         : this(NullLogger<WindowsLauncherHostEnvironmentService>.Instance)
@@ -26,20 +23,8 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
     }
 
     public WindowsLauncherHostEnvironmentService(ILogger<WindowsLauncherHostEnvironmentService> logger)
-        : this(logger, Thread.Sleep, ResolveProcessPath, ResolvePackagedRootDirectory)
-    {
-    }
-
-    internal WindowsLauncherHostEnvironmentService(
-        ILogger<WindowsLauncherHostEnvironmentService> logger,
-        Action<TimeSpan> waitBeforeSingleInstanceRetry,
-        Func<string?>? processPathResolver = null,
-        Func<string?>? packagedRootDirectoryResolver = null)
     {
         _logger = logger;
-        _waitBeforeSingleInstanceRetry = waitBeforeSingleInstanceRetry;
-        _processPathResolver = processPathResolver ?? ResolveProcessPath;
-        _packagedRootDirectoryResolver = packagedRootDirectoryResolver ?? ResolvePackagedRootDirectory;
     }
 
     public void ActivateCurrentProcessWindow()
@@ -65,13 +50,15 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
 
     public string GetLauncherRootDirectory()
     {
-        string? packagedRootDirectory = _packagedRootDirectoryResolver();
+        return SelectLauncherRootDirectory(ResolvePackagedRootDirectory(), ResolveProcessPath());
+    }
+
+    internal static string SelectLauncherRootDirectory(string? packagedRootDirectory, string? executablePath)
+    {
         if (!string.IsNullOrWhiteSpace(packagedRootDirectory))
         {
             return packagedRootDirectory;
         }
-
-        string? executablePath = _processPathResolver();
 
         if (string.IsNullOrWhiteSpace(executablePath))
         {
@@ -85,7 +72,7 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
     {
         try
         {
-            string? executablePath = _processPathResolver();
+            string? executablePath = ResolveProcessPath();
             if (string.IsNullOrWhiteSpace(executablePath))
             {
                 _logger.LogError("The launcher executable path could not be resolved.");
@@ -132,7 +119,7 @@ internal sealed class WindowsLauncherHostEnvironmentService : ILauncherHostEnvir
         mutex.Dispose();
         if (retryDelay > TimeSpan.Zero)
         {
-            _waitBeforeSingleInstanceRetry(retryDelay);
+            Thread.Sleep(retryDelay);
         }
 
         mutex = new Mutex(true, instanceName, out createdNew);
