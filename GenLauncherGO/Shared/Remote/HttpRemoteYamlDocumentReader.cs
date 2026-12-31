@@ -12,7 +12,7 @@ namespace GenLauncherGO.Shared.Remote;
 /// <summary>
 ///     Reads YAML documents over HTTP.
 /// </summary>
-internal sealed class HttpRemoteYamlDocumentReader : IRemoteYamlDocumentReader
+internal sealed class HttpRemoteYamlDocumentReader
 {
     private static readonly HttpClient _sharedHttpClient =
         SharedHttpClientFactory.Create(TimeSpan.FromSeconds(60));

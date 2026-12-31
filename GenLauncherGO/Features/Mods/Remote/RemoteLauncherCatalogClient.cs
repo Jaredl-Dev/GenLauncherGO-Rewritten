@@ -21,10 +21,10 @@ internal sealed class RemoteLauncherCatalogClient
 
     private readonly ILogger<RemoteLauncherCatalogClient> _logger;
 
-    private readonly IRemoteYamlDocumentReader _yamlDocumentReader;
+    private readonly HttpRemoteYamlDocumentReader _yamlDocumentReader;
 
     public RemoteLauncherCatalogClient(
-        IRemoteYamlDocumentReader yamlDocumentReader,
+        HttpRemoteYamlDocumentReader yamlDocumentReader,
         ILogger<RemoteLauncherCatalogClient> logger)
     {
         _yamlDocumentReader = yamlDocumentReader;

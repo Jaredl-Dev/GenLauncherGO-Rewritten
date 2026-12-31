@@ -16,13 +16,13 @@ internal sealed class ManagedPackageSourceResolver
 {
     private readonly Dictionary<CacheKey, PackageSource> _sourceCache = [];
     private readonly Lock _cacheSync = new();
-    private readonly IDownloadFileMetadataReader _downloadFileMetadataReader;
+    private readonly HttpDownloadFileMetadataReader _downloadFileMetadataReader;
     private readonly ILogger<ManagedPackageSourceResolver> _logger;
-    private readonly IS3ObjectManifestReader _s3ObjectManifestReader;
+    private readonly S3ObjectManifestReader _s3ObjectManifestReader;
 
     public ManagedPackageSourceResolver(
-        IDownloadFileMetadataReader downloadFileMetadataReader,
-        IS3ObjectManifestReader s3ObjectManifestReader,
+        HttpDownloadFileMetadataReader downloadFileMetadataReader,
+        S3ObjectManifestReader s3ObjectManifestReader,
         ILogger<ManagedPackageSourceResolver> logger)
     {
         _downloadFileMetadataReader = downloadFileMetadataReader;

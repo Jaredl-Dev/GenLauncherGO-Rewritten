@@ -1,3 +1,4 @@
+using System.Net.Http;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods.Packages;
@@ -33,14 +34,15 @@ internal static class TestLaunchContentIntegrityCoordinator
     public static FileSystemLaunchContentIntegrityResolutionService CreateResolutionService()
     {
         IResumableFileDownloader fileDownloader = Substitute.For<IResumableFileDownloader>();
+        HttpClient httpClient = new(new QueueHttpMessageHandler());
         Md5FileHashService fileHashService = new();
         return new FileSystemLaunchContentIntegrityResolutionService(
             new FileSystemContentIntegrityService(
                 new AtomicFileWriter(),
                 NullLogger<FileSystemContentIntegrityService>.Instance),
             new ManagedPackageSourceResolver(
-                Substitute.For<IDownloadFileMetadataReader>(),
-                Substitute.For<IS3ObjectManifestReader>(),
+                new HttpDownloadFileMetadataReader(httpClient),
+                new S3ObjectManifestReader(httpClient, NullLogger<S3ObjectManifestReader>.Instance),
                 NullLogger<ManagedPackageSourceResolver>.Instance),
             new S3PackageUpdater(fileDownloader, fileHashService, NullLogger<S3PackageUpdater>.Instance),
             new SingleFilePackageUpdater(

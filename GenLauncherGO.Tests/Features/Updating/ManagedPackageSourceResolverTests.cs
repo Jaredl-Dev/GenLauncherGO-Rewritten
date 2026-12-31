@@ -1,5 +1,8 @@
 using System;
+using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
@@ -18,14 +21,19 @@ public sealed class ManagedPackageSourceResolverTests
         Uri downloadUri = new("https://example.test/sample.gib");
         LauncherContentVersion version = TestLauncherContent.Version(
             simpleDownloadLink: downloadUri.AbsoluteUri);
-        IDownloadFileMetadataReader metadataReader = Substitute.For<IDownloadFileMetadataReader>();
-        metadataReader.ReadMetadataAsync(downloadUri, Arg.Any<CancellationToken>())
-            .Returns(
-                Task.FromException<DownloadFileMetadata>(new HttpRequestException("Transient failure")),
-                Task.FromResult(new DownloadFileMetadata(downloadUri, "sample.gib", 6)));
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => throw new HttpRequestException("Transient failure"));
+        handler.Enqueue(_ =>
+        {
+            HttpResponseMessage response = new(HttpStatusCode.OK) { Content = new ByteArrayContent(new byte[6]) };
+            response.Content.Headers.ContentDisposition =
+                new ContentDispositionHeaderValue("attachment") { FileName = "sample.gib" };
+            return response;
+        });
+        using HttpClient httpClient = new(handler);
         ManagedPackageSourceResolver resolver = new(
-            metadataReader,
-            Substitute.For<IS3ObjectManifestReader>(),
+            new HttpDownloadFileMetadataReader(httpClient),
+            new S3ObjectManifestReader(httpClient, NullLogger<S3ObjectManifestReader>.Instance),
             NullLogger<ManagedPackageSourceResolver>.Instance);
 
         long? first = await resolver.GetTotalBytesAsync(version, CancellationToken.None);
@@ -33,6 +41,6 @@ public sealed class ManagedPackageSourceResolverTests
 
         first.Should().BeNull();
         second.Should().Be(6);
-        await metadataReader.Received(2).ReadMetadataAsync(downloadUri, Arg.Any<CancellationToken>());
+        handler.Requests.Select(request => request.RequestUri).Should().Equal(downloadUri, downloadUri);
     }
 }

@@ -1,6 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
+using System.Linq;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
@@ -19,8 +19,9 @@ public sealed class LauncherContentCatalogServiceTests
         using TestDirectory directory = new();
         LauncherPaths paths = TestLauncherPaths.Create(directory);
         LauncherContentVersion version = InstallVersion(paths);
-        RecordingUnavailableYamlReader reader = new();
-        using ServiceProvider provider = CreateProvider(paths, reader);
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => throw new HttpRequestException("The remote catalog is unavailable."));
+        using ServiceProvider provider = CreateProvider(paths, handler);
         ILauncherContentCatalog catalog = provider.GetRequiredService<ILauncherContentCatalog>();
 
         await catalog.InitDataAsync(paths, TestContext.Current.CancellationToken);
@@ -37,13 +38,18 @@ public sealed class LauncherContentCatalogServiceTests
         LauncherPaths paths = TestLauncherPaths.Create(directory);
         LauncherContentVersion version = InstallVersion(paths);
         using CancellationTokenSource cancellation = new();
-        RecordingUnavailableYamlReader reader = new();
-        using ServiceProvider provider = CreateProvider(paths, reader);
+        QueueHttpMessageHandler handler = new();
+        handler.Enqueue(_ => throw new HttpRequestException("The remote catalog is unavailable."));
+        handler.Enqueue(_ =>
+        {
+            cancellation.Cancel();
+            throw new OperationCanceledException(cancellation.Token);
+        });
+        using ServiceProvider provider = CreateProvider(paths, handler);
         ILauncherContentCatalog catalog = provider.GetRequiredService<ILauncherContentCatalog>();
         await catalog.InitDataAsync(paths, TestContext.Current.CancellationToken);
         LauncherContent selected = catalog.Data.FindContent(version.ContentKey)!;
         selected.IsSelected = true;
-        reader.OnRequest = cancellation.Cancel;
 
         Func<Task> act = () => catalog.InitDataAsync(paths, cancellation.Token);
 
@@ -51,7 +57,7 @@ public sealed class LauncherContentCatalogServiceTests
         catalog.Data.GetSelectedMod().Should().BeSameAs(selected);
         catalog.Data.FindContent(version.ContentKey).Should().BeSameAs(selected);
         Uri catalogUri = LauncherApplicationDefaults.GetCatalogUri(paths.Game);
-        reader.Requests.Should().Equal(catalogUri, catalogUri);
+        handler.Requests.Select(request => request.RequestUri).Should().Equal(catalogUri, catalogUri);
     }
 
     private static LauncherContentVersion InstallVersion(LauncherPaths paths)
@@ -61,29 +67,14 @@ public sealed class LauncherContentCatalogServiceTests
         return version;
     }
 
-    private static ServiceProvider CreateProvider(LauncherPaths paths, IRemoteYamlDocumentReader reader)
+    private static ServiceProvider CreateProvider(LauncherPaths paths, QueueHttpMessageHandler handler)
     {
         LauncherRuntimeContext runtime = new(TestLauncherPaths.CreateRuntimePathContext(paths), "1.0.0-test");
         ServiceCollection services = LauncherApplicationHost.CreateServiceCollection(
             runtime,
             Substitute.For<ILauncherHostEnvironmentService>(),
             new FakeStringLocalizer());
-        services.AddSingleton(reader);
+        services.AddSingleton(new HttpRemoteYamlDocumentReader(new HttpClient(handler)));
         return services.BuildServiceProvider();
-    }
-
-    private sealed class RecordingUnavailableYamlReader : IRemoteYamlDocumentReader
-    {
-        public Action? OnRequest { get; set; }
-
-        public List<Uri> Requests { get; } = [];
-
-        public Task<T> ReadYamlAsync<T>(Uri documentUri, CancellationToken cancellationToken)
-        {
-            Requests.Add(documentUri);
-            OnRequest?.Invoke();
-            cancellationToken.ThrowIfCancellationRequested();
-            return Task.FromException<T>(new IOException("The remote catalog is unavailable."));
-        }
     }
 }

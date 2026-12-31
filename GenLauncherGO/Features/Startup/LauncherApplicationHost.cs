@@ -303,10 +303,10 @@ internal sealed class LauncherApplicationHost : IDisposable
         services.AddSingleton<ArchiveExtractor>();
         services.AddSingleton<IResumableFileDownloader, ResumableHttpFileDownloader>();
         services.AddSingleton<HttpRemoteAssetDownloader>();
-        services.AddSingleton<IRemoteYamlDocumentReader, HttpRemoteYamlDocumentReader>();
+        services.AddSingleton<HttpRemoteYamlDocumentReader>();
 
-        services.AddSingleton<IDownloadFileMetadataReader, HttpDownloadFileMetadataReader>();
-        services.AddSingleton<IS3ObjectManifestReader, S3ObjectManifestReader>();
+        services.AddSingleton<HttpDownloadFileMetadataReader>();
+        services.AddSingleton<S3ObjectManifestReader>();
         services.AddSingleton<ManagedPackageSourceResolver>();
         services.AddSingleton<SingleFilePackageUpdater>();
         services.AddSingleton<S3PackageUpdater>();

@@ -9,7 +9,7 @@ namespace GenLauncherGO.Shared.Remote;
 /// <summary>
 ///     Reads downloadable file metadata over HTTP.
 /// </summary>
-internal sealed class HttpDownloadFileMetadataReader : IDownloadFileMetadataReader
+internal sealed class HttpDownloadFileMetadataReader
 {
     private static readonly HttpClient _sharedHttpClient =
         SharedHttpClientFactory.Create(TimeSpan.FromSeconds(60));

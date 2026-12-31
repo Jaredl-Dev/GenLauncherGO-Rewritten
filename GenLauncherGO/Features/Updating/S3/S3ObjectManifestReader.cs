@@ -16,7 +16,7 @@ namespace GenLauncherGO.Features.Updating.S3;
 /// <summary>
 ///     Reads S3-compatible object listings with signed ListObjectsV2 requests.
 /// </summary>
-internal sealed class S3ObjectManifestReader : IS3ObjectManifestReader
+internal sealed class S3ObjectManifestReader
 {
     private const string NotAListingMessage = "The S3 host did not return an object listing.";
 
