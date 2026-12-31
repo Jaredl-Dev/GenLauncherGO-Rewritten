@@ -1,6 +1,6 @@
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
 using Microsoft.Extensions.Logging.Abstractions;
 

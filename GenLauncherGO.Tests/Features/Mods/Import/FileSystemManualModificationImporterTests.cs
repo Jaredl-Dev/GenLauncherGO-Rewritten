@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Import;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;

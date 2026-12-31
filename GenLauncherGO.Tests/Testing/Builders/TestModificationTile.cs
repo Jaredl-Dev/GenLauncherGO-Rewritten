@@ -1,6 +1,6 @@
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Images;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using GenLauncherGO.Shared.Themes;

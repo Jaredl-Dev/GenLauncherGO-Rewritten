@@ -1,8 +1,9 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using GenLauncherGO.Shared.Remote;
 
-namespace GenLauncherGO.Features.Updating;
+namespace GenLauncherGO.Features.Mods.Packages;
 
 /// <summary>
 ///     Owns exclusive launcher package activity and the complete lifecycle of the active package download.

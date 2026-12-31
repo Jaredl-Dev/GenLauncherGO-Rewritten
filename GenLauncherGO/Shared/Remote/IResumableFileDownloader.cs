@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Shared.Remote;
 
 internal interface IResumableFileDownloader
 {

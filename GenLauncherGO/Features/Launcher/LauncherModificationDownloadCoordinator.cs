@@ -7,11 +7,12 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
 using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
-using GenLauncherGO.Shared.Formatting;
 using GenLauncherGO.Shared.Localization;
+using GenLauncherGO.Shared.Remote;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Launcher;

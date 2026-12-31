@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;
 

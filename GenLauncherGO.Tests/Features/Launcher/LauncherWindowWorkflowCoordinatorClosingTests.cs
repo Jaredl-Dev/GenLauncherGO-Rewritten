@@ -7,8 +7,8 @@ using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Launching;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 
 namespace GenLauncherGO.Tests.Features.Launcher;

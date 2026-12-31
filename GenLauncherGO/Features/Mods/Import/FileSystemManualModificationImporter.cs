@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;

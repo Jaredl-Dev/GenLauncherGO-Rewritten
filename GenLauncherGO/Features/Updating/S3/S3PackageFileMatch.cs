@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Shared.IO;
 
 namespace GenLauncherGO.Features.Updating.S3;

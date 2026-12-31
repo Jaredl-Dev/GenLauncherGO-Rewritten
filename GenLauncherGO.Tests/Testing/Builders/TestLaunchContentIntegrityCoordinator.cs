@@ -4,7 +4,7 @@ using System.Threading;
 using GenLauncherGO.Features.Integrity;
 using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;

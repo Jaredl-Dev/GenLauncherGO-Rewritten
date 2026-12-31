@@ -8,11 +8,10 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Shared.IO;
-using GenLauncherGO.Shared.Remote;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Shared.Remote;
 
 /// <summary>
 ///     Downloads files over HTTP using range requests, pooled buffers, retry backoff, and idle-transfer detection.

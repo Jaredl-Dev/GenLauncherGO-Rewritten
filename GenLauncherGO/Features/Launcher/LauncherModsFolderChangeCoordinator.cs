@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;

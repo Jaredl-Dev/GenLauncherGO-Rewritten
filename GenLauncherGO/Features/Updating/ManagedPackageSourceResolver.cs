@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Features.Updating.S3;
+using GenLauncherGO.Shared.Remote;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating;

@@ -10,7 +10,7 @@ using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Images;
 using GenLauncherGO.Features.Mods.Import;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Localization;

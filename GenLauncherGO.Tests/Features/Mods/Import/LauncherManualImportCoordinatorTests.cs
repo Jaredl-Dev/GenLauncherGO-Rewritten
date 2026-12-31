@@ -8,11 +8,11 @@ using GenLauncherGO.Features.Integrity.Resolution;
 using GenLauncherGO.Features.Mods;
 using GenLauncherGO.Features.Mods.Import;
 using GenLauncherGO.Features.Updating;
-using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Features.Updating.S3;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Persistence;
+using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging.Abstractions;
 

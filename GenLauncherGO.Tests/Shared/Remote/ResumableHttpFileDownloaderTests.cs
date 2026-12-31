@@ -6,10 +6,9 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating;
-using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Shared.Remote;
 
-namespace GenLauncherGO.Tests.Features.Updating.Downloads;
+namespace GenLauncherGO.Tests.Shared.Remote;
 
 public sealed class ResumableHttpFileDownloaderTests
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Shared.Remote;
 
 internal sealed record DownloadFileMetadata(
     Uri DownloadUri,

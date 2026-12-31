@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Features.Updating.S3;
 
 /// <summary>
 ///     Computes MD5 hashes for local files.

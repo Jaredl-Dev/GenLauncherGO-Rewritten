@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Updating;
+
+namespace GenLauncherGO.Features.Mods.Packages;
 
 /// <summary>
 ///     Describes the single, terminal outcome of a launcher package download.

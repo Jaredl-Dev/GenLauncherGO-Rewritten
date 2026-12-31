@@ -4,8 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Remote;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating.S3;

@@ -2,9 +2,9 @@ using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Remote;
 
-namespace GenLauncherGO.Tests.Features.Updating;
+namespace GenLauncherGO.Tests.Shared.Remote;
 
 public sealed class PackageDownloadPauseControllerTests
 {

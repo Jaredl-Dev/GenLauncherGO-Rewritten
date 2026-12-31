@@ -5,9 +5,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Archives;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Remote;
 using Microsoft.Extensions.Logging;
 
 namespace GenLauncherGO.Features.Updating;

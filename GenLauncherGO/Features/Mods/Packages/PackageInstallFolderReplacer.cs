@@ -3,7 +3,7 @@ using System.IO;
 using GenLauncherGO.Shared.IO;
 using Microsoft.Extensions.Logging;
 
-namespace GenLauncherGO.Features.Updating;
+namespace GenLauncherGO.Features.Mods.Packages;
 
 /// <summary>
 ///     Replaces an installed package folder through a staged move with rollback and restart recovery.

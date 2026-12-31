@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Updating;
+
+namespace GenLauncherGO.Features.Mods.Packages;
 
 /// <summary>
 ///     Identifies the single terminal status of a package download.

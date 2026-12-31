@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
 using GenLauncherGO.Shared.Persistence;
 using Microsoft.Extensions.Logging;
 

@@ -1,4 +1,5 @@
-namespace GenLauncherGO.Features.Updating.Downloads;
+
+namespace GenLauncherGO.Shared.Remote;
 
 internal sealed record DownloadProgress(
     long? TotalBytes,

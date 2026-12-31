@@ -2,7 +2,7 @@ using System;
 using GenLauncherGO.Shared.IO;
 using GenLauncherGO.Shared.Runtime;
 
-namespace GenLauncherGO.Features.Updating;
+namespace GenLauncherGO.Features.Mods.Packages;
 
 /// <summary>
 ///     Describes the explicit ownership boundaries for package staging, installed content, and durable recovery.

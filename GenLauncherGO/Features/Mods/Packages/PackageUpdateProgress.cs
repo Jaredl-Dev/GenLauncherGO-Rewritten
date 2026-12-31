@@ -1,6 +1,6 @@
 using System;
 
-namespace GenLauncherGO.Features.Updating;
+namespace GenLauncherGO.Features.Mods.Packages;
 
 internal sealed record PackageUpdateProgress(
     long? TotalBytes,

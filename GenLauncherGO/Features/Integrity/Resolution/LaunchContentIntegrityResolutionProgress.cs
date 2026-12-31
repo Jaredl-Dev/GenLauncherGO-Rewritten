@@ -1,5 +1,5 @@
 using System;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 
 namespace GenLauncherGO.Features.Integrity.Resolution;
 

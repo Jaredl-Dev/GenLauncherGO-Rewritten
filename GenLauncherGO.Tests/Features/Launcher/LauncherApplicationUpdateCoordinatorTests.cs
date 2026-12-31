@@ -3,7 +3,7 @@ using System.Threading;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
 
 namespace GenLauncherGO.Tests.Features.Launcher;

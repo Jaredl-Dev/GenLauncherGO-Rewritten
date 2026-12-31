@@ -4,8 +4,8 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launching.Deployment;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Settings;
-using GenLauncherGO.Features.Updating;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Runtime;
 

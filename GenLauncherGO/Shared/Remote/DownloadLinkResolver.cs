@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Shared.Remote;
 
 /// <summary>
 ///     Resolves legacy catalog share links into direct package download links.

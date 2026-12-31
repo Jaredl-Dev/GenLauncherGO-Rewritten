@@ -1,6 +1,6 @@
 using System;
 
-namespace GenLauncherGO.Features.Updating.Downloads;
+namespace GenLauncherGO.Shared.Remote;
 
 /// <summary>
 ///     Invokes an internal progress callback inline so provider aggregation completes before the owning operation.

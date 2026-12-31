@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace GenLauncherGO.Features.Updating;
+namespace GenLauncherGO.Shared.Remote;
 
 /// <summary>
 ///     Provides cooperative asynchronous pause and resume control for one package download.

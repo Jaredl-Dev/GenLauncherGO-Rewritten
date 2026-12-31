@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Formatting;
 using GenLauncherGO.Shared.Localization;
 
-namespace GenLauncherGO.Shared.Formatting;
+namespace GenLauncherGO.Features.Mods.Packages;
 
 internal static class PackageProgressTextFormatter
 {

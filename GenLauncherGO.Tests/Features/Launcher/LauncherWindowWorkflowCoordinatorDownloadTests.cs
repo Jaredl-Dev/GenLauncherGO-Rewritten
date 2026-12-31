@@ -6,7 +6,7 @@ using Avalonia.Threading;
 using GenLauncherGO.Features.Launcher;
 using GenLauncherGO.Features.Launcher.Views;
 using GenLauncherGO.Features.Mods;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Dialogs;
 using GenLauncherGO.Shared.Runtime;
 

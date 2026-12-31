@@ -3,9 +3,9 @@ using System.Collections.Concurrent;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Shared.Remote;
 
-namespace GenLauncherGO.Tests.Features.Updating.Downloads;
+namespace GenLauncherGO.Tests.Shared.Remote;
 
 /// <summary>
 ///     Records download requests and, unless a handler takes over, writes a file of the requested length so the

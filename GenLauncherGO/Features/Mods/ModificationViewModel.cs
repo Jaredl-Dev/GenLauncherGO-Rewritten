@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Media.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using GenLauncherGO.Features.Mods.Images;
-using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Shared.Localization;
 using GenLauncherGO.Shared.Runtime;
 using Microsoft.Extensions.Logging;

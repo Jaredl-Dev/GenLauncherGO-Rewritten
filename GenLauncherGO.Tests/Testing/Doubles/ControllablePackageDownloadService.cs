@@ -2,7 +2,9 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using GenLauncherGO.Features.Mods;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Updating;
+using GenLauncherGO.Shared.Remote;
 
 namespace GenLauncherGO.Tests.Testing.Doubles;
 

@@ -5,12 +5,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using GenLauncherGO.Features.Updating;
-using GenLauncherGO.Features.Updating.Downloads;
+using GenLauncherGO.Features.Mods.Packages;
 using GenLauncherGO.Features.Updating.S3;
 using GenLauncherGO.Shared.IO;
+using GenLauncherGO.Shared.Remote;
 using GenLauncherGO.Shared.Runtime;
-using GenLauncherGO.Tests.Features.Updating.Downloads;
+using GenLauncherGO.Tests.Shared.Remote;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GenLauncherGO.Tests.Features.Updating.S3;
