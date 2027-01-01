@@ -1,7 +1,8 @@
 # Contributing to GenLauncherGO
 
-Fork the repository, create a branch, make and test your changes, then open a pull request as described in
-[Pull requests](#pull-requests).
+Pull requests are currently restricted to collaborators. To report a bug, request a feature, or propose a change,
+please [open an issue](https://github.com/Jaredl-Dev/GenLauncherGO-Rewritten/issues/new/choose) instead. The rest
+of this guide documents the development and review workflow for collaborators.
 
 Open these development docs when your work calls for them:
 

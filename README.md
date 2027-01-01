@@ -49,7 +49,7 @@ its `Logs` subfolder. The [full folder layout](docs/reference.md#launcher-folder
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contributing guidelines.
 
 ## License
 
